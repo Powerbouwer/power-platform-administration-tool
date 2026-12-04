@@ -1,5 +1,5 @@
 ---
-title: "🧭 Use a generic cloud flow for inventory searches"
+title: "Use a generic cloud flow for inventory searches"
 issue: 20
 issueUrl: https://github.com/Powerbouwer/power-platform-administration-tool/issues/20
 scope: "Core"

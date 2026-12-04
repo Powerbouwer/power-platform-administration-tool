@@ -39,6 +39,8 @@ Dataverse entity: CRM Notes
 We have decided to use a custom entity in Dataverse for notes. Each note will have its own record in this entity, linked to an object (resource, workload, etc.).
 
 
+
+
 | Column | Type | Mandatory | Description |
 | --- | --- | --- | --- | 
 | Item Type | Text (single line) | Yes | The object for which you want to create a note, such as a workload, Message Center, or resource type |
