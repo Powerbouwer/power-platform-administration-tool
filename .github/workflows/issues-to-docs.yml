@@ -46,10 +46,26 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
+          registry-url: https://npm.pkg.github.com
+
+      - name: Install dependencies
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
+        run: |
+          if [[ -z "$NODE_AUTH_TOKEN" ]]; then
+            echo "::error::Repository secret GH_PACKAGES_TOKEN is missing or unavailable."
+            exit 1
+          fi
+          npm ci
 
       - name: Generate documentation
         id: document
         run: node scripts/issue-to-md.mjs
+
+      - name: Format documentation
+        env:
+          CHANGE_PATH: ${{ steps.document.outputs.path }}
+        run: npx prettier --write "$CHANGE_PATH"
 
       - name: Create documentation branch
         shell: bash
