@@ -27,7 +27,6 @@ User information is needed in several places in the custom pages:
 - **Form:** Show the user's display name alongside their ID on forms.
 - **User details:** Consider adding a user details side pane to forms to show additional information, such as contact details, department, and manager.
 
-
 ### Decision drivers
 
 - Use out-of-the-box Power Platform capabilities.
@@ -38,7 +37,6 @@ User information is needed in several places in the custom pages:
 
 - Connectors such as Office 365 Users or Microsoft Entra ID can retrieve user information, but using them to enrich large datasets may add significant overhead and affect performance.
 - The Dataverse `systemuser` table is environment-specific and does not contain the complete tenant-wide user list required here.
-
 
 ### Decision outcome
 
@@ -51,7 +49,7 @@ For enriching large datasets used by views and forms, use the AAD Users virtual 
 
 If a user details (Screen Form) is implemented, use a connector to retrieve the additional user information it requires.
 
-For multiple users in one view we will use the virtual table approach. For one user, where we need more detailed information we will use the connector. 
+For multiple users in one view we will use the virtual table approach. For one user, where we need more detailed information we will use the connector.
 
 For none existing users we will use the label "Unknown user".
 
@@ -64,7 +62,6 @@ For none existing users we will use the label "Unknown user".
 - A consistent approach to retrieving and presenting user information can be used across the solution.
 - The AAD Users virtual table provides access to tenant-wide user information without relying on an environment-specific user list.
 
-
 **Negative or trade-offs**
 
 - Enriching inventory data with user details adds processing and data retrieval, which may affect performance. The impact needs to be measured with representative dataset sizes.
@@ -74,7 +71,7 @@ For none existing users we will use the label "Unknown user".
 
 ### Participants
 
-@arijsdijk @miguelverweij 
+@arijsdijk @miguelverweij
 
 ### Links
 
