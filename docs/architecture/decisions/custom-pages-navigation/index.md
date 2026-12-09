@@ -6,7 +6,7 @@ scope: "Core"
 decisionDate: "2026-11-27"
 ---
 
-#  Custom pages navigation
+# Custom pages navigation
 
 Source: [Issue #75](https://github.com/Powerbouwer/power-platform-administration-tool/issues/75)
 
@@ -22,18 +22,17 @@ We also want to use one custom page to provide visibility into all resource type
 
 Based on the above, we need to find a way to configure navigation (the default in model-driven apps) so that each navigation item in the Inventory group refers to the same custom page, while passing information to the custom page so it can determine which data to retrieve and display.
 
-
 ### Decision drivers
 
-* Use out-of-the-box Power Platform capabilities.
-* Configure the custom page once and reuse it based on the selected navigation item
+- Use out-of-the-box Power Platform capabilities.
+- Configure the custom page once and reuse it based on the selected navigation item
 
 ### Considered options
 
-* One custom page per resource type
-* JavaScript to manage navigation from the navigation item to the custom page(s)
-* One navigation item named Inventory, with filtering by resource type handled within the custom page
-* Use the Navigation Link in the model-driven app
+- One custom page per resource type
+- JavaScript to manage navigation from the navigation item to the custom page(s)
+- One navigation item named Inventory, with filtering by resource type handled within the custom page
+- Use the Navigation Link in the model-driven app
 
 ### Decision outcome
 
@@ -41,8 +40,8 @@ Navigation Link
 
 We decided to use the Navigation Link option in model-driven apps. This lets us call a relative URL and pass two query parameters to the URL. These query parameters are available by default (as documented by Microsoft) and can be used in the custom page. They are:
 
-* entityName ( &etn={entityname} )
-* recordId ( &etn={entityname} )
+- entityName ( &etn={entityname} )
+- recordId ( &etn={entityname} )
 
 Normally, `entityName` is used to control navigation based on Dataverse tables. In this case, we can "misuse" this parameter to pass information to the custom page.
 
@@ -52,15 +51,14 @@ The navigation link then looks as follows:
 
 In this example, we set the `entityName (etn)` parameter to the resource type value `microsoft.powerapps/canvasapps`. We use this value in the custom page to retrieve the correct resources for this specific resource type.
 
-
 ### Consequences
 
-* We do not use the default functionality for adding a custom page as a navigation item through the UI
-* Using a query parameter such as `entityName` could be considered misuse, because we are not directly calling an entity
+- We do not use the default functionality for adding a custom page as a navigation item through the UI
+- Using a query parameter such as `entityName` could be considered misuse, because we are not directly calling an entity
 
 ### Participants
 
-@miguelverweij @arijsdijk 
+@miguelverweij @arijsdijk
 
 ### Links
 
