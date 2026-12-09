@@ -37,7 +37,7 @@ Create a custom Dataverse entity for notes. Give each note its own record and li
 | --------------------- | ---------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------- |
 | Item Type             | Text (single line)     | Yes       | The object for which you want to create a note, such as a workload, Message Center, or resource type                       |
 | Item ID               | Text (Key)             | No        | The GUID of the resource related to `Item Type` (for example, for the `Cloud flow` object, the resource GUID of this flow) |
-| Parent ID             | Text                   | No        | Enter the associated environment's GUID when the object belongs to an environment                                         |
+| Parent ID             | Text                   | No        | Enter the associated environment's GUID when the object belongs to an environment                                          |
 | Note                  | Text (multi line)      | Yes       | The note about the object                                                                                                  |
 | Is Notification       | Boolean (default: no)  | Yes       | Determines whether PPAT should also display and send a notification                                                        |
 | Notification Severity | Text (single line)     | No        | Determines the notification type (Error, Warning, Information, or Success)                                                 |
