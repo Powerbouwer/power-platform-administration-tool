@@ -1,17 +1,14 @@
 // https://vitepress.dev/guide/custom-theme
-import { h } from "vue";
 import type { Theme } from "vitepress";
-import DefaultTheme, { VPButton } from "vitepress/theme";
+import { VPButton } from "vitepress/theme";
+import { MermaidTheme } from "@unify-js/vitepress-mermaid";
+import "@unify-js/vitepress-mermaid/style.css";
 import "./custom.css";
 
 export default {
-  extends: DefaultTheme,
-  Layout: () => {
-    return h(DefaultTheme.Layout, null, {
-      // https://vitepress.dev/guide/extending-default-theme#layout-slots
-    });
-  },
-  enhanceApp({ app, router, siteData }) {
-    app.component("VPButton", VPButton);
+  extends: MermaidTheme,
+  enhanceApp(context) {
+    MermaidTheme.enhanceApp(context);
+    context.app.component("VPButton", VPButton);
   },
 } satisfies Theme;
