@@ -4,9 +4,7 @@
   "tools": {
     "microsoft.powerapps.cli.tool": {
       "version": "2.16.1",
-      "commands": [
-        "pac"
-      ]
+      "commands": ["pac"]
     }
   }
 }
