@@ -48,7 +48,7 @@
           "https://raw.githubusercontent.com/microsoft/PowerApps-Tooling/master/schemas/pa-yaml/v3.0/pa.schema.yaml": "*.pa.yaml"
         },
         "json.schemaDownload.trustedDomains": {
-          "https://github.com/IBM/audit-ci/raw/main/docs/schema.json": true
+          "https://raw.githubusercontent.com/IBM/audit-ci/": true
         },
         "sarif-viewer.connectToGithubCodeScanning": "off"
       }

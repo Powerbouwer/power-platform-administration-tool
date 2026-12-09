@@ -1,7 +1,14 @@
 {
-  "$schema": "https://github.com/IBM/audit-ci/raw/main/docs/schema.json",
+  "$schema": "https://raw.githubusercontent.com/IBM/audit-ci/main/docs/schema.json",
   "package-manager": "npm",
   "moderate": true,
 
-  "allowlist": []
+  "allowlist": [
+    {
+      "GHSA-c6wh-w8c3-cv3g": {
+        "active": true,
+        "notes": "We use v7 of glob. The vulnerability mentioned is introduced in v9"
+      }
+    }
+  ]
 }
