@@ -27,11 +27,7 @@ Each changelog record identifies the source, property path, and whether the path
 
 ```mermaid
 flowchart TD
-    source[Source table] --> flow[Power Automate flow]
-    app[App registration: read access] --> flow
-    flow --> snapshot[Compare JSON property paths]
-    snapshot --> changelog[Changelog: created or deleted paths]
-    changelog --> admin[Administrator reviews profile changes]
+  source@{ shape: procs } --> snapshot --> change
 ```
 
 ## Data model
