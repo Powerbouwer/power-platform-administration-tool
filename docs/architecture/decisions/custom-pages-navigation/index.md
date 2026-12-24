@@ -20,26 +20,24 @@ PPAT should provide a navigation item for each resource type in a model-driven a
 
 One reusable custom page should show any resource type. Duplicating pages for each type would increase maintenance and complicate changes and lifecycle management. The page contains a view (a grid with retrieved data) and a form with details for the selected resource.
 
-Configure each navigation item in the Inventory group to open the same custom page and pass the resource type. The page can then determine which data to retrieve and display.
-
 ### Decision drivers
 
 - Use out-of-the-box Power Platform capabilities.
-- Configure the custom page once and reuse it for each navigation item.
+- Configure the custom page once and reuse it based on the selected navigation item
 
 ### Considered options
 
-- One custom page per resource type.
-- JavaScript to manage navigation from each item to its custom page.
-- One Inventory navigation item. The custom page filters by resource type.
-- A Navigation Link in the model-driven app.
+- One custom page per resource type
+- JavaScript to manage navigation from the navigation item to the custom page(s)
+- One navigation item named Inventory, with filtering by resource type handled within the custom page
+- Use the Navigation Link in the model-driven app
 
 ### Decision outcome
 
 Use a Navigation Link in the model-driven app. It calls a relative address and passes two query parameters to the custom page. Microsoft documents these parameters, and custom pages can read them by default:
 
-- `entityName` (`&etn={entityname}`)
-- `recordId` (`&etn={entityname}`)
+- entityName ( &etn={entityname} )
+- recordId ( &etn={entityname} )
 
 Dataverse tables normally use `entityName` to control navigation. Here, use this parameter to pass information to the custom page instead.
 
@@ -47,12 +45,12 @@ The navigation address looks like this:
 
 `/main.aspx?pagetype=custom&name=ppat_ppatresources_2c91b&etn=microsoft.powerapps/canvasapps`
 
-In this example, the `entityName` (`etn`) parameter carries the resource type `microsoft.powerapps/canvasapps`. The custom page uses this value to retrieve resources for that type.
+In this example, we set the `entityName (etn)` parameter to the resource type value `microsoft.powerapps/canvasapps`. We use this value in the custom page to retrieve the correct resources for this specific resource type.
 
 ### Consequences
 
-- The model-driven app UI doesn't add custom pages as navigation items through its default functionality.
-- Using a query parameter such as `entityName` could count as misuse because the link doesn't call an entity directly.
+- We do not use the default functionality for adding a custom page as a navigation item through the UI
+- Using a query parameter such as `entityName` could be considered misuse, because we are not directly calling an entity
 
 ### Participants
 

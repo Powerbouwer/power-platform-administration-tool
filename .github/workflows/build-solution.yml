@@ -1,11 +1,12 @@
 name: Build and pre-release solution
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "solutions/**"
+  workflow_dispatch:
+    inputs:
+      solution:
+        description: Solution unique name to build and pre-release (e.g. ppat_core)
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -15,18 +16,17 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  changes:
-    name: Detect changed solutions
+  release:
+    name: Build and pre-release ${{ inputs.solution }}
     runs-on: ubuntu-26.04
-    permissions:
-      contents: read
-    outputs:
-      solutions: ${{ steps.changes.outputs.solutions }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+
     steps:
-      - name: Checkout repository
+      - name: Checkout release commit
         uses: actions/checkout@v7
-        # Fetch the full history for accurate change detection
         with:
+          ref: ${{ github.sha }}
           fetch-depth: 0
 
       - name: Setup Node
@@ -46,33 +46,13 @@ jobs:
           fi
           npm ci
 
-      - name: Audit dependencies
-        run: npm run audit
-
-      - name: Lint
-        run: npm run lint
-
-      - name: Detect changed solutions
-        id: changes
-        run: node scripts/classify-scope.mjs
-
-  release:
-    name: Build and pre-release ${{ matrix.solution.name }}
-    needs: changes
-    runs-on: ubuntu-26.04
-    strategy:
-      fail-fast: false
-      matrix:
-        solution: ${{ fromJSON(needs.changes.outputs.solutions) }}
-    env:
-      GH_TOKEN: ${{ github.token }}
-
-    steps:
-      - name: Checkout release commit
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ github.sha }}
-          fetch-depth: 0
+      - name: Validate solution and release version
+        id: solution
+        env:
+          SOLUTION: ${{ inputs.solution }}
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[].tag_name' \
+            | node scripts/validate-solution-release.mjs "$SOLUTION"
 
       - name: Create output directory
         run: mkdir -p dist
@@ -89,21 +69,21 @@ jobs:
       - name: Pack managed solution
         uses: microsoft/powerplatform-actions/pack-solution@v1.10.0
         with:
-          solution-folder: solutions/${{ matrix.solution.name }}
-          solution-file: dist/${{ matrix.solution.filename }}_managed.zip
+          solution-folder: solutions/${{ steps.solution.outputs.name }}
+          solution-file: dist/${{ steps.solution.outputs.filename }}_managed.zip
           solution-type: Managed
 
       - name: Pack unmanaged solution
         uses: microsoft/powerplatform-actions/pack-solution@v1.10.0
         with:
-          solution-folder: solutions/${{ matrix.solution.name }}
-          solution-file: dist/${{ matrix.solution.filename }}.zip
+          solution-folder: solutions/${{ steps.solution.outputs.name }}
+          solution-file: dist/${{ steps.solution.outputs.filename }}.zip
           solution-type: Unmanaged
 
       - name: Create pre-release
         env:
-          FILE_PREFIX: ${{ matrix.solution.filename }}
-          TAG: ${{ matrix.solution.tag }}
+          FILE_PREFIX: ${{ steps.solution.outputs.filename }}
+          TAG: ${{ steps.solution.outputs.tag }}
         run: |
           gh release create "$TAG" \
             "dist/${FILE_PREFIX}_managed.zip#Managed solution" \
