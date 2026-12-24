@@ -14,7 +14,26 @@ This section describes the architecture of the Power Platform Administration Too
 
 ## Overview
 
-The system context, major components, and their responsibilities aren't yet documented.
+The Power Platform Administration Tool consists of multiple modules. The Core solution is required for all modules and contains the model-driven app (MDA) and its sitemap.
+
+### Modules and navigation
+
+Each other module builds on the managed Core solution. Include the existing sitemap in each module's solution, but don't include the MDA.
+
+Modules can only add groups to the sitemap. Don't modify an area or group from the Core solution.
+
+Each module must set its sitemap `ordinalValue`. The default value is `1`, which can conflict with other modules and make navigation order unpredictable. Use the following values in increments of 1,000 to leave room for future additions:
+
+| Module / Solution        | `ordinalValue` |
+| ------------------------ | -------------- |
+| Core                     | -              |
+| Inventory                | 1000           |
+| Governance Processes     | 2000           |
+| Configuration Management | 3000           |
+| Change Monitor           | 4000           |
+| Message Center Triage    | 5000           |
+| Maker Hub                | 6000           |
+| Maker Enablement         | 7000           |
 
 ## Architecture decisions
 

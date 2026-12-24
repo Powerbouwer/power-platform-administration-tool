@@ -1,0 +1,13 @@
+WebResource:
+  WebResourceId: '{a762a82c-89ff-f111-a2ce-70a8a5613865}'
+  Name: ppat_ic_fluent_globe_24_regular
+  DisplayName: ic_fluent_globe_24_regular
+  Description: https://fluenticons.co/icon/globe/
+  WebResourceType: 11
+  IntroducedVersion: 1.0.0.0
+  IsEnabledForMobileClient: 0
+  IsAvailableForMobileOffline: 0
+  IsCustomizable: 1
+  CanBeDeleted: 1
+  IsHidden: 0
+  FileName: /webresources/a762a82c-89ff-f111-a2ce-70a8a5613865/ppat_ic_fluent_globe_24_regularA762A82C-89FF-F111-A2CE-70A8A5613865.svg
