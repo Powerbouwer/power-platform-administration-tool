@@ -51,7 +51,7 @@ Labels describe the changed paths independently of validation. Package files con
 
 The single validation workflow, `pr-checks.yml`, synchronizes the `dev`, `docs`, and `project` labels for same-repository PRs and removes stale category labels. The **Validation result** job classifies changes and runs the checks, using step-level `if` conditions instead of calling other workflows. It checks out the source and installs npm dependencies once. A failed check stops subsequent steps and fails the job. A separate labeling job has write permissions and still runs if validation fails after classification.
 
-Every valid PR runs `npm ci`, `npm run audit`, and `npm run lint`. The lint command checks vulnerability documentation, formatting, prose, JavaScript, and solution naming in sequence and stops on the first failure. The shared `scripts/classify-scope.mjs` script reads the changed paths for PR validation and push builds.
+Every valid PR runs `npm ci`, `npm run audit`, and `npm run lint`. The lint command checks vulnerability documentation, formatting, prose, JavaScript, and solution naming in sequence and stops on the first failure. The shared `scripts/classify-scope.mjs` script reads the changed paths for PR validation and validates the selected solution for manual releases.
 
 Pull requests can change multiple solutions. All checks use the merge-candidate commit. Spectral checks all solutions on every valid PR, not only changed files.
 
@@ -69,7 +69,7 @@ Pull requests can change multiple solutions. All checks use the merge-candidate 
 | Invalid YAML, missing required source files, broken ruleset or tooling failure | The check fails in either mode. This indicates invalid input or a tooling problem, not a successful naming analysis |
 | Unsupported component type                                                     | Spectral doesn't check this component because no rule applies. This doesn't cause a failure                         |
 | Unknown YAML root shape                                                        | No format rule. Naming selectors may not match it                                                                   |
-| More than one changed solution                                                 | Each changed solution gets its own build and pre-release after merging to `main`                                    |
+| More than one changed solution                                                 | Start a separate manual build and pre-release for each solution                                                     |
 
 Retargeting a PR reruns the policy. This naming check doesn't replace release packaging validation.
 
