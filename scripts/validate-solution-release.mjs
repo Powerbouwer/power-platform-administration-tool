@@ -67,6 +67,15 @@ const compareVersions = (left, right) =>
 
     return createSolutionOutput(solutionUniqueName, manifest.Version);
   },
+  readStandardInput = async () => {
+    const chunks = [];
+
+    for await (const chunk of process.stdin) {
+      chunks.push(chunk);
+    }
+
+    return Buffer.concat(chunks).toString("utf8");
+  },
   validateReleaseVersion = (solution, highestReleaseVersion) => {
     if (
       highestReleaseVersion &&
@@ -88,7 +97,7 @@ const compareVersions = (left, right) =>
   };
 
 {
-  const workflowRelease = () => {
+  const workflowRelease = async () => {
     const [, , solutionUniqueName] = process.argv;
 
     if (!solutionUniqueName || !/^[A-Za-z0-9_-]+$/u.test(solutionUniqueName)) {
@@ -98,13 +107,10 @@ const compareVersions = (left, right) =>
     return writeWorkflowOutputs(
       validateReleaseVersion(
         getSolutionMetadata(solutionUniqueName),
-        getHighestReleaseVersion(
-          solutionUniqueName,
-          readFileSync(process.stdin.fd, "utf8"),
-        ),
+        getHighestReleaseVersion(solutionUniqueName, await readStandardInput()),
       ),
     );
   };
 
-  workflowRelease();
+  await workflowRelease();
 }
