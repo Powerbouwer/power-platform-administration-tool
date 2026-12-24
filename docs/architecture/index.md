@@ -73,9 +73,9 @@ When someone closes a vulnerability issue as completed, the workflow generates a
 
 The documentation records the proposed decision for review. Documentation doesn't automatically approve a risk or change the audit allowlist.
 
-Every entry in the `audit-ci.json` allowlist requires a file at `docs/architecture/vulnerabilities/<GHSA>/index.md`. Use the complete GHSA as the folder name. The data loader accepts either a GHSA string or an object keyed by a GHSA, including inactive entries.
+Every entry in the `audit-ci.jsonc` allowlist requires a file at `docs/architecture/vulnerabilities/<GHSA>/index.md`. Use the complete GHSA as the folder name. The data loader accepts either a GHSA string or an object keyed by a GHSA, including inactive entries.
 
-Run `npm run check:vulnerabilities` from the repository root, locally, or in CI. The command needs no dependency installation and exits with code `1` when documentation is missing or an entry doesn't identify one GHSA. It checks that the file exists, not its contents.
+Run `npm run lint:check-ghsa` from the repository root, locally, or in CI after installing dependencies. The command exits with code `1` when documentation is missing. It checks that the file exists, not its contents.
 
 <p v-if="vulnerabilities.length === 0">No vulnerabilities appear in the documentation.</p>
 
