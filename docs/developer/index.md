@@ -240,7 +240,7 @@ Create branches manually from `main` and choose a descriptive name. There's no r
 1. Create or reuse an open `{uniqueName}-vX.Y.Z` milestone for each release. Assign and close the completed issues before merging.
 1. Open a pull request to `main` when the work is ready.
 
-Milestone names use `{uniqueName}-vX.Y.Z`. Release tags match the ZIP asset filename prefix: `{uniqueName}_X_Y_Z_0`. For example, `ppat_core` version `1.0.0.0` uses the release tag `ppat_core_1_0_0_0`.
+Milestone names use `{uniqueName}-vX.Y.Z`. Release tags use `{uniqueName}-X.Y.Z.0`. For example, `ppat_core` version `1.0.0.0` uses the release tag `ppat_core-1.0.0.0`. ZIP filenames keep the platform format with underscores: `ppat_core_1_0_0_0.zip`.
 
 Pull request checks classify changes by file path, not branch name. A PR can change multiple solutions. Spectral checks solution resource naming independently of branch names.
 
@@ -272,7 +272,9 @@ MAJOR.MINOR.BUILD.REVISION
 | `BUILD`    | The patch number. Increment it for a bug fix or small, nonbreaking change.                         |
 | `REVISION` | An automatically incremented deployment iteration within the same major, minor, and build version. |
 
-Each solution has an independent version. Branch names don't determine that version. Before merging solution changes to `main`, update the solution metadata to `X.Y.Z.0` and create or reuse the matching open `{uniqueName}-vX.Y.Z` milestone. The release workflow reads the version from the metadata and rejects an existing release tag.
+Each solution has an independent version. Branch names don't determine that version. Before merging solution changes to `main`, update the solution metadata to `X.Y.Z.0` and create or reuse the matching open `{uniqueName}-vX.Y.Z` milestone. When manually run, the release workflow reads the version from the metadata and requires it to exceed the highest release for that solution. It also rejects an existing release tag.
+
+The version check recognizes both the current `{uniqueName}-X.Y.Z.0` release tags and legacy `{uniqueName}_X_Y_Z_0` tags.
 
 Store solution metadata in `solutions/{unique name}/solutions/{unique name}/solution.yml`. Release packaging uses `solutions/{unique name}` as the native Dataverse Git YAML root.
 
@@ -286,7 +288,7 @@ A repository maintainer prepares a solution before its first development cycle:
 1. Assign the new solution an unused `X.Y.Z.0` version and create the matching open release milestone.
 1. Open a pull request to `main`. Continue with the normal release process after the solution metadata exists.
 
-The release workflow derives solution names from changed paths and compares them with the solution metadata. It doesn't maintain a separate solution list or derive solution names from branches.
+The release workflow takes a solution unique name as input and checks that it matches the solution metadata under `solutions/`. It doesn't maintain a separate solution list or derive solution names from branches.
 
 The pull request validation workflow classifies both the old and new paths of a renamed file. For every valid PR, it installs dependencies, audits them, and runs `npm run lint`. That command checks vulnerability documentation, formatting, prose, JavaScript, and solution naming. It doesn't check branch names or compare versions with branch names. If the workflow can't retrieve the diff, it reports an error.
 
@@ -335,20 +337,20 @@ Before merging solution changes to `main`, create or reuse an open `{uniqueName}
 
 Reference related issues in pull requests with `Refs #123`, using one line per issue. A reference makes the relationship visible but doesn't close the issue or include it in release notes. GitHub applies closing keywords such as `Closes #123` only when someone merges a pull request into the default branch. Write release notes manually in GitHub and include the relevant issue links.
 
-When solution files under `solutions/` change on `main`, the release workflow detects all changed solutions and runs these steps for each solution:
+After merging solution changes into `main`, manually run **Build and pre-release solution** from the Actions tab and enter the solution unique name. The workflow compares the solution version with its existing releases, then:
 
-1. Reads `X.Y.Z.0` from the solution metadata.
+1. Reads `X.Y.Z.0` from the selected solution metadata.
 1. Packs managed and unmanaged ZIP files from the repository with Power Platform Actions.
-1. Creates a tag matching the ZIP filename prefix, `{uniqueName}_X_Y_Z_0`, and a public GitHub pre-release that isn't marked as **Latest**.
+1. Creates a tag `{uniqueName}-X.Y.Z.0` and a public GitHub pre-release that isn't marked as **Latest**.
 1. Names the solution assets like a platform export: `{unique name}_X_Y_Z_0.zip` for unmanaged and `{unique name}_X_Y_Z_0_managed.zip` for managed.
 
-The builds run in parallel. If one solution fails, the other builds continue. The workflow has no manual trigger and refuses to replace an existing release tag. Before merging to `main`, confirm that each changed solution has a new version.
+The workflow builds one solution per run. It fails if the selected solution version isn't higher than its highest existing release or if its release tag already exists.
 
 Manage release scope by assigning issues to milestones in GitHub. The workflow doesn't read or require a milestone and leaves release notes empty for manual editing. Each pre-release contains only the managed and unmanaged ZIP files.
 
 Import the managed ZIP into a test environment and complete acceptance testing. After approval, publish the existing release manually in GitHub:
 
-1. Open [Releases](https://github.com/Powerbouwer/power-platform-administration-tool/releases) and edit the pre-release matching the tag `{uniqueName}_X_Y_Z_0`.
+1. Open [Releases](https://github.com/Powerbouwer/power-platform-administration-tool/releases) and edit the pre-release matching the tag `{uniqueName}-X.Y.Z.0`.
 1. Add the release notes and links to the included issues.
 1. Remove ` (pre-release)` from the title. Keep the existing tag and ZIP files.
 1. Clear **Set as a pre-release** and select **Set as the latest release**.

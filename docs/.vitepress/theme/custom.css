@@ -68,6 +68,85 @@
   background: var(--pb-gray);
 }
 
+/* Mermaid embeds its own ID-scoped styles, so the theme must override them. */
+:is(.mermaid-svg, .mermaid-preview-content) svg .label,
+:is(.mermaid-svg, .mermaid-preview-content) svg .label span {
+  color: var(--pb-navy) !important;
+}
+
+:is(.mermaid-svg, .mermaid-preview-content) svg .label text,
+:is(.mermaid-svg, .mermaid-preview-content) svg .cluster text {
+  fill: var(--pb-navy) !important;
+}
+
+:is(.mermaid-svg, .mermaid-preview-content) svg.flowchart .node rect,
+:is(.mermaid-svg, .mermaid-preview-content) svg.flowchart .node circle,
+:is(.mermaid-svg, .mermaid-preview-content) svg.flowchart .node ellipse,
+:is(.mermaid-svg, .mermaid-preview-content) svg.flowchart .node polygon,
+:is(.mermaid-svg, .mermaid-preview-content) svg.flowchart .node path {
+  fill: var(--pb-gray) !important;
+  stroke: var(--pb-navy) !important;
+}
+
+:is(.mermaid-svg, .mermaid-preview-content)
+  svg.classDiagram
+  .node
+  .outer-path
+  > path[fill]:not([fill="none"]) {
+  fill: var(--pb-gray) !important;
+  stroke: none !important;
+}
+
+:is(.mermaid-svg, .mermaid-preview-content)
+  svg.classDiagram
+  .node
+  .outer-path
+  > path[fill="none"],
+:is(.mermaid-svg, .mermaid-preview-content) svg.classDiagram .divider path {
+  fill: none !important;
+}
+
+:is(.mermaid-svg, .mermaid-preview-content)
+  svg.classDiagram
+  .node
+  .outer-path
+  > path[fill="none"],
+:is(.mermaid-svg, .mermaid-preview-content) svg .divider path {
+  stroke: var(--pb-navy) !important;
+}
+
+:is(.mermaid-svg, .mermaid-preview-content) svg .flowchart-link,
+:is(.mermaid-svg, .mermaid-preview-content) svg .relation {
+  stroke: var(--vp-c-text-1) !important;
+}
+
+:is(.mermaid-svg, .mermaid-preview-content) svg .marker {
+  fill: var(--vp-c-text-1) !important;
+  stroke: var(--vp-c-text-1) !important;
+}
+
+/* Class diagram markers also have ID-scoped !important rules. */
+:is(.mermaid-svg, .mermaid-preview-content) :is(svg, #mermaid-theme) .marker {
+  stroke: var(--vp-c-text-1) !important;
+}
+
+:is(.mermaid-svg, .mermaid-preview-content)
+  :is(svg, #mermaid-theme)
+  .marker:is(.dependency, .composition) {
+  fill: var(--vp-c-text-1) !important;
+}
+
+:is(.mermaid-svg, .mermaid-preview-content) svg .cluster rect {
+  fill: var(--pb-gray) !important;
+  stroke: var(--pb-navy) !important;
+}
+
+:is(.mermaid-svg, .mermaid-preview-content) svg .edgeLabel,
+:is(.mermaid-svg, .mermaid-preview-content) svg .edgeLabel p,
+:is(.mermaid-svg, .mermaid-preview-content) svg .labelBkg {
+  background-color: var(--pb-gray) !important;
+}
+
 .VPLocalNav.empty:not(.has-sidebar) {
   display: none;
 }
