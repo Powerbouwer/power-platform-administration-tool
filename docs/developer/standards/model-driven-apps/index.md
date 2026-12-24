@@ -38,6 +38,10 @@ Good: `Administration`, `My Work`. Bad: `Area1`. Rename the visible title in the
 
 Use short readable labels rather than exposing internal prefixes. Don't add mandatory 100/200/300 number ranges to forms or views. The first ruleset doesn't cover native form/view export internals or icon naming.
 
+### Fluent icon resources
+
+Use icons from [Fluent Icons for AI agents](https://fluenticons.co/ai/). Keep the icon name identical to the downloaded file name for traceability. Include the source web address in the icon's Description field.
+
 ## Design review (manual review required)
 
 - Keep layouts task-focused and navigation understandable. Review tab/column counts rather than enforcing arbitrary universal limits.

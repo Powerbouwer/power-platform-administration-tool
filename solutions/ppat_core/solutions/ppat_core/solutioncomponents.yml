@@ -2,5 +2,7 @@ SolutionComponents:
   Component:
   - '@path': /appmodules/ppat_PowerPlatformAdministrationTool
   - '@path': /appmodulesitemaps/ppat_PowerPlatformAdministrationTool
-  - '@path': /canvasapps/ppat_ppattemplate_97904
+  - '@path': /dvtablesearchs/7ae34621-84ff-f111-a2cc-7ced8d8f2200
   - '@path': /publishers/ppat
+  - '@path': /webresources/70fe03dc-85ff-f111-a2ce-70a8a5613865
+  - '@path': /webresources/a762a82c-89ff-f111-a2ce-70a8a5613865

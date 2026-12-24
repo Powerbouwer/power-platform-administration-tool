@@ -1,11 +1,14 @@
 RootComponents:
   RootComponent:
+  - '@type': 61
+    '@schemaName': ppat_ic_fluent_globe_24_regular
+    '@behavior': 0
+  - '@type': 61
+    '@schemaName': ppat_website
+    '@behavior': 0
   - '@type': 62
     '@schemaName': ppat_PowerPlatformAdministrationTool
     '@behavior': 0
   - '@type': 80
     '@schemaName': ppat_PowerPlatformAdministrationTool
-    '@behavior': 0
-  - '@type': 300
-    '@schemaName': ppat_ppattemplate_97904
     '@behavior': 0
