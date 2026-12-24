@@ -1,5 +1,5 @@
 ImportExportXml:
-  '@version': 9.2.26085.166
+  '@version': 9.2.26113.166
   '@SolutionPackageVersion': 9.2
   '@languagecode': 1033
   '@generatedBy': CrmLive
@@ -8,7 +8,7 @@ ImportExportXml:
     UniqueName: ppat_core
     LocalizedNames:
       LocalizedName:
-        '@description': Power Platform Administration Tool
+        '@description': Power Platform Administration Tool - Core
         '@languagecode': 1033
     Descriptions: 
     Version: 1.0.0.0
