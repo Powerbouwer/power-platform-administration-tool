@@ -1,7 +1,9 @@
 import { defineConfig } from "vitepress";
+import mermaidConfig from "@unify-js/vitepress-mermaid/config";
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
+  extends: mermaidConfig,
   title: "Power Platform Administration Tool",
   description:
     "Open-source administration and governance toolkit for Microsoft Power Platform, built on the Power Platform Inventory API.",
@@ -31,16 +33,11 @@ export default defineConfig({
         text: "Modules",
         items: [
           { text: "Inventory", link: "/inventory" },
-          { text: "Governance Processes", link: "/governance-processes" },
-          { text: "Maker Hub", link: "/maker-hub" },
+          { text: "Change Monitor", link: "/change-monitor" },
           {
-            text: "Environment Settings Configurator",
-            link: "/environment-settings-configurator",
+            text: "Configuration Management",
+            link: "/configuration-management",
           },
-          { text: "Tenant Monitor", link: "/tenant-monitor" },
-          { text: "Message Center Triage", link: "/message-center-triage" },
-          { text: "Maker Enablement", link: "/maker-enablement" },
-          { text: "Change Viewer", link: "/change-viewer" },
         ],
       },
       { text: "Installation", link: "/installation" },
