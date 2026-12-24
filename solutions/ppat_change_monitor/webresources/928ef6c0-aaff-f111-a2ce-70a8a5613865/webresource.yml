@@ -1,0 +1,13 @@
+WebResource:
+  WebResourceId: '{928ef6c0-aaff-f111-a2ce-70a8a5613865}'
+  Name: ppat_ic_fluent_branch_compare_24_regular
+  DisplayName: ic_fluent_branch_compare_24_regular
+  Description: https://fluenticons.co/icon/branch-compare/
+  WebResourceType: 11
+  IntroducedVersion: 1.0.0.0
+  IsEnabledForMobileClient: 1
+  IsAvailableForMobileOffline: 0
+  IsCustomizable: 1
+  CanBeDeleted: 1
+  IsHidden: 0
+  FileName: /webresources/928ef6c0-aaff-f111-a2ce-70a8a5613865/ppat_ic_fluent_branch_compare_24_regular928EF6C0-AAFF-F111-A2CE-70A8A5613865.svg

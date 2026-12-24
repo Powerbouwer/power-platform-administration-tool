@@ -1,0 +1,69 @@
+savedquery:
+  IsCustomizable: 1
+  CanBeDeleted: 0
+  isquickfindquery: 0
+  isprivate: 0
+  isdefault: 1
+  savedqueryid: '{e3349a81-c84a-4f4c-8095-665739f5851a}'
+  layoutxml:
+    grid:
+      '@name': resultset
+      '@jump': ppat_name
+      '@select': 1
+      '@icon': 1
+      '@preview': 1
+      row:
+        '@name': result
+        '@id': ppat_monitorid
+        cell:
+        - '@name': ppat_name
+          '@width': 300
+        - '@name': ppat_method
+          '@width': 150
+        - '@name': ppat_endpoint
+          '@width': 150
+        - '@name': ppat_headers
+          '@width': 150
+        - '@name': ppat_body
+          '@width': 150
+        - '@name': ppat_trackpropertychanges
+          '@width': 150
+        - '@name': ppat_valuetrackingmode
+          '@width': 150
+        - '@name': ppat_lastknownstate
+          '@width': 150
+        - '@name': ppat_lastcheckedat
+          '@width': 150
+  querytype: 0
+  fetchxml:
+    fetch:
+      '@version': 1.0
+      '@mapping': logical
+      entity:
+        '@name': ppat_monitor
+        attribute:
+        - '@name': ppat_monitorid
+        - '@name': ppat_name
+        - '@name': createdon
+        - '@name': ppat_method
+        - '@name': ppat_endpoint
+        - '@name': ppat_headers
+        - '@name': ppat_body
+        - '@name': ppat_trackpropertychanges
+        - '@name': ppat_valuetrackingmode
+        - '@name': ppat_lastknownstate
+        - '@name': ppat_lastcheckedat
+        order:
+          '@attribute': ppat_name
+          '@descending': false
+        filter:
+          '@type': and
+          condition:
+            '@attribute': statecode
+            '@operator': eq
+            '@value': 0
+  IntroducedVersion: 1.0
+  LocalizedNames:
+    LocalizedName:
+      '@description': Active Monitors
+      '@languagecode': 1033

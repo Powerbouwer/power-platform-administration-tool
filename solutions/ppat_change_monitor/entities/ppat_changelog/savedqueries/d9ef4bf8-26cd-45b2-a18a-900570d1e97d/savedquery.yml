@@ -1,0 +1,60 @@
+savedquery:
+  IsCustomizable: 1
+  CanBeDeleted: 0
+  isquickfindquery: 0
+  isprivate: 0
+  isdefault: 1
+  savedqueryid: '{d9ef4bf8-26cd-45b2-a18a-900570d1e97d}'
+  layoutxml:
+    grid:
+      '@name': resultset
+      '@jump': ppat_name
+      '@select': 1
+      '@icon': 1
+      '@preview': 1
+      row:
+        '@name': result
+        '@id': ppat_changelogid
+        cell:
+        - '@name': ppat_name
+          '@width': 300
+        - '@name': ppat_monitor
+          '@width': 150
+        - '@name': ppat_changetype
+          '@width': 150
+        - '@name': ppat_propertypath
+          '@width': 150
+        - '@name': ppat_previousvalue
+          '@width': 150
+        - '@name': ppat_newvalue
+          '@width': 150
+  querytype: 0
+  fetchxml:
+    fetch:
+      '@version': 1.0
+      '@mapping': logical
+      entity:
+        '@name': ppat_changelog
+        attribute:
+        - '@name': ppat_changelogid
+        - '@name': ppat_name
+        - '@name': createdon
+        - '@name': ppat_monitor
+        - '@name': ppat_changetype
+        - '@name': ppat_propertypath
+        - '@name': ppat_previousvalue
+        - '@name': ppat_newvalue
+        order:
+          '@attribute': ppat_name
+          '@descending': false
+        filter:
+          '@type': and
+          condition:
+            '@attribute': statecode
+            '@operator': eq
+            '@value': 0
+  IntroducedVersion: 1.0
+  LocalizedNames:
+    LocalizedName:
+      '@description': Active Change Logs
+      '@languagecode': 1033

@@ -1,0 +1,17 @@
+RootComponents:
+  RootComponent:
+  - '@type': 1
+    '@schemaName': ppat_changelog
+    '@behavior': 0
+  - '@type': 1
+    '@schemaName': ppat_monitor
+    '@behavior': 0
+  - '@type': 61
+    '@schemaName': ppat_ic_fluent_arrow_clockwise_dashes_settings_24_regular
+    '@behavior': 0
+  - '@type': 61
+    '@schemaName': ppat_ic_fluent_branch_compare_24_regular
+    '@behavior': 0
+  - '@type': 62
+    '@schemaName': ppat_PowerPlatformAdministrationTool
+    '@behavior': 0

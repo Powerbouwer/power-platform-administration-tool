@@ -1,0 +1,54 @@
+AppModuleSiteMap:
+  SiteMapUniqueName: ppat_PowerPlatformAdministrationTool
+  EnableCollapsibleGroups: True
+  ShowHome: True
+  ShowPinned: True
+  ShowRecents: True
+  SiteMap:
+    '@IntroducedVersion': 7.0.0.0
+    Area:
+      '@Id': area_main
+      '@ResourceId': SitemapDesigner.NewTitle
+      '@DescriptionResourceId': SitemapDesigner.NewTitle
+      '@ShowGroups': true
+      '@IntroducedVersion': 7.0.0.0
+      '@ordinalvalue': 0
+      Group:
+        '@Id': group_change_monitor
+        '@ResourceId': SitemapDesigner.NewGroup
+        '@IsProfile': false
+        '@ToolTipResourseId': SitemapDesigner.Unknown
+        '@ordinalvalue': 1
+        '@solutionaction': Added
+        Titles:
+          Title:
+            '@LCID': 1033
+            '@Title': Change Monitor
+        SubArea:
+        - '@Id': subarea_change_monitor_change_log
+          '@VectorIcon': /WebResources/ppat_ic_fluent_branch_compare_24_regular
+          '@Icon': /WebResources/ppat_ic_fluent_branch_compare_24_regular
+          '@Entity': ppat_changelog
+          '@Client': All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web
+          '@AvailableOffline': true
+          '@PassParams': false
+          '@Sku': All,OnPremise,Live,SPLA
+          '@ordinalvalue': 0
+          Titles:
+            Title:
+              '@LCID': 1033
+              '@Title': Change Log
+              '@ordinalvalue': 0
+        - '@Id': subarea_change_monitor_monitors
+          '@VectorIcon': /WebResources/ppat_ic_fluent_arrow_clockwise_dashes_settings_24_regular
+          '@Icon': /WebResources/ppat_ic_fluent_arrow_clockwise_dashes_settings_24_regular
+          '@Entity': ppat_monitor
+          '@Client': All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web
+          '@AvailableOffline': true
+          '@PassParams': false
+          '@Sku': All,OnPremise,Live,SPLA
+          '@ordinalvalue': 1
+  LocalizedNames:
+    LocalizedName:
+      '@description': Power Platform Administration Tool
+      '@languagecode': 1033

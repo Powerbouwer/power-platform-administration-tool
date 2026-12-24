@@ -1,0 +1,140 @@
+systemform:
+  formid: '{56cfaae4-c75a-429f-907c-3b52fc56340b}'
+  IntroducedVersion: 1.0
+  FormPresentation: 1
+  FormActivationState: 1
+  form:
+    tabs:
+      tab:
+        '@verticallayout': true
+        '@id': '{123D9B61-34F0-4EA3-B73F-F9ADA6F7370F}'
+        '@IsUserDefined': 1
+        labels:
+          label:
+            '@description': General
+            '@languagecode': 1033
+        columns:
+          column:
+            '@width': 100%
+            sections:
+              section:
+                '@showlabel': false
+                '@showbar': false
+                '@IsUserDefined': 0
+                '@id': '{50D44FA2-03E5-435B-93B0-A9C87E2763C4}'
+                labels:
+                  label:
+                    '@description': General
+                    '@languagecode': 1033
+                rows:
+                  row:
+                  - cell:
+                      '@id': '{5F9762B9-36CB-45C4-BAD6-3091039185BC}'
+                      labels:
+                        label:
+                          '@description': Name
+                          '@languagecode': 1033
+                      control:
+                        '@id': ppat_name
+                        '@classid': '{4273EDBD-AC1D-40d3-9FB2-095C621B552D}'
+                        '@datafieldname': ppat_name
+                  - cell:
+                      '@id': '{34B282FD-06D8-45A5-A828-6C0A07A3984F}'
+                      labels:
+                        label:
+                          '@description': Owner
+                          '@languagecode': 1033
+                      control:
+                        '@id': ownerid
+                        '@classid': '{270BD3DB-D9AF-4782-9025-509E298DEC0A}'
+                        '@datafieldname': ownerid
+                  - cell:
+                      '@id': '{8de3b9f5-e0e0-4b5a-a813-a6f3dbd7c680}'
+                      labels:
+                        label:
+                          '@description': Method
+                          '@languagecode': 1033
+                      control:
+                        '@id': ppat_method
+                        '@classid': '{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}'
+                        '@datafieldname': ppat_method
+                  - cell:
+                      '@id': '{84a303fd-1c92-4f21-b023-82da776f5426}'
+                      labels:
+                        label:
+                          '@description': Endpoint
+                          '@languagecode': 1033
+                      control:
+                        '@id': ppat_endpoint
+                        '@classid': '{4273edbd-ac1d-40d3-9fb2-095c621b552d}'
+                        '@datafieldname': ppat_endpoint
+                  - cell:
+                      '@id': '{2e7b73d3-0797-4033-92bc-b2961f630a49}'
+                      labels:
+                        label:
+                          '@description': Headers
+                          '@languagecode': 1033
+                      control:
+                        '@id': ppat_headers
+                        '@classid': '{4273edbd-ac1d-40d3-9fb2-095c621b552d}'
+                        '@datafieldname': ppat_headers
+                  - cell:
+                      '@id': '{c6ff3008-3dc7-42e0-8905-2d0411c5f7e3}'
+                      labels:
+                        label:
+                          '@description': Body
+                          '@languagecode': 1033
+                      control:
+                        '@id': ppat_body
+                        '@classid': '{4273edbd-ac1d-40d3-9fb2-095c621b552d}'
+                        '@datafieldname': ppat_body
+                  - cell:
+                      '@id': '{95c14093-4f3a-48e6-8d17-668b7119ea73}'
+                      labels:
+                        label:
+                          '@description': Track Property Changes
+                          '@languagecode': 1033
+                      control:
+                        '@id': ppat_trackpropertychanges
+                        '@classid': '{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}'
+                        '@datafieldname': ppat_trackpropertychanges
+                  - cell:
+                      '@id': '{085fb582-d394-49fc-8c25-0caf99d97ead}'
+                      labels:
+                        label:
+                          '@description': Value Tracking Mode
+                          '@languagecode': 1033
+                      control:
+                        '@id': ppat_valuetrackingmode
+                        '@classid': '{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}'
+                        '@datafieldname': ppat_valuetrackingmode
+                  - cell:
+                      '@id': '{4fd0a70f-6d17-4aa4-b98c-bb09bb6be1a5}'
+                      labels:
+                        label:
+                          '@description': Last Known State
+                          '@languagecode': 1033
+                      control:
+                        '@id': ppat_lastknownstate
+                        '@classid': '{4273edbd-ac1d-40d3-9fb2-095c621b552d}'
+                        '@datafieldname': ppat_lastknownstate
+                  - cell:
+                      '@id': '{1eb7a60d-5a4a-408d-b614-60f3a70be4af}'
+                      labels:
+                        label:
+                          '@description': Last Checked At
+                          '@languagecode': 1033
+                      control:
+                        '@id': ppat_lastcheckedat
+                        '@classid': '{5b773807-9fb2-42db-97c3-7a91eff8adff}'
+                        '@datafieldname': ppat_lastcheckedat
+  IsCustomizable: 1
+  CanBeDeleted: 1
+  LocalizedNames:
+    LocalizedName:
+      '@description': Information
+      '@languagecode': 1033
+  Descriptions:
+    Description:
+      '@description': A form for this entity.
+      '@languagecode': 1033
