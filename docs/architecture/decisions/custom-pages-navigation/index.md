@@ -1,5 +1,5 @@
 ---
-title: " Custom pages navigation"
+title: "Custom pages navigation"
 issue: 75
 issueUrl: "https://github.com/Powerbouwer/power-platform-administration-tool/issues/75"
 scope: "Core"
@@ -16,11 +16,9 @@ Core
 
 ### Context and problem statement
 
-Through PPAT, we want to offer users a navigation item for each resource type in a model-driven app. This makes it easy to navigate based on all available resource types.
+PPAT should provide a navigation item for each resource type in a model-driven app. This lets users navigate among the available resource types.
 
-We also want to use one custom page to provide visibility into all resource types. We do not want to copy custom pages for each resource because of management, changes, and lifecycle management. This custom page contains a View (a grid with the retrieved data/resources) and a Form (a form with details for the selected resource).
-
-Based on the above, we need to find a way to configure navigation (the default in model-driven apps) so that each navigation item in the Inventory group refers to the same custom page, while passing information to the custom page so it can determine which data to retrieve and display.
+One reusable custom page should show any resource type. Duplicating pages for each type would increase maintenance and complicate changes and lifecycle management. The page contains a view (a grid with retrieved data) and a form with details for the selected resource.
 
 ### Decision drivers
 
@@ -36,16 +34,14 @@ Based on the above, we need to find a way to configure navigation (the default i
 
 ### Decision outcome
 
-Navigation Link
-
-We decided to use the Navigation Link option in model-driven apps. This lets us call a relative URL and pass two query parameters to the URL. These query parameters are available by default (as documented by Microsoft) and can be used in the custom page. They are:
+Use a Navigation Link in the model-driven app. It calls a relative address and passes two query parameters to the custom page. Microsoft documents these parameters, and custom pages can read them by default:
 
 - entityName ( &etn={entityname} )
 - recordId ( &etn={entityname} )
 
-Normally, `entityName` is used to control navigation based on Dataverse tables. In this case, we can "misuse" this parameter to pass information to the custom page.
+Dataverse tables normally use `entityName` to control navigation. Here, use this parameter to pass information to the custom page instead.
 
-The navigation link then looks as follows:
+The navigation address looks like this:
 
 `/main.aspx?pagetype=custom&name=ppat_ppatresources_2c91b&etn=microsoft.powerapps/canvasapps`
 
