@@ -18,7 +18,7 @@ AppModuleSiteMap:
         '@ResourceId': SitemapDesigner.NewGroup
         '@IsProfile': false
         '@ToolTipResourseId': SitemapDesigner.Unknown
-        '@ordinalvalue': 1
+        '@ordinalvalue': 4000
         '@solutionaction': Added
         Titles:
           Title:
