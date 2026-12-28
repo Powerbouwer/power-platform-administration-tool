@@ -109,16 +109,6 @@ systemform:
                         '@classid': '{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}'
                         '@datafieldname': ppat_valuetrackingmode
                   - cell:
-                      '@id': '{4fd0a70f-6d17-4aa4-b98c-bb09bb6be1a5}'
-                      labels:
-                        label:
-                          '@description': Last Known State
-                          '@languagecode': 1033
-                      control:
-                        '@id': ppat_lastknownstate
-                        '@classid': '{4273edbd-ac1d-40d3-9fb2-095c621b552d}'
-                        '@datafieldname': ppat_lastknownstate
-                  - cell:
                       '@id': '{1eb7a60d-5a4a-408d-b614-60f3a70be4af}'
                       labels:
                         label:

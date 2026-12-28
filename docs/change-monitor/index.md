@@ -6,7 +6,7 @@ layout: doc
 # Change monitor
 
 The change monitor helps administrators discover features added to or removed from Power Platform APIs by tracking JSON response property paths.
-PPAT maintainers can use these changes to develop and maintain PPAT, while Power Platform administrators can use them to keep configuration management profiles current.
+PPAT maintainers can use these changes to develop and maintain PPAT, while Power Platform administrators can use them to keep Configuration Management profiles current.
 
 For example, a new property path in an Inventory API response may reveal a setting to add to a configuration management profile. A deleted path may indicate that an administrator should remove a setting from a profile.
 
@@ -14,7 +14,7 @@ The change monitor tracks the presence of property paths, not changes to their v
 
 ## How it works
 
-The change monitor uses one app registration with read permissions for the monitored APIs. The source table contains the endpoints to check.
+The change monitor uses the [HTTP with Microsoft Entra ID (preauthorized)](https://learn.microsoft.com/en-us/connectors/webcontents/) connector. The connection account needs access to the monitored APIs. The source table contains the endpoints to check.
 
 1. A Power Automate flow reads the endpoints from the source table and retrieves a JSON response snapshot from each endpoint.
 2. The flow compares the property paths in each snapshot with the previous snapshot. The first snapshot provides the baseline for later comparisons.

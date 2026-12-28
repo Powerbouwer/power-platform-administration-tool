@@ -30,8 +30,6 @@ savedquery:
           '@width': 150
         - '@name': ppat_valuetrackingmode
           '@width': 150
-        - '@name': ppat_lastknownstate
-          '@width': 150
         - '@name': ppat_lastcheckedat
           '@width': 150
   querytype: 0
@@ -51,7 +49,6 @@ savedquery:
         - '@name': ppat_body
         - '@name': ppat_trackpropertychanges
         - '@name': ppat_valuetrackingmode
-        - '@name': ppat_lastknownstate
         - '@name': ppat_lastcheckedat
         order:
           '@attribute': ppat_name
