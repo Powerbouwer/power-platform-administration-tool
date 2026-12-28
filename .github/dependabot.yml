@@ -53,6 +53,7 @@ updates:
       timezone: Europe/Amsterdam
     cooldown:
       default-days: 7
+
   - package-ecosystem: devcontainers
     directory: /
     schedule:
