@@ -6,11 +6,12 @@
       "version": "26.13.1",
       "npmVersion": "11.20.0"
     },
-    "ghcr.io/devcontainers/features/dotnet:2": {
-      "version": "10.0"
-    }
+    "ghcr.io/devcontainers/features/python:1": { "version": "3.12.16" },
+    "ghcr.io/devcontainers/features/dotnet:2": { "version": "10.0.405" },
+    "ghcr.io/devcontainers/features/azure-cli:1": { "version": "2.90.0" },
+    "ghcr.io/devcontainers/features/github-cli:1": { "version": "2.107.0" }
   },
-  "postCreateCommand": "dotnet tool restore",
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
   "forwardPorts": [5173, 4173],
   "portsAttributes": {
     "5173": {
