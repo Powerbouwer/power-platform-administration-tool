@@ -1,0 +1,30 @@
+AppModuleSiteMap:
+  SiteMapUniqueName: ppat_PowerPlatformAdministrationTool
+  EnableCollapsibleGroups: True
+  ShowHome: True
+  ShowPinned: True
+  ShowRecents: True
+  SiteMap:
+    '@IntroducedVersion': 7.0.0.0
+    Area:
+      '@Id': area_main
+      '@ResourceId': SitemapDesigner.NewTitle
+      '@DescriptionResourceId': SitemapDesigner.NewTitle
+      '@ShowGroups': true
+      '@IntroducedVersion': 7.0.0.0
+      '@ordinalvalue': 0
+      Group:
+        '@Id': group_inventory
+        '@ResourceId': SitemapDesigner.NewGroup
+        '@IsProfile': false
+        '@ToolTipResourseId': SitemapDesigner.Unknown
+        '@ordinalvalue': 1
+        '@solutionaction': Added
+        Titles:
+          Title:
+            '@LCID': 1033
+            '@Title': Inventory
+  LocalizedNames:
+    LocalizedName:
+      '@description': Power Platform Administration Tool
+      '@languagecode': 1033

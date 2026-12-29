@@ -1,0 +1,167 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_powerplatformadminv2": {
+        "api": {
+          "name": "shared_powerplatformadminv2"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "ppat_PowerPlatformAdminsV2"
+        },
+        "runtimeSource": "invoker"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "PowerAppV2",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "ResourceType",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Please enter your input",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text_1": {
+                  "title": "ResourceSubtype",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Please enter your input",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text_2": {
+                  "title": "EnvironmentID",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Please enter your input",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text_3": {
+                  "title": "ResourceID",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Please enter your input",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text_4": {
+                  "title": "Metrics",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "[\n  \"powerapps.app_launch\",\n  \"powerapps.app_launch_count\",\n  \"powerapps.data_requests\",\n  \"powerapps.data_requests_latency\",\n  \"powerapps.time_to_interactive\"\n]",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "text",
+                "text_1",
+                "text_2",
+                "text_3",
+                "text_4"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "fe24a44d-b394-4801-ac59-f2846d4391d4"
+          }
+        }
+      },
+      "actions": {
+        "Export_completed_daily_resource_metrics_(preview)": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "api-version": "2024-10-01",
+              "environmentId": "@triggerBody()['text_2']",
+              "resourceType": "@triggerBody()['text']",
+              "resourceSubType": "@triggerBody()['text_1']",
+              "body/resourceIds": [
+                "@triggerBody()['text_3']"
+              ],
+              "body/timeRange/startDate": "@addDays(outputs('Compose_|_Enddate'), -28, 'yyyy-MM-dd')",
+              "body/timeRange/endDate": "@outputs('Compose_|_Enddate')"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_powerplatformadminv2",
+              "operationId": "ExportMetrics",
+              "connectionName": "shared_powerplatformadminv2"
+            }
+          },
+          "runAfter": {
+            "Compose_|_Enddate": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "d293ae3b-d24e-4674-b97d-d0048065a903"
+          }
+        },
+        "Compose_|_Enddate": {
+          "type": "Compose",
+          "inputs": "@utcNow('yyyy-MM-dd')",
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "cbce2ad3-30a6-4a66-a128-24c4367342b4"
+          }
+        },
+        "Compose": {
+          "type": "Compose",
+          "inputs": "@string(body('Export_completed_daily_resource_metrics_(preview)')?['resourceMetrics']?[0]?['scopeMetrics'])",
+          "runAfter": {
+            "Export_completed_daily_resource_metrics_(preview)": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "0cd24f6e-63b1-4c5e-b4f6-607a0a36ebf6"
+          }
+        },
+        "Respond_to_a_Power_App_or_flow": {
+          "type": "Response",
+          "kind": "PowerApp",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "response": {
+                  "title": "response",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                }
+              },
+              "additionalProperties": {}
+            },
+            "statusCode": 200,
+            "body": {
+              "response": "@{\n \n\n\nconcat(\n  '{\"scopeMetrics\":',\n  string(body('Export_completed_daily_resource_metrics_(preview)')?['resourceMetrics']?[0]?['scopeMetrics']),\n  '}'\n)  }"
+            }
+          },
+          "runAfter": {
+            "Compose": [
+              "SUCCEEDED"
+            ]
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

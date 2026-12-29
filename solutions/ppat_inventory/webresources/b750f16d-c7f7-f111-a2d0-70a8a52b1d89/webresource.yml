@@ -1,0 +1,12 @@
+WebResource:
+  WebResourceId: '{b750f16d-c7f7-f111-a2d0-70a8a52b1d89}'
+  Name: ppat_icon-codeapp
+  DisplayName: icon code-app
+  WebResourceType: 11
+  IntroducedVersion: 1.0.0.1
+  IsEnabledForMobileClient: 0
+  IsAvailableForMobileOffline: 0
+  IsCustomizable: 1
+  CanBeDeleted: 1
+  IsHidden: 0
+  FileName: /webresources/b750f16d-c7f7-f111-a2d0-70a8a52b1d89/ppat_icon-codeappB750F16D-C7F7-F111-A2D0-70A8A52B1D89.svg

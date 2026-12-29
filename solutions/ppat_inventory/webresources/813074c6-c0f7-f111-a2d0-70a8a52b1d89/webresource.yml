@@ -1,0 +1,12 @@
+WebResource:
+  WebResourceId: '{813074c6-c0f7-f111-a2d0-70a8a52b1d89}'
+  Name: ppat_icon-connectionreferences
+  DisplayName: icon connection-references
+  WebResourceType: 11
+  IntroducedVersion: 1.0.0.1
+  IsEnabledForMobileClient: 0
+  IsAvailableForMobileOffline: 0
+  IsCustomizable: 1
+  CanBeDeleted: 1
+  IsHidden: 0
+  FileName: /webresources/813074c6-c0f7-f111-a2d0-70a8a52b1d89/ppat_icon-connectionreferences813074C6-C0F7-F111-A2D0-70A8A52B1D89.svg

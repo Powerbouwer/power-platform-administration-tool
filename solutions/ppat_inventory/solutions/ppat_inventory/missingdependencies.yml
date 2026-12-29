@@ -1,0 +1,25 @@
+MissingDependencies:
+  MissingDependency:
+  - Required:
+      '@type': 61
+      '@schemaName': ppat_ic_fluent_globe_24_regular
+      '@displayName': ppat_ic_fluent_globe_24_regular
+      '@solution': ppat_core (1.0.0.0)
+    Dependent:
+      '@type': 62
+      '@schemaName': ppat_PowerPlatformAdministrationTool
+  - Required:
+      '@type': 61
+      '@schemaName': ppat_website
+      '@displayName': ppat_website
+      '@solution': ppat_core (1.0.0.0)
+    Dependent:
+      '@type': 62
+      '@schemaName': ppat_PowerPlatformAdministrationTool
+  - Required:
+      '@type': 62
+      '@schemaName': ppat_PowerPlatformAdministrationTool
+      '@solution': ppat_core (1.0.0.0)
+    Dependent:
+      '@type': 62
+      '@schemaName': ppat_PowerPlatformAdministrationTool
