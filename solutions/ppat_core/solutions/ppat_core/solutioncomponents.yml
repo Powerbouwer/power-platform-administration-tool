@@ -1,6 +1,5 @@
 SolutionComponents:
   Component:
-  - '@path': /appmodules/ppat_PowerPlatformAdministrationTool
   - '@path': /appmodulesitemaps/ppat_PowerPlatformAdministrationTool
   - '@path': /dvtablesearchs/7ae34621-84ff-f111-a2cc-7ced8d8f2200
   - '@path': /publishers/ppat
