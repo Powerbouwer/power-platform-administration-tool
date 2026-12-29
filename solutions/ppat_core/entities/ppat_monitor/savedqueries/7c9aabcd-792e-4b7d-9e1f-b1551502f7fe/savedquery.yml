@@ -1,0 +1,47 @@
+savedquery:
+  IsCustomizable: 1
+  CanBeDeleted: 0
+  isquickfindquery: 0
+  isprivate: 0
+  isdefault: 1
+  savedqueryid: '{7c9aabcd-792e-4b7d-9e1f-b1551502f7fe}'
+  layoutxml:
+    grid:
+      '@name': ppat_monitors
+      '@jump': ppat_name
+      '@select': 1
+      '@icon': 1
+      '@preview': 1
+      row:
+        '@name': ppat_monitor
+        '@id': ppat_monitorid
+        cell:
+        - '@name': ppat_name
+          '@width': 300
+        - '@name': createdon
+          '@width': 125
+  querytype: 2
+  fetchxml:
+    fetch:
+      '@version': 1.0
+      '@mapping': logical
+      entity:
+        '@name': ppat_monitor
+        attribute:
+        - '@name': ppat_monitorid
+        - '@name': ppat_name
+        - '@name': createdon
+        order:
+          '@attribute': ppat_name
+          '@descending': false
+        filter:
+          '@type': and
+          condition:
+            '@attribute': statecode
+            '@operator': eq
+            '@value': 0
+  IntroducedVersion: 1.0
+  LocalizedNames:
+    LocalizedName:
+      '@description': Monitor Associated View
+      '@languagecode': 1033

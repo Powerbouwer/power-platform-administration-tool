@@ -17,7 +17,7 @@ AppModuleSiteMap:
           '@LCID': 1033
           '@Title': Main Area
       Group:
-        '@Id': group_core
+      - '@Id': group_core
         '@ResourceId': SitemapDesigner.NewGroup
         '@DescriptionResourceId': SitemapDesigner.NewGroup
         '@IntroducedVersion': 7.0.0.0
@@ -41,6 +41,33 @@ AppModuleSiteMap:
             Title:
               '@LCID': 1033
               '@Title': Website
+      - '@Id': group_changemonitor
+        '@ResourceId': SitemapDesigner.NewGroup
+        '@IsProfile': false
+        '@ToolTipResourseId': SitemapDesigner.Unknown
+        Titles:
+          Title:
+            '@LCID': 1033
+            '@Title': Change Monitor
+        SubArea:
+        - '@Id': subarea_changemonitor_changelog
+          '@Icon': /_imgs/imagestrips/transparent_spacer.gif
+          '@Entity': ppat_changelog
+          '@Client': All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web
+          '@AvailableOffline': true
+          '@PassParams': false
+          '@Sku': All,OnPremise,Live,SPLA
+          Titles:
+            Title:
+              '@LCID': 1033
+              '@Title': Change Log
+        - '@Id': subarea_changemonitor_monitors
+          '@Icon': /_imgs/imagestrips/transparent_spacer.gif
+          '@Entity': ppat_monitor
+          '@Client': All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web
+          '@AvailableOffline': true
+          '@PassParams': false
+          '@Sku': All,OnPremise,Live,SPLA
   LocalizedNames:
     LocalizedName:
       '@description': Power Platform Administration Tool

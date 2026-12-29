@@ -1,0 +1,40 @@
+attribute:
+  '@PhysicalName': ppat_LastKnownState
+  Type: ntext
+  Name: ppat_lastknownstate
+  LogicalName: ppat_lastknownstate
+  RequiredLevel: none
+  DisplayMask: ValidForAdvancedFind|ValidForForm|ValidForGrid
+  ImeMode: auto
+  ValidForUpdateApi: 1
+  ValidForReadApi: 1
+  ValidForCreateApi: 1
+  IsCustomField: 1
+  IsAuditEnabled: 1
+  IsSecured: 0
+  IntroducedVersion: 1.0
+  IsCustomizable: 1
+  IsRenameable: 1
+  CanModifySearchSettings: 1
+  CanModifyRequirementLevelSettings: 1
+  CanModifyAdditionalSettings: 1
+  SourceType: 0
+  IsGlobalFilterEnabled: 0
+  IsSortableEnabled: 0
+  CanModifyGlobalFilterSettings: 1
+  CanModifyIsSortableSettings: 1
+  IsDataSourceSecret: 0
+  IsSearchable: 0
+  IsFilterable: 0
+  IsRetrievable: 0
+  IsLocalizable: 0
+  Format: text
+  MaxLength: 1048576
+  displaynames:
+    displayname:
+      '@description': Last Known State
+      '@languagecode': 1033
+  Descriptions:
+    Description:
+      '@description': This field stores the last know state and is used for diff mapping.
+      '@languagecode': 1033

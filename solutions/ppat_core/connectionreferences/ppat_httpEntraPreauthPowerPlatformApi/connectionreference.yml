@@ -1,0 +1,8 @@
+connectionreference:
+  '@connectionreferencelogicalname': ppat_httpEntraPreauthPowerPlatformApi
+  connectionreferencedisplayname: PPAT - HTTP Entra preauth - Power Platform API
+  connectorid: /providers/Microsoft.PowerApps/apis/shared_webcontents
+  iscustomizable: 1
+  promptingbehavior: 0
+  statecode: 0
+  statuscode: 1
