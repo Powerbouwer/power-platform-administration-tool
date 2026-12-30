@@ -6,7 +6,6 @@ SolutionComponents:
   - '@path': /connectionreferences/ppat_MicrosoftDataverse
   - '@path': /connectionreferences/ppat_PowerPlatformAdminsV2
   - '@path': /connectionreferences/ppat_httpEntraPreauthPowerPlatformApi
-  - '@path': /dvtablesearchs/7ae34621-84ff-f111-a2cc-7ced8d8f2200
   - '@path': /entities/ppat_changelog
   - '@path': /entities/ppat_changelog/attributes/createdby.yml
   - '@path': /entities/ppat_changelog/attributes/createdon.yml
