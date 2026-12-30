@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        :root {
+            color-scheme: light dark;
+            --fallback-background: #f5f5f5;
+            --fallback-foreground: #242424;
+            --fallback-muted: #707070;
+            --fallback-border: #e0e0e0;
+            --fallback-key: #005a9e;
+            --fallback-string: #107c10;
+            --fallback-number: #854c00;
+            --fallback-literal: #5c2e91;
+            --fallback-error: #b10e1e;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --fallback-background: #141414;
+                --fallback-foreground: #ffffff;
+                --fallback-muted: #adadad;
+                --fallback-border: #333333;
+                --fallback-key: #8bc5ff;
+                --fallback-string: #87dc87;
+                --fallback-number: #ffce82;
+                --fallback-literal: #dab7ff;
+                --fallback-error: #ff999f;
+            }
+        }
+
+        html[data-theme="dark"] {
+            color-scheme: dark;
+            --fallback-background: #141414;
+            --fallback-foreground: #ffffff;
+            --fallback-muted: #adadad;
+            --fallback-border: #333333;
+            --fallback-key: #8bc5ff;
+            --fallback-string: #87dc87;
+            --fallback-number: #ffce82;
+            --fallback-literal: #dab7ff;
+            --fallback-error: #ff999f;
+        }
+
+        html[data-theme="light"] {
+            color-scheme: light;
+            --fallback-background: #f5f5f5;
+            --fallback-foreground: #242424;
+            --fallback-muted: #707070;
+            --fallback-border: #e0e0e0;
+            --fallback-key: #005a9e;
+            --fallback-string: #107c10;
+            --fallback-number: #854c00;
+            --fallback-literal: #5c2e91;
+            --fallback-error: #b10e1e;
+        }
+
+        * { box-sizing: border-box; }
+        [hidden] { display: none !important; }
+        html, body { height: 100%; margin: 0; background: transparent; }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            color: var(--colorNeutralForeground1, var(--fallback-foreground));
+            font: 13px "Segoe UI", sans-serif;
+        }
+
+        #toolbar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 4px 0 8px;
+            min-height: 36px;
+        }
+
+        #format {
+            font: inherit;
+            color: inherit;
+            background: var(--colorNeutralBackground1, var(--fallback-background));
+            border: 1px solid var(--colorNeutralStroke2, var(--fallback-border));
+            border-radius: var(--borderRadiusMedium, 4px);
+            padding: 5px 12px;
+            cursor: pointer;
+        }
+
+        #format:disabled { opacity: .6; cursor: default; }
+        #status { min-width: 0; overflow-wrap: anywhere; color: var(--colorNeutralForeground3, var(--fallback-muted)); }
+        #status[data-error="true"] { color: var(--colorPaletteRedForeground1, var(--fallback-error)); }
+
+        #viewer {
+            display: flex;
+            flex: 1;
+            min-height: 0;
+            overflow: hidden;
+            border-radius: var(--borderRadiusMedium, 4px);
+            background: var(--colorNeutralBackground3, var(--fallback-background));
+            font: 13px/20px Consolas, "Courier New", monospace;
+            tab-size: 4;
+        }
+
+        #viewer:focus-within { outline: 1px solid var(--colorBrandStroke1, #0078d4); outline-offset: -1px; }
+        #viewer[data-invalid="true"] { outline: 1px solid var(--colorPaletteRedForeground1, var(--fallback-error)); outline-offset: -1px; }
+
+        #gutter {
+            flex: 0 0 auto;
+            min-width: 44px;
+            padding: 0 12px;
+            overflow: hidden;
+            text-align: right;
+            color: var(--colorNeutralForeground3, var(--fallback-muted));
+            border-right: 1px solid var(--colorNeutralStroke2, var(--fallback-border));
+            user-select: none;
+        }
+
+        #content { flex: 1; min-width: 0; position: relative; overflow: hidden; }
+
+        #lineNumbers, #highlight, #editor {
+            font: inherit;
+            letter-spacing: normal;
+            tab-size: inherit;
+            white-space: pre;
+            margin: 0;
+        }
+
+        #lineNumbers { padding: 8px 0; }
+
+        #mirror {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        #highlight {
+            width: max-content;
+            min-width: 100%;
+            padding: 8px 12px;
+            color: var(--colorNeutralForeground1, var(--fallback-foreground));
+        }
+
+        #editor {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            padding: 8px 12px;
+            border: 0;
+            outline: 0;
+            resize: none;
+            overflow: auto;
+            background: transparent;
+            color: transparent;
+            caret-color: var(--colorNeutralForeground1, var(--fallback-foreground));
+            -webkit-text-fill-color: transparent;
+        }
+
+        #editor::selection {
+            background: rgba(0, 120, 212, .25);
+            color: transparent;
+        }
+
+        .key { color: var(--colorBrandForeground1, var(--fallback-key)); }
+        .string { color: var(--colorPaletteGreenForeground1, var(--fallback-string)); }
+        .number { color: var(--colorPaletteMarigoldForeground2, var(--fallback-number)); }
+        .literal { color: var(--colorPalettePurpleForeground2, var(--fallback-literal)); }
+
+        @media (forced-colors: active) {
+            #mirror { display: none; }
+            #editor { color: CanvasText; -webkit-text-fill-color: CanvasText; }
+            #editor::selection { color: HighlightText; background: Highlight; }
+        }
+    </style>
+</head>
+<body>
+    <div id="toolbar" hidden>
+        <button id="format" type="button">Format JSON</button>
+        <span id="status" role="status" aria-live="polite"></span>
+    </div>
+
+    <div id="viewer">
+        <div id="gutter" aria-hidden="true"><pre id="lineNumbers"></pre></div>
+        <div id="content">
+            <div id="mirror" aria-hidden="true"><pre id="highlight"></pre></div>
+            <textarea id="editor" aria-label="JSON" wrap="off" readonly
+                spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+        </div>
+    </div>
+
+    <script>
+        "use strict";
+
+        // data=ppat_column or data=ppat_column;readonly or data=ppat_column;edit
+        const configuration = new URLSearchParams(location.search).get("data") || "";
+        const [columnName, mode = "readonly"] = configuration.split(";").map(value => value.trim());
+        const requestedEdit = mode.toLowerCase() === "edit";
+        const editor = document.getElementById("editor");
+        const highlight = document.getElementById("highlight");
+        const mirror = document.getElementById("mirror");
+        const gutter = document.getElementById("gutter");
+        const lineNumbers = document.getElementById("lineNumbers");
+        const viewer = document.getElementById("viewer");
+        const toolbar = document.getElementById("toolbar");
+        const status = document.getElementById("status");
+        const format = document.getElementById("format");
+
+        const themeProperties = [
+            "--colorNeutralBackground1", "--colorNeutralBackground3",
+            "--colorNeutralForeground1", "--colorNeutralForeground3",
+            "--colorNeutralStroke2", "--borderRadiusMedium",
+            "--colorBrandForeground1", "--colorBrandStroke1",
+            "--colorPaletteGreenForeground1", "--colorPaletteMarigoldForeground2",
+            "--colorPalettePurpleForeground2", "--colorPaletteRedForeground1"
+        ];
+
+        let themeObserver, themeUpdate = 0, form, attribute, editable = false;
+        let lastValue, initialized = false, writeError = "", pendingChange = false;
+        const notificationId = "ppat_json_editor_" + columnName;
+
+        function inheritTheme() {
+            try {
+                const frame = window.frameElement;
+                if (!frame) return;
+                const styles = frame.ownerDocument.defaultView.getComputedStyle(frame);
+                const root = document.documentElement;
+
+                for (const property of themeProperties) {
+                    const value = styles.getPropertyValue(property).trim();
+                    if (value) root.style.setProperty(property, value);
+                    else root.style.removeProperty(property);
+                }
+
+                const foreground = styles.getPropertyValue("--colorNeutralForeground1").trim();
+                if (foreground) {
+                    const probe = document.createElement("span");
+                    probe.style.color = foreground;
+                    document.body.appendChild(probe);
+                    const rgb = getComputedStyle(probe).color.match(/[\d.]+/g);
+                    probe.remove();
+                    if (rgb && rgb.length >= 3) {
+                        const [r, g, b] = rgb.map(Number);
+                        root.dataset.theme = (r * .299 + g * .587 + b * .114 > 128) ? "dark" : "light";
+                    } else delete root.dataset.theme;
+                } else delete root.dataset.theme;
+            } catch {
+                // Host DOM access is unsupported; CSS color-scheme remains the fallback.
+            }
+        }
+
+        function scheduleThemeUpdate() {
+            cancelAnimationFrame(themeUpdate);
+            themeUpdate = requestAnimationFrame(inheritTheme);
+        }
+
+        function watchTheme() {
+            inheritTheme();
+            try {
+                const frame = window.frameElement;
+                if (!frame) return;
+                themeObserver = new MutationObserver(scheduleThemeUpdate);
+                for (let element = frame; element; element = element.parentElement) {
+                    themeObserver.observe(element, {
+                        attributes: true,
+                        attributeFilter: ["class", "style", "data-theme", "data-color-scheme"]
+                    });
+                }
+            } catch { /* Fallback remains available. */ }
+        }
+
+        // Validate without reserializing numbers, strings or duplicate member names.
+        function validate(text) {
+            if (!text.trim()) return "";
+            try { JSON.parse(text); return ""; }
+            catch (error) { return error.message; }
+        }
+
+        function prettyJson(text) {
+            if (!text.trim()) return "";
+            JSON.parse(text);
+            const tokens = text.match(/"(?:\\.|[^"\\])*"|[{}\[\],:]|[^\s{}\[\],:]+/g) || [];
+            let depth = 0, result = "";
+            const newline = () => "\n" + "    ".repeat(depth);
+
+            tokens.forEach((token, index) => {
+                const previous = tokens[index - 1], next = tokens[index + 1];
+                if (token === "{" || token === "[") {
+                    result += token;
+                    depth++;
+                    if (next !== "}" && next !== "]") result += newline();
+                } else if (token === "}" || token === "]") {
+                    depth--;
+                    if (previous !== "{" && previous !== "[") result += newline();
+                    result += token;
+                } else if (token === ",") {
+                    result += "," + newline();
+                } else if (token === ":") {
+                    result += ": ";
+                } else result += token;
+            });
+            return result;
+        }
+
+        function syntaxHighlight(text) {
+            const fragment = document.createDocumentFragment();
+            const pattern = /"(?:\\.|[^"\\])*"|-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?|\b(?:true|false|null)\b/g;
+            let position = 0;
+
+            for (const match of text.matchAll(pattern)) {
+                if (match.index > position) {
+                    fragment.append(document.createTextNode(text.slice(position, match.index)));
+                }
+
+                const token = match[0];
+                const node = document.createElement("span");
+                position = match.index + token.length;
+                node.className = token.startsWith('"')
+                    ? (/^\s*:/.test(text.slice(position)) ? "key" : "string")
+                    : (/^-?\d/.test(token) ? "number" : "literal");
+                node.textContent = token;
+                fragment.append(node);
+            }
+
+            fragment.append(document.createTextNode(text.slice(position) + "\n"));
+            highlight.replaceChildren(fragment);
+        }
+
+        function syncScroll() {
+            highlight.style.transform = "translate(" + (-editor.scrollLeft) + "px," + (-editor.scrollTop) + "px)";
+            lineNumbers.style.transform = "translateY(" + (-editor.scrollTop) + "px)";
+            // Keep overlay text out of the textarea's native scrollbar area.
+            mirror.style.width = editor.clientWidth + "px";
+            mirror.style.height = editor.clientHeight + "px";
+            gutter.style.height = editor.clientHeight + "px";
+        }
+
+        function paint() {
+            const text = editor.value;
+            syntaxHighlight(text);
+            lineNumbers.textContent = text || editable
+                ? text.split("\n").map((_, index) => index + 1).join("\n")
+                : "";
+            syncScroll();
+        }
+
+        function updateStatus() {
+            const error = writeError || validate(editor.value);
+            status.textContent = error || (editor.value.trim() ? "Valid JSON" : "Empty");
+            status.dataset.error = String(Boolean(error));
+            viewer.dataset.invalid = String(editable && Boolean(error));
+            editor.setAttribute("aria-invalid", String(editable && Boolean(error)));
+            format.disabled = !editable || Boolean(error) || !editor.value.trim();
+            if (!error) form?.ui?.clearFormNotification(notificationId);
+            return error;
+        }
+
+        function render() {
+            try {
+                const raw = attribute.getValue();
+                if (initialized && raw === lastValue) return;
+                initialized = true;
+                lastValue = raw;
+                const text = raw == null ? "" : String(raw);
+
+                try { editor.value = prettyJson(text); }
+                catch { editor.value = text; }
+                writeError = "";
+                pendingChange = false;
+                paint();
+                if (editable) updateStatus();
+            } catch (error) { showError(error.message); }
+        }
+
+        function synchronize() {
+            if (!editable) return;
+            writeError = "";
+            const value = editor.value === "" ? null : editor.value;
+            try {
+                if (attribute.getValue() !== value) {
+                    attribute.setValue(value);
+                    lastValue = attribute.getValue();
+                    if (lastValue !== value) {
+                        throw new Error("The field did not accept the entered value.");
+                    }
+                    pendingChange = true;
+                }
+            } catch (error) { writeError = error.message; }
+
+            paint();
+            updateStatus();
+        }
+
+        function notifyChange() {
+            if (!editable || !pendingChange || updateStatus()) return;
+            pendingChange = false;
+            attribute.fireOnChange();
+        }
+
+        function onSave(executionContext) {
+            if (!editable) return;
+            const error = updateStatus();
+
+            if (error) {
+                executionContext.getEventArgs().preventDefault();
+                form.ui.setFormNotification(
+                    "Cannot save " + columnName + ": " + error,
+                    "ERROR", notificationId
+                );
+            }
+        }
+
+        function showError(message) {
+            editor.value = message;
+            editor.readOnly = true;
+            editable = false;
+            toolbar.hidden = true;
+            paint();
+        }
+
+        function setup() {
+            if (!columnName) throw new Error("Missing data parameter.");
+            if (!["readonly", "edit"].includes(mode.toLowerCase()))
+                throw new Error("Invalid mode: " + mode);
+
+            form = parent.Xrm.Page;
+            attribute = form.getAttribute(columnName);
+
+            if (!attribute || typeof attribute.getValue !== "function")
+                throw new Error("Invalid column: " + columnName);
+
+            if (requestedEdit) {
+                const privilege = attribute.getUserPrivilege?.();
+                const type = form.ui.getFormType();
+                editable = (type === 1 || type === 2) &&
+                    (!privilege || (type === 1 ? privilege.canCreate : privilege.canUpdate)) &&
+                    attribute.getSubmitMode() !== "never";
+
+                // Do not enable editing unless save validation can be registered.
+                if (editable) form.data.entity.addOnSave(onSave);
+            }
+
+            editor.readOnly = !editable;
+            toolbar.hidden = !editable;
+            editor.setAttribute("aria-label", editable ? "JSON editor" : "JSON viewer");
+            render();
+            attribute.addOnChange(render);
+        }
+
+        editor.addEventListener("scroll", syncScroll);
+        editor.addEventListener("input", synchronize);
+        editor.addEventListener("blur", notifyChange);
+
+        format.addEventListener("click", () => {
+            if (!editable) return;
+            try {
+                editor.value = prettyJson(editor.value);
+                synchronize();
+                notifyChange();
+                editor.focus();
+            } catch (error) {
+                writeError = error.message;
+                updateStatus();
+            }
+        });
+
+        const resizeObserver = new ResizeObserver(syncScroll);
+        resizeObserver.observe(editor);
+
+        watchTheme();
+        window.addEventListener("focus", scheduleThemeUpdate);
+        window.matchMedia("(prefers-color-scheme: dark)")
+            .addEventListener("change", scheduleThemeUpdate);
+
+        try { setup(); }
+        catch (error) { showError(error.message); }
+
+        window.addEventListener("pagehide", () => {
+            resizeObserver.disconnect();
+            themeObserver?.disconnect();
+            cancelAnimationFrame(themeUpdate);
+            try {
+                attribute?.removeOnChange(render);
+                form?.data?.entity?.removeOnSave(onSave);
+                form?.ui?.clearFormNotification(notificationId);
+            } catch { /* Form may already be disposed. */ }
+        });
+    </script>
+</body>
+</html>

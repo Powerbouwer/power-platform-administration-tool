@@ -1,0 +1,377 @@
+systemform:
+  formid: '{bd24de9c-6d65-4301-9721-d1a75399f18b}'
+  IntroducedVersion: 1.0
+  FormPresentation: 1
+  FormActivationState: 1
+  form:
+    '@headerdensity': HighWithControls
+    tabs:
+      tab:
+        '@verticallayout': true
+        '@id': '{0D37D73D-4E44-41EA-99CF-A13B0AFF8639}'
+        '@IsUserDefined': 1
+        '@name': GENERAL_TAB
+        labels:
+          label:
+            '@description': General
+            '@languagecode': 1033
+        columns:
+          column:
+          - '@width': 50%
+            sections:
+              section:
+              - '@showlabel': true
+                '@showbar': false
+                '@IsUserDefined': 0
+                '@id': '{766A80B4-63F8-4028-9D74-7953DAE18752}'
+                '@name': REQUEST_SECTION
+                labels:
+                  label:
+                    '@description': Request
+                    '@languagecode': 1033
+                rows:
+                  row:
+                  - cell:
+                      '@id': '{E83DE6DF-DED5-46EF-8675-E186A0F164CE}'
+                      labels:
+                        label:
+                          '@description': ''
+                          '@languagecode': 1033
+                      control:
+                        '@id': ppat_name
+                        '@classid': '{4273EDBD-AC1D-40d3-9FB2-095C621B552D}'
+                        '@datafieldname': ppat_Name
+                  - cell:
+                      '@id': '{a42e3aef-39c1-4b51-8c7f-df50fbff5da4}'
+                      '@locklevel': 0
+                      '@colspan': 1
+                      '@rowspan': 1
+                      labels:
+                        label:
+                          '@description': Name
+                          '@languagecode': 1033
+                      control:
+                        '@id': ppat_name
+                        '@classid': '{4273EDBD-AC1D-40D3-9FB2-095C621B552D}'
+                        '@datafieldname': ppat_name
+                        '@disabled': false
+                  - cell:
+                      '@id': '{14b92556-5a96-4a0f-9342-30a663d38ea4}'
+                      labels:
+                        label:
+                          '@description': Method
+                          '@languagecode': 1033
+                      control:
+                        '@id': ppat_method
+                        '@classid': '{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}'
+                        '@datafieldname': ppat_method
+                  - cell:
+                      '@id': '{2bd1451e-73a2-4d01-95ef-534df0d96def}'
+                      labels:
+                        label:
+                          '@description': Endpoint
+                          '@languagecode': 1033
+                      control:
+                        '@id': ppat_endpoint
+                        '@classid': '{4273edbd-ac1d-40d3-9fb2-095c621b552d}'
+                        '@datafieldname': ppat_endpoint
+              - '@name': HEADERS_SECTION
+                '@id': 5763c4e6-1c08-40fc-beb9-f534097a4acc
+                '@IsUserDefined': 0
+                '@locklevel': 0
+                '@showlabel': true
+                '@showbar': false
+                '@layout': varwidth
+                '@celllabelalignment': Left
+                '@celllabelposition': Left
+                '@columns': 1
+                '@labelwidth': 115
+                labels:
+                  label:
+                    '@description': Headers
+                    '@languagecode': 1033
+                rows:
+                  row:
+                  - 
+                  - cell:
+                      '@rowspan': 3
+                      '@id': '{5fba9c77-1816-4fd7-af46-da5d6f5203cc}'
+                      '@showlabel': false
+                      '@colspan': 1
+                      labels:
+                        label:
+                          '@description': Headers
+                          '@languagecode': 1033
+                      control:
+                        '@id': WebResource_Headers
+                        '@classid': '{9FDF5F91-88B1-47F4-AD53-C11EFC01A01D}'
+                        parameters:
+                          Url: ppat_JSON-viewer
+                          PassParameters: false
+                          Security: false
+                          Scrolling: auto
+                          Border: false
+                          ShowOnMobileClient: false
+                          WebResourceId: '{efb23cea-4b04-f211-b015-70a8a5613865}'
+                          Data: ppat_headers;edit
+                      events:
+                        event:
+                          '@name': onload
+                          '@application': false
+                          '@active': false
+                  - 
+                  - 
+                  - cell:
+                      '@id': '{b80a35e9-ed94-45a3-93c8-5ba82282df4c}'
+                      '@colspan': 1
+                      '@rowspan': 1
+                      '@visible': false
+                      labels:
+                        label:
+                          '@description': Headers
+                          '@languagecode': 1033
+                      control:
+                        '@id': ppat_headers
+                        '@classid': '{4273edbd-ac1d-40d3-9fb2-095c621b552d}'
+                        '@datafieldname': ppat_headers
+              - '@name': BODY_SECTION
+                '@id': b6c6ae21-a6e8-4496-b0c1-df7b3619ec59
+                '@IsUserDefined': 0
+                '@locklevel': 0
+                '@showlabel': true
+                '@showbar': false
+                '@layout': varwidth
+                '@celllabelalignment': Left
+                '@celllabelposition': Left
+                '@columns': 1
+                '@labelwidth': 115
+                labels:
+                  label:
+                    '@description': Body
+                    '@languagecode': 1033
+                rows:
+                  row:
+                  - 
+                  - cell:
+                      '@rowspan': 6
+                      '@id': '{4e9a9cfd-0ffb-4d4d-a368-80125556e1b1}'
+                      '@showlabel': false
+                      '@colspan': 1
+                      labels:
+                        label:
+                          '@description': Body
+                          '@languagecode': 1033
+                      control:
+                        '@id': WebResource_Body
+                        '@classid': '{9FDF5F91-88B1-47F4-AD53-C11EFC01A01D}'
+                        parameters:
+                          Url: ppat_JSON-viewer
+                          PassParameters: false
+                          Security: false
+                          Scrolling: auto
+                          Border: false
+                          ShowOnMobileClient: false
+                          WebResourceId: '{efb23cea-4b04-f211-b015-70a8a5613865}'
+                          Data: ppat_body;edit
+                      events:
+                        event:
+                          '@name': onload
+                          '@application': false
+                          '@active': false
+                  - 
+                  - 
+                  - 
+                  - 
+                  - 
+                  - cell:
+                      '@id': '{6471f807-7ce8-4671-a5bf-398bd6d4ceed}'
+                      '@rowspan': 5
+                      '@auto': true
+                      '@colspan': 1
+                      '@visible': false
+                      labels:
+                        label:
+                          '@description': Body
+                          '@languagecode': 1033
+                      control:
+                        '@id': ppat_body
+                        '@classid': '{E0DECE4B-6FC8-4A8F-A065-082708572369}'
+                        '@datafieldname': ppat_body
+                  - 
+                  - 
+                  - 
+                  - 
+          - '@width': 50%
+            sections:
+              section:
+                '@name': LASTRESPONSE_SECTION
+                '@id': adee7334-70ea-4453-8232-2d06ba8f2e2f
+                '@IsUserDefined': 0
+                '@locklevel': 0
+                '@showlabel': true
+                '@showbar': false
+                '@layout': varwidth
+                '@celllabelalignment': Left
+                '@celllabelposition': Top
+                '@columns': 1
+                '@labelwidth': 115
+                labels:
+                  label:
+                    '@description': Last Response
+                    '@languagecode': 1033
+                rows:
+                  row:
+                  - 
+                  - cell:
+                      '@id': '{c371f65e-276e-4d81-8e3a-7a3dd52fcc56}'
+                      '@colspan': 1
+                      '@rowspan': 1
+                      labels:
+                        label:
+                          '@description': Status Code
+                          '@languagecode': 1033
+                      control:
+                        '@id': header_ppat_laststatuscode
+                        '@classid': '{c6d124ca-7eda-4a60-aea9-7fb8d318b68f}'
+                        '@datafieldname': ppat_laststatuscode
+                        '@disabled': true
+                  - cell:
+                      '@rowspan': 16
+                      '@id': '{c50ebc8c-fe95-4b90-9c54-c028c3f3d629}'
+                      '@showlabel': false
+                      '@colspan': 1
+                      labels:
+                        label:
+                          '@description': Last Response
+                          '@languagecode': 1033
+                      control:
+                        '@id': WebResource_LastResponse
+                        '@classid': '{9FDF5F91-88B1-47F4-AD53-C11EFC01A01D}'
+                        parameters:
+                          Url: ppat_JSON-viewer
+                          PassParameters: false
+                          Security: false
+                          Scrolling: auto
+                          Border: false
+                          ShowOnMobileClient: false
+                          WebResourceId: '{efb23cea-4b04-f211-b015-70a8a5613865}'
+                          Data: ppat_lastresponse
+                      events:
+                        event:
+                          '@name': onload
+                          '@application': false
+                          '@active': false
+                  - 
+                  - 
+                  - 
+                  - 
+                  - 
+                  - 
+                  - 
+                  - 
+                  - 
+                  - 
+                  - 
+                  - 
+                  - 
+                  - 
+                  - 
+                  - cell:
+                      '@id': '{29017c77-488f-4568-965d-a16595f3dea6}'
+                      '@colspan': 1
+                      '@rowspan': 5
+                      '@auto': true
+                      '@visible': false
+                      labels:
+                        label:
+                          '@description': Response
+                          '@languagecode': 1033
+                      control:
+                        '@id': ppat_lastresponse
+                        '@classid': '{e0dece4b-6fc8-4a8f-a065-082708572369}'
+                        '@datafieldname': ppat_lastresponse
+                  - 
+                  - 
+                  - 
+                  - 
+    header:
+      '@id': '{4643425a-66d2-410b-8e4d-7864b0f752dc}'
+      '@celllabelposition': Top
+      '@columns': 111
+      '@labelwidth': 115
+      '@celllabelalignment': Left
+      rows:
+        row:
+          cell:
+          - '@id': '{0f5afae6-3be9-4e98-84b3-c5b504f02ea0}'
+            '@showlabel': false
+            labels:
+              label:
+                '@description': ''
+                '@languagecode': 1033
+          - '@id': '{7ec2c881-160f-42c7-9467-ffc9e556ccc3}'
+            '@showlabel': false
+            labels:
+              label:
+                '@description': ''
+                '@languagecode': 1033
+          - '@id': '{8a280e85-da79-4d43-9458-c8f565634657}'
+            '@showlabel': false
+            labels:
+              label:
+                '@description': ''
+                '@languagecode': 1033
+          - '@id': '{7995C310-22F0-4E84-8311-E9A879A7D702}'
+            '@colspan': 1
+            '@rowspan': 1
+            '@visible': false
+            labels:
+              label:
+                '@description': Owner
+                '@languagecode': 1033
+            control:
+              '@id': header_ownerid
+              '@classid': '{270BD3DB-D9AF-4782-9025-509E298DEC0A}'
+              '@datafieldname': ownerid
+    footer:
+      '@id': '{ef855331-0b6b-4c4e-a4b4-717126d96c94}'
+      '@celllabelposition': Top
+      '@columns': 111
+      '@labelwidth': 115
+      '@celllabelalignment': Left
+      rows:
+        row:
+          cell:
+          - '@id': '{cd7c7b1f-e862-459f-8157-be2c167880d9}'
+            '@showlabel': false
+            labels:
+              label:
+                '@description': ''
+                '@languagecode': 1033
+          - '@id': '{59ea816f-d458-418b-96d0-757b8612c3ee}'
+            '@showlabel': false
+            labels:
+              label:
+                '@description': ''
+                '@languagecode': 1033
+          - '@id': '{6d9d484b-49af-4d0a-bdc0-19904bcacbee}'
+            '@showlabel': false
+            labels:
+              label:
+                '@description': ''
+                '@languagecode': 1033
+    DisplayConditions:
+      '@Order': 0
+      '@FallbackForm': true
+      Everyone: 
+    controlDescriptions: 
+  IsCustomizable: 1
+  CanBeDeleted: 1
+  LocalizedNames:
+    LocalizedName:
+      '@description': Information
+      '@languagecode': 1033
+  Descriptions:
+    Description:
+      '@description': A form for this entity.
+      '@languagecode': 1033
