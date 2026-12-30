@@ -4,6 +4,7 @@ SolutionComponents:
   - '@path': /appmodulesitemaps/ppat_PowerPlatformAdministrationTool
   - '@path': /canvasapps/ppat_ppatresources_2c91b
   - '@path': /connectionreferences/ppat_MicrosoftDataverse
+  - '@path': /connectionreferences/ppat_PowerPlatformAdminsV2
   - '@path': /connectionreferences/ppat_httpEntraPreauthPowerPlatformApi
   - '@path': /dvtablesearchs/7ae34621-84ff-f111-a2cc-7ced8d8f2200
   - '@path': /entities/ppat_changelog
@@ -41,6 +42,39 @@ SolutionComponents:
   - '@path': /entities/ppat_changelog/savedqueries/a5a3e6ba-304e-45c8-aafe-8185e207dbc7
   - '@path': /entities/ppat_changelog/savedqueries/d9ef4bf8-26cd-45b2-a18a-900570d1e97d
   - '@path': /entities/ppat_changelog/savedqueries/fa37fb08-d78f-4065-8048-b42f1b47dacf
+  - '@path': /entities/ppat_inventoryqueries
+  - '@path': /entities/ppat_inventoryqueries/attributes/createdby.yml
+  - '@path': /entities/ppat_inventoryqueries/attributes/createdon.yml
+  - '@path': /entities/ppat_inventoryqueries/attributes/createdonbehalfby.yml
+  - '@path': /entities/ppat_inventoryqueries/attributes/importsequencenumber.yml
+  - '@path': /entities/ppat_inventoryqueries/attributes/modifiedby.yml
+  - '@path': /entities/ppat_inventoryqueries/attributes/modifiedon.yml
+  - '@path': /entities/ppat_inventoryqueries/attributes/modifiedonbehalfby.yml
+  - '@path': /entities/ppat_inventoryqueries/attributes/overriddencreatedon.yml
+  - '@path': /entities/ppat_inventoryqueries/attributes/ownerid.yml
+  - '@path': /entities/ppat_inventoryqueries/attributes/owningbusinessunit.yml
+  - '@path': /entities/ppat_inventoryqueries/attributes/owningteam.yml
+  - '@path': /entities/ppat_inventoryqueries/attributes/owninguser.yml
+  - '@path': /entities/ppat_inventoryqueries/attributes/ppat_description.yml
+  - '@path': /entities/ppat_inventoryqueries/attributes/ppat_filter.yml
+  - '@path': /entities/ppat_inventoryqueries/attributes/ppat_inventoryqueriesid.yml
+  - '@path': /entities/ppat_inventoryqueries/attributes/ppat_name.yml
+  - '@path': /entities/ppat_inventoryqueries/attributes/ppat_resourcetype.yml
+  - '@path': /entities/ppat_inventoryqueries/attributes/statecode.yml
+  - '@path': /entities/ppat_inventoryqueries/attributes/statuscode.yml
+  - '@path': /entities/ppat_inventoryqueries/attributes/timezoneruleversionnumber.yml
+  - '@path': /entities/ppat_inventoryqueries/attributes/utcconversiontimezonecode.yml
+  - '@path': /entities/ppat_inventoryqueries/formxml/card/e5c4a803-36ad-47ee-b375-840b5ba29540
+  - '@path': /entities/ppat_inventoryqueries/formxml/main/c47672ad-e109-47b3-acb1-ccdf4554e95e
+  - '@path': /entities/ppat_inventoryqueries/formxml/quick/72135e24-d16c-4468-9ac2-7b22978690f3
+  - '@path': /entities/ppat_inventoryqueries/ribbondiffs
+  - '@path': /entities/ppat_inventoryqueries/savedqueries/4d1d2d04-7595-40d6-a02e-7b26b8e6fb9b
+  - '@path': /entities/ppat_inventoryqueries/savedqueries/7f3a6c06-762b-469b-bd49-2a3091b3c522
+  - '@path': /entities/ppat_inventoryqueries/savedqueries/91d3858c-3060-4ac6-bff2-b9a3a54764fd
+  - '@path': /entities/ppat_inventoryqueries/savedqueries/a5edbf13-0591-4400-bd37-2557076828cf
+  - '@path': /entities/ppat_inventoryqueries/savedqueries/bdbbdca8-a420-4722-bde3-a6ac5c9fe05b
+  - '@path': /entities/ppat_inventoryqueries/savedqueries/bff7a5b4-32ef-49ad-94f3-7ece37aff7f4
+  - '@path': /entities/ppat_inventoryqueries/savedqueries/c678c010-ef65-47da-927b-2c4d8203b9f9
   - '@path': /entities/ppat_monitor
   - '@path': /entities/ppat_monitor/attributes/createdby.yml
   - '@path': /entities/ppat_monitor/attributes/createdon.yml
@@ -80,17 +114,23 @@ SolutionComponents:
   - '@path': /entities/ppat_monitor/savedqueries/e3349a81-c84a-4f4c-8095-665739f5851a
   - '@path': /entities/ppat_monitor/savedqueries/fe00c2d4-3ce1-4fe8-a71c-b7d20682b2c9
   - '@path': /entityrelationships/business_unit_ppat_changelog
+  - '@path': /entityrelationships/business_unit_ppat_inventoryqueries
   - '@path': /entityrelationships/business_unit_ppat_monitor
   - '@path': /entityrelationships/lk_ppat_changelog_createdby
   - '@path': /entityrelationships/lk_ppat_changelog_modifiedby
+  - '@path': /entityrelationships/lk_ppat_inventoryqueries_createdby
+  - '@path': /entityrelationships/lk_ppat_inventoryqueries_modifiedby
   - '@path': /entityrelationships/lk_ppat_monitor_createdby
   - '@path': /entityrelationships/lk_ppat_monitor_modifiedby
   - '@path': /entityrelationships/owner_ppat_changelog
+  - '@path': /entityrelationships/owner_ppat_inventoryqueries
   - '@path': /entityrelationships/owner_ppat_monitor
   - '@path': /entityrelationships/ppat_changelog_Monitor_ppat_monitor
   - '@path': /entityrelationships/team_ppat_changelog
+  - '@path': /entityrelationships/team_ppat_inventoryqueries
   - '@path': /entityrelationships/team_ppat_monitor
   - '@path': /entityrelationships/user_ppat_changelog
+  - '@path': /entityrelationships/user_ppat_inventoryqueries
   - '@path': /entityrelationships/user_ppat_monitor
   - '@path': /modernflows/5d8d8d49-c602-f211-b015-70a8a5613865
   - '@path': /modernflows/9fdf81a7-f1f7-f111-a2ce-002248a1b531

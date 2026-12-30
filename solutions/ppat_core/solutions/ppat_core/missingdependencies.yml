@@ -1,15 +1,6 @@
 MissingDependencies:
   MissingDependency:
   - Required:
-      '@type': 1
-      '@schemaName': ppat_inventoryqueries
-      '@displayName': Inventory Queries
-      '@solution': Active
-    Dependent:
-      '@type': 300
-      '@schemaName': ppat_ppatresources_2c91b
-      '@displayName': PPAT - Resources
-  - Required:
       '@type': 61
       '@schemaName': msdyn_/Images/AppModule_Default_Icon.png
       '@displayName': msdyn_/Images/AppModule_Default_Icon.png
@@ -22,24 +13,6 @@ MissingDependencies:
       '@type': 80
       '@schemaName': ppat_PowerPlatformAdministrationTool
       '@displayName': Power Platform Administration Tool
-  - Required:
-      '@type': connectionreference
-      '@displayName': ppat_PowerPlatformAdminsV2
-      '@solution': Active
-      '@id.connectionreferencelogicalname': ppat_PowerPlatformAdminsV2
-    Dependent:
-      '@type': 29
-      '@displayName': PPAT - Get Resource Metrics
-      '@id': '{9fdf81a7-f1f7-f111-a2ce-002248a1b531}'
-  - Required:
-      '@type': connectionreference
-      '@displayName': ppat_PowerPlatformAdminsV2
-      '@solution': Active
-      '@id.connectionreferencelogicalname': ppat_PowerPlatformAdminsV2
-    Dependent:
-      '@type': 29
-      '@displayName': PPAT - Search Inventory
-      '@id': '{ca27d5d6-2bc3-f111-a05c-70a8a507ac5b}'
   - Required:
       '@type': SettingDefinition
       '@displayName': AppChannel

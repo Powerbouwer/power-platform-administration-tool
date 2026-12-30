@@ -4,6 +4,9 @@ RootComponents:
     '@schemaName': ppat_changelog
     '@behavior': 0
   - '@type': 1
+    '@schemaName': ppat_inventoryqueries
+    '@behavior': 0
+  - '@type': 1
     '@schemaName': ppat_monitor
     '@behavior': 0
   - '@type': 29
