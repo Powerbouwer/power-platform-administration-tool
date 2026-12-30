@@ -1,1 +1,32 @@
-RootComponents: 
+RootComponents:
+  RootComponent:
+  - '@type': 1
+    '@schemaName': ppat_changelog
+    '@behavior': 0
+  - '@type': 1
+    '@schemaName': ppat_monitor
+    '@behavior': 0
+  - '@type': 29
+    '@id': '{5d8d8d49-c602-f211-b015-70a8a5613865}'
+    '@behavior': 0
+  - '@type': 29
+    '@id': '{e1ce54ca-af02-f211-b015-70a8a5613865}'
+    '@behavior': 0
+  - '@type': 61
+    '@schemaName': ppat_ic_fluent_arrow_clockwise_dashes_settings_24_regular
+    '@behavior': 0
+  - '@type': 61
+    '@schemaName': ppat_ic_fluent_branch_compare_24_regular
+    '@behavior': 0
+  - '@type': 61
+    '@schemaName': ppat_ic_fluent_globe_24_regular
+    '@behavior': 0
+  - '@type': 61
+    '@schemaName': ppat_website
+    '@behavior': 0
+  - '@type': 62
+    '@schemaName': ppat_PowerPlatformAdministrationTool
+    '@behavior': 0
+  - '@type': 80
+    '@schemaName': ppat_PowerPlatformAdministrationTool
+    '@behavior': 0
