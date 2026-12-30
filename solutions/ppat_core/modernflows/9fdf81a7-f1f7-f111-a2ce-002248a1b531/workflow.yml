@@ -1,0 +1,28 @@
+Workflow:
+  '@WorkflowId': '{9fdf81a7-f1f7-f111-a2ce-002248a1b531}'
+  '@Name': PPAT - Get Resource Metrics
+  JsonFileName: /modernflows/9fdf81a7-f1f7-f111-a2ce-002248a1b531/PPAT-GetResourceMetrics-9FDF81A7-F1F7-F111-A2CE-002248A1B531.json
+  Type: 1
+  Subprocess: 0
+  Category: 5
+  Mode: 0
+  Scope: 4
+  OnDemand: 0
+  TriggerOnCreate: 0
+  TriggerOnDelete: 0
+  AsyncAutodelete: 0
+  SyncWorkflowLogOnFailure: 0
+  StateCode: 1
+  StatusCode: 2
+  RunAs: 1
+  IsTransacted: 1
+  IntroducedVersion: 1.0.0.1
+  IsCustomizable: 1
+  BusinessProcessType: 0
+  IsCustomProcessingStepAllowedForOtherPublishers: 1
+  ModernFlowType: 0
+  PrimaryEntity: none
+  LocalizedNames:
+    LocalizedName:
+      '@languagecode': 1033
+      '@description': PPAT - Get Resource Metrics

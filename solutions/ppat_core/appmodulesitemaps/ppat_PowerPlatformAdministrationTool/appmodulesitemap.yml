@@ -68,6 +68,160 @@ AppModuleSiteMap:
           '@AvailableOffline': true
           '@PassParams': false
           '@Sku': All,OnPremise,Live,SPLA
+      - '@Id': group_inventory
+        '@ResourceId': SitemapDesigner.NewGroup
+        '@DescriptionResourceId': SitemapDesigner.NewGroup
+        '@IntroducedVersion': 7.0.0.0
+        '@IsProfile': false
+        '@ToolTipResourseId': SitemapDesigner.Unknown
+        Titles:
+          Title:
+            '@LCID': 1033
+            '@Title': Inventory
+        SubArea:
+        - '@Id': subarea_inventory_canvasapps
+          '@ResourceId': SitemapDesigner.NewSubArea
+          '@VectorIcon': /WebResources/ppat_icon-canvasapp
+          '@Icon': /WebResources/ppat_icon-canvasapp
+          '@Url': /main.aspx?&pagetype=custom&name=ppat_ppatresources_2c91b&etn=microsoft.powerapps/canvasapps
+          '@Client': All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web
+          '@AvailableOffline': true
+          '@PassParams': false
+          '@Sku': All,OnPremise,Live,SPLA
+          Titles:
+            Title:
+              '@LCID': 1033
+              '@Title': Canvas Apps
+        - '@Id': subarea_inventory_modeldrivenapps
+          '@ResourceId': SitemapDesigner.NewSubArea
+          '@VectorIcon': /WebResources/ppat_icon-modeldrivenapp
+          '@Icon': /WebResources/ppat_icon-modeldrivenapp
+          '@Url': /main.aspx?&pagetype=custom&name=ppat_ppatresources_2c91b&etn=microsoft.powerapps/modeldrivenapps
+          '@Client': All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web
+          '@AvailableOffline': true
+          '@PassParams': false
+          '@Sku': All,OnPremise,Live,SPLA
+          Titles:
+            Title:
+              '@LCID': 1033
+              '@Title': Model-driven Apps
+        - '@Id': subarea_inventory_codeapps
+          '@ResourceId': SitemapDesigner.NewSubArea
+          '@VectorIcon': /WebResources/ppat_icon-codeapp
+          '@Icon': /WebResources/ppat_icon-codeapp
+          '@Url': /main.aspx?&pagetype=custom&name=ppat_ppatresources_2c91b&etn=microsoft.powerapps/codeapps
+          '@Client': All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web
+          '@AvailableOffline': true
+          '@PassParams': false
+          '@Sku': All,OnPremise,Live,SPLA
+          Titles:
+            Title:
+              '@LCID': 1033
+              '@Title': Code Apps
+        - '@Id': subarea_inventory_managedapps
+          '@ResourceId': SitemapDesigner.NewSubArea
+          '@VectorIcon': /WebResources/ppat_icon-copilot-studio-apps
+          '@Icon': /WebResources/ppat_icon-copilot-studio-apps
+          '@Url': /main.aspx?&pagetype=custom&name=ppat_ppatresources_2c91b&etn=microsoft.powerapps/apps
+          '@Client': All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web
+          '@AvailableOffline': true
+          '@PassParams': false
+          '@Sku': All,OnPremise,Live,SPLA
+          Titles:
+            Title:
+              '@LCID': 1033
+              '@Title': Managed Apps
+        - '@Id': subarea_inventory_cloudflows
+          '@ResourceId': SitemapDesigner.NewSubArea
+          '@VectorIcon': /WebResources/ppat_icon-cloudflows
+          '@Icon': /WebResources/ppat_icon-cloudflows
+          '@Url': /main.aspx?&pagetype=custom&name=ppat_ppatresources_2c91b&etn=microsoft.powerautomate/cloudflows
+          '@Client': All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web
+          '@AvailableOffline': true
+          '@PassParams': false
+          '@Sku': All,OnPremise,Live,SPLA
+          Titles:
+            Title:
+              '@LCID': 1033
+              '@Title': Cloud Flows
+        - '@Id': subarea_inventory_agentflows
+          '@ResourceId': SitemapDesigner.NewSubArea
+          '@VectorIcon': /WebResources/ppat_icon-copilot-studio-agents
+          '@Icon': /WebResources/ppat_icon-copilot-studio-agents
+          '@Url': /main.aspx?&pagetype=custom&name=ppat_ppatresources_2c91b&etn=microsoft.powerautomate/agentflows
+          '@Client': All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web
+          '@AvailableOffline': true
+          '@PassParams': false
+          '@Sku': All,OnPremise,Live,SPLA
+          Titles:
+            Title:
+              '@LCID': 1033
+              '@Title': Agent Flows
+        - '@Id': subarea_inventory_workflowagentflows
+          '@ResourceId': SitemapDesigner.NewSubArea
+          '@VectorIcon': /WebResources/ppat_icon-cloudflows
+          '@Icon': /WebResources/ppat_icon-cloudflows
+          '@Url': /main.aspx?&pagetype=custom&name=ppat_ppatresources_2c91b&etn=microsoft.powerautomate/m365agentflows
+          '@Client': All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web
+          '@AvailableOffline': true
+          '@PassParams': false
+          '@Sku': All,OnPremise,Live,SPLA
+          Titles:
+            Title:
+              '@LCID': 1033
+              '@Title': Workflow Agent Flows
+        - '@Id': subarea_inventory_copilotstudioagents
+          '@ResourceId': SitemapDesigner.NewSubArea
+          '@VectorIcon': /WebResources/ppat_icon-copilot-studio-agents
+          '@Icon': /WebResources/ppat_icon-copilot-studio-agents
+          '@Url': /main.aspx?&pagetype=custom&name=ppat_ppatresources_2c91b&etn=microsoft.copilotstudio/agents
+          '@Client': All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web
+          '@AvailableOffline': true
+          '@PassParams': false
+          '@Sku': All,OnPremise,Live,SPLA
+          Titles:
+            Title:
+              '@LCID': 1033
+              '@Title': Copilot Studio Agents
+        - '@Id': subarea_inventory_powerpages
+          '@ResourceId': SitemapDesigner.NewSubArea
+          '@VectorIcon': /WebResources/ppat_icon-powerpages
+          '@Icon': /WebResources/ppat_icon-powerpages
+          '@Url': /main.aspx?&pagetype=custom&name=ppat_ppatresources_2c91b&etn=microsoft.powerpages/sites
+          '@Client': All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web
+          '@AvailableOffline': true
+          '@PassParams': false
+          '@Sku': All,OnPremise,Live,SPLA
+          Titles:
+            Title:
+              '@LCID': 1033
+              '@Title': Power Pages
+        - '@Id': subarea_inventory_environments
+          '@ResourceId': SitemapDesigner.NewSubArea
+          '@VectorIcon': /WebResources/ppat_icon-environments
+          '@Icon': /WebResources/ppat_icon-environments
+          '@Url': /main.aspx?&pagetype=custom&name=ppat_ppatresources_2c91b&etn=microsoft.powerplatform/environments
+          '@Client': All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web
+          '@AvailableOffline': true
+          '@PassParams': false
+          '@Sku': All,OnPremise,Live,SPLA
+          Titles:
+            Title:
+              '@LCID': 1033
+              '@Title': Environments
+        - '@Id': subarea_inventory_environmentgroups
+          '@ResourceId': SitemapDesigner.NewSubArea
+          '@VectorIcon': /WebResources/ppat_icon-environmentgroups
+          '@Icon': /WebResources/ppat_icon-environmentgroups
+          '@Url': /main.aspx?&pagetype=custom&name=ppat_ppatresources_2c91b&etn=microsoft.powerplatform/environmentgroups
+          '@Client': All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web
+          '@AvailableOffline': true
+          '@PassParams': false
+          '@Sku': All,OnPremise,Live,SPLA
+          Titles:
+            Title:
+              '@LCID': 1033
+              '@Title': Environment Groups
   LocalizedNames:
     LocalizedName:
       '@description': Power Platform Administration Tool

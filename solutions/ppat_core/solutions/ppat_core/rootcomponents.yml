@@ -10,7 +10,49 @@ RootComponents:
     '@id': '{5d8d8d49-c602-f211-b015-70a8a5613865}'
     '@behavior': 0
   - '@type': 29
+    '@id': '{9fdf81a7-f1f7-f111-a2ce-002248a1b531}'
+    '@behavior': 0
+  - '@type': 29
+    '@id': '{ca27d5d6-2bc3-f111-a05c-70a8a507ac5b}'
+    '@behavior': 0
+  - '@type': 29
     '@id': '{e1ce54ca-af02-f211-b015-70a8a5613865}'
+    '@behavior': 0
+  - '@type': 61
+    '@schemaName': ppat_icon-apps
+    '@behavior': 0
+  - '@type': 61
+    '@schemaName': ppat_icon-canvasapp
+    '@behavior': 0
+  - '@type': 61
+    '@schemaName': ppat_icon-cloudflows
+    '@behavior': 0
+  - '@type': 61
+    '@schemaName': ppat_icon-codeapp
+    '@behavior': 0
+  - '@type': 61
+    '@schemaName': ppat_icon-connection
+    '@behavior': 0
+  - '@type': 61
+    '@schemaName': ppat_icon-connectionreferences
+    '@behavior': 0
+  - '@type': 61
+    '@schemaName': ppat_icon-copilot-studio-agents
+    '@behavior': 0
+  - '@type': 61
+    '@schemaName': ppat_icon-copilot-studio-apps
+    '@behavior': 0
+  - '@type': 61
+    '@schemaName': ppat_icon-environmentgroups
+    '@behavior': 0
+  - '@type': 61
+    '@schemaName': ppat_icon-environments
+    '@behavior': 0
+  - '@type': 61
+    '@schemaName': ppat_icon-modeldrivenapp
+    '@behavior': 0
+  - '@type': 61
+    '@schemaName': ppat_icon-powerpages
     '@behavior': 0
   - '@type': 61
     '@schemaName': ppat_ic_fluent_arrow_clockwise_dashes_settings_24_regular
@@ -29,4 +71,7 @@ RootComponents:
     '@behavior': 0
   - '@type': 80
     '@schemaName': ppat_PowerPlatformAdministrationTool
+    '@behavior': 0
+  - '@type': 300
+    '@schemaName': ppat_ppatresources_2c91b
     '@behavior': 0

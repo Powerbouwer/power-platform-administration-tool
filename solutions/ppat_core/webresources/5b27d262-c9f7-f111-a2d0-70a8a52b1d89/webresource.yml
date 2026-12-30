@@ -1,0 +1,12 @@
+WebResource:
+  WebResourceId: '{5b27d262-c9f7-f111-a2d0-70a8a52b1d89}'
+  Name: ppat_icon-powerpages
+  DisplayName: icon power-pages
+  WebResourceType: 11
+  IntroducedVersion: 1.0.0.1
+  IsEnabledForMobileClient: 0
+  IsAvailableForMobileOffline: 0
+  IsCustomizable: 1
+  CanBeDeleted: 1
+  IsHidden: 0
+  FileName: /webresources/5b27d262-c9f7-f111-a2d0-70a8a52b1d89/ppat_icon-powerpages5B27D262-C9F7-F111-A2D0-70A8A52B1D89.svg

@@ -20,6 +20,13 @@ AppModule:
     LocalizedName:
       '@description': Power Platform Administration Tool
       '@languagecode': 1033
+  appelements:
+    appelement:
+      '@uniquename': ppat_ppat_PowerPlatformAdministrationTool_canvasappid_ppat_ppatresources_2c91b
+      canvasappid:
+        name: ppat_ppatresources_2c91b
+      iscustomizable: 1
+      name: ppat_ppat_PowerPlatformAdministrationTool_canvasappid_ppat_ppatresources_2c91b
   appsettings:
     appsetting:
       '@settingdefinitionid.uniquename': AppChannel

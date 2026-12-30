@@ -2,6 +2,7 @@ SolutionComponents:
   Component:
   - '@path': /appmodules/ppat_PowerPlatformAdministrationTool
   - '@path': /appmodulesitemaps/ppat_PowerPlatformAdministrationTool
+  - '@path': /canvasapps/ppat_ppatresources_2c91b
   - '@path': /connectionreferences/ppat_MicrosoftDataverse
   - '@path': /connectionreferences/ppat_httpEntraPreauthPowerPlatformApi
   - '@path': /dvtablesearchs/7ae34621-84ff-f111-a2cc-7ced8d8f2200
@@ -92,9 +93,23 @@ SolutionComponents:
   - '@path': /entityrelationships/user_ppat_changelog
   - '@path': /entityrelationships/user_ppat_monitor
   - '@path': /modernflows/5d8d8d49-c602-f211-b015-70a8a5613865
+  - '@path': /modernflows/9fdf81a7-f1f7-f111-a2ce-002248a1b531
+  - '@path': /modernflows/ca27d5d6-2bc3-f111-a05c-70a8a507ac5b
   - '@path': /modernflows/e1ce54ca-af02-f211-b015-70a8a5613865
   - '@path': /publishers/ppat
   - '@path': /webresources/26b93eeb-aaff-f111-a2ce-70a8a5613865
+  - '@path': /webresources/28ee943c-c4f7-f111-a2d0-70a8a52b1d89
+  - '@path': /webresources/5b27d262-c9f7-f111-a2d0-70a8a52b1d89
+  - '@path': /webresources/6061c5e7-c0f7-f111-a2d0-70a8a52b1d89
   - '@path': /webresources/70fe03dc-85ff-f111-a2ce-70a8a5613865
+  - '@path': /webresources/745600b1-c0f7-f111-a2d0-70a8a52b1d89
+  - '@path': /webresources/813074c6-c0f7-f111-a2d0-70a8a52b1d89
   - '@path': /webresources/928ef6c0-aaff-f111-a2ce-70a8a5613865
+  - '@path': /webresources/995084ef-c5f7-f111-a2d0-70a8a52b1d89
+  - '@path': /webresources/9f97255d-c7f7-f111-a2d0-70a8a52b1d89
+  - '@path': /webresources/a32f00ea-c3f7-f111-a2d0-70a8a52b1d89
   - '@path': /webresources/a762a82c-89ff-f111-a2ce-70a8a5613865
+  - '@path': /webresources/aa9ab6d0-c5f7-f111-a2d0-70a8a52b1d89
+  - '@path': /webresources/ab40cf54-c7f7-f111-a2d0-70a8a52b1d89
+  - '@path': /webresources/b750f16d-c7f7-f111-a2d0-70a8a52b1d89
+  - '@path': /webresources/c6848b00-c4f7-f111-a2d0-70a8a52b1d89

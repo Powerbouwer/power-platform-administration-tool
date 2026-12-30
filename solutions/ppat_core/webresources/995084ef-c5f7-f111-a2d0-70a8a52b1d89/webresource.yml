@@ -1,0 +1,12 @@
+WebResource:
+  WebResourceId: '{995084ef-c5f7-f111-a2d0-70a8a52b1d89}'
+  Name: ppat_icon-copilot-studio-apps
+  DisplayName: icon copilot-studio-apps
+  WebResourceType: 11
+  IntroducedVersion: 1.0.0.1
+  IsEnabledForMobileClient: 0
+  IsAvailableForMobileOffline: 0
+  IsCustomizable: 1
+  CanBeDeleted: 1
+  IsHidden: 0
+  FileName: /webresources/995084ef-c5f7-f111-a2d0-70a8a52b1d89/ppat_icon-copilot-studio-apps995084EF-C5F7-F111-A2D0-70A8A52B1D89.svg
