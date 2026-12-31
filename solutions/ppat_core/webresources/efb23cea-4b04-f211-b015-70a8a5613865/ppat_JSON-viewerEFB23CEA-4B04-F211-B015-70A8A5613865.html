@@ -76,7 +76,7 @@
             min-height: 36px;
         }
 
-        #format, #copy-path {
+        #format {
             font: inherit;
             color: inherit;
             background: var(--colorNeutralBackground1, var(--fallback-background));
@@ -86,27 +86,7 @@
             cursor: pointer;
         }
 
-        #format:disabled, #copy-path:disabled { opacity: .6; cursor: default; }
-
-        #path-label {
-            flex: 0 0 auto;
-            color: var(--colorNeutralForeground3, var(--fallback-muted));
-        }
-
-        #path {
-            flex: 1;
-            min-width: 0;
-            font: 13px Consolas, "Courier New", monospace;
-            color: inherit;
-            background: var(--colorNeutralBackground3, var(--fallback-background));
-            border: 1px solid var(--colorNeutralStroke2, var(--fallback-border));
-            border-radius: var(--borderRadiusMedium, 4px);
-            padding: 5px 8px;
-            text-overflow: ellipsis;
-        }
-
-        #path::placeholder { color: var(--colorNeutralForeground3, var(--fallback-muted)); }
-        #copy-path { flex: 0 0 auto; }
+        #format:disabled { opacity: .6; cursor: default; }
         #status { min-width: 0; overflow-wrap: anywhere; color: var(--colorNeutralForeground3, var(--fallback-muted)); }
         #status[data-error="true"] { color: var(--colorPaletteRedForeground1, var(--fallback-error)); }
 
@@ -198,10 +178,6 @@
     <div id="toolbar" hidden>
         <button id="format" type="button">Format JSON</button>
         <span id="status" role="status" aria-live="polite"></span>
-        <label id="path-label" for="path" hidden>Path</label>
-        <input id="path" type="text" readonly hidden
-            placeholder="Select a property or value" spellcheck="false" autocomplete="off">
-        <button id="copy-path" type="button" aria-label="Copy JSON path" hidden disabled>Copy</button>
     </div>
 
     <div id="viewer">
@@ -229,9 +205,6 @@
         const toolbar = document.getElementById("toolbar");
         const status = document.getElementById("status");
         const format = document.getElementById("format");
-        const pathLabel = document.getElementById("path-label");
-        const pathInput = document.getElementById("path");
-        const copyPath = document.getElementById("copy-path");
 
         const themeProperties = [
             "--colorNeutralBackground1", "--colorNeutralBackground3",
@@ -244,8 +217,6 @@
 
         let themeObserver, themeUpdate = 0, form, attribute, editable = false;
         let lastValue, initialized = false, writeError = "", pendingChange = false;
-        let pathRanges = [], copyFeedbackTimer;
-        const rootPath = { parent: null, segment: "" };
         const notificationId = "ppat_json_editor_" + columnName;
 
         function inheritTheme() {
@@ -331,140 +302,6 @@
             return result;
         }
 
-        // Index the formatted JSON once, retaining source offsets and exact member names.
-        // The text has already been validated by prettyJson.
-        function buildPathIndex(text) {
-            const ranges = [], stack = [];
-            const pattern = /"(?:\\.|[^"\\])*"|[{}\[\],:]|[^\s{}\[\],:]+/g;
-
-            for (const match of text.matchAll(pattern)) {
-                const token = match[0];
-                const frame = stack[stack.length - 1];
-                let path;
-
-                if (token === "}" || token === "]") {
-                    path = stack.pop().path;
-                } else if (token === ",") {
-                    path = frame.path;
-                    if (frame.type === "object") frame.member = null;
-                    else frame.index++;
-                } else if (token === ":") {
-                    path = frame.member;
-                } else if (frame?.type === "object" && frame.member === null) {
-                    const key = JSON.parse(token);
-                    const segment = /^[A-Za-z_][A-Za-z0-9_]*$/.test(key)
-                        ? "." + key
-                        : "[" + JSON.stringify(key) + "]";
-                    path = frame.member = { parent: frame.path, segment };
-                } else {
-                    path = !frame ? rootPath : frame.type === "object" ? frame.member
-                        : { parent: frame.path, segment: "[" + frame.index + "]" };
-
-                    if (token === "{" || token === "[") {
-                        stack.push({
-                            type: token === "{" ? "object" : "array",
-                            path, member: null, index: 0
-                        });
-                    }
-                }
-
-                ranges.push({
-                    start: match.index,
-                    end: match.index + token.length,
-                    path,
-                    separator: token === "," || token === ":"
-                });
-            }
-
-            return ranges;
-        }
-
-        function stringifyPath(path) {
-            const segments = [];
-            for (let node = path; node?.parent; node = node.parent) {
-                segments.push(node.segment);
-            }
-            return "$" + segments.reverse().join("");
-        }
-
-        function selectedPath(text, ranges, start, end) {
-            if (!ranges.length) return "";
-
-            const selected = start !== end;
-            if (selected) {
-                const offset = text.slice(start, end).search(/\S/);
-                if (offset === -1) return "";
-                start += offset;
-            }
-
-            // Binary search: only the selected offset is resolved on each interaction.
-            let low = 0, high = ranges.length;
-            while (low < high) {
-                const middle = Math.floor((low + high) / 2);
-                if (ranges[middle].start <= start) low = middle + 1;
-                else high = middle;
-            }
-
-            const current = ranges[low - 1], previous = ranges[low - 2], next = ranges[low];
-
-            // A caret just before a comma is usually on the preceding value.
-            if (!selected && current?.separator && current.start === start &&
-                previous?.end === start && !previous.separator) {
-                return stringifyPath(previous.path);
-            }
-
-            if (current && start < current.end) return stringifyPath(current.path);
-            if (!selected && current && start === current.end && !current.separator)
-                return stringifyPath(current.path);
-
-            // Indentation belongs to the next token on the same line.
-            if (next && !text.slice(start, next.start).includes("\n"))
-                return stringifyPath(next.path);
-
-            return current ? stringifyPath(current.path) : "";
-        }
-
-        function resetCopyFeedback() {
-            clearTimeout(copyFeedbackTimer);
-            copyPath.textContent = "Copy";
-        }
-
-        function displayPath(path, placeholder = "Select a property or value") {
-            if (pathInput.value !== path) resetCopyFeedback();
-            pathInput.value = path;
-            pathInput.title = path || placeholder;
-            pathInput.placeholder = placeholder;
-            copyPath.disabled = !path;
-        }
-
-        function updateSelectedPath() {
-            if (editable || document.activeElement !== editor || !pathRanges.length) return;
-            displayPath(selectedPath(editor.value, pathRanges, editor.selectionStart, editor.selectionEnd));
-        }
-
-        async function copySelectedPath() {
-            const path = pathInput.value;
-            if (!path) return;
-            let copied = false;
-
-            try {
-                await navigator.clipboard.writeText(path);
-                copied = true;
-            } catch {
-                // Clipboard permissions can be restricted inside a model-driven app iframe.
-                if (pathInput.value !== path) return;
-                pathInput.focus();
-                pathInput.select();
-                try { copied = document.execCommand("copy"); }
-                catch { /* Leave the path selected for manual copying. */ }
-            }
-
-            if (pathInput.value !== path) return;
-            resetCopyFeedback();
-            copyPath.textContent = copied ? "Copied" : "Copy manually";
-            copyFeedbackTimer = setTimeout(resetCopyFeedback, 1800);
-        }
-
         function syntaxHighlight(text) {
             const fragment = document.createDocumentFragment();
             const pattern = /"(?:\\.|[^"\\])*"|-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?|\b(?:true|false|null)\b/g;
@@ -526,17 +363,12 @@
                 lastValue = raw;
                 const text = raw == null ? "" : String(raw);
 
-                pathRanges = [];
-                try {
-                    editor.value = prettyJson(text);
-                    if (!editable) pathRanges = buildPathIndex(editor.value);
-                } catch { editor.value = text; }
+                try { editor.value = prettyJson(text); }
+                catch { editor.value = text; }
                 writeError = "";
                 pendingChange = false;
                 paint();
                 if (editable) updateStatus();
-                else displayPath("", !text.trim() ? "Empty" : !pathRanges.length
-                    ? "Invalid JSON" : "Select a property or value");
             } catch (error) { showError(error.message); }
         }
 
@@ -583,8 +415,6 @@
             editor.readOnly = true;
             editable = false;
             toolbar.hidden = true;
-            pathRanges = [];
-            displayPath("");
             paint();
         }
 
@@ -611,12 +441,7 @@
             }
 
             editor.readOnly = !editable;
-            toolbar.hidden = false;
-            format.hidden = !editable;
-            status.hidden = !editable;
-            pathLabel.hidden = editable;
-            pathInput.hidden = editable;
-            copyPath.hidden = editable;
+            toolbar.hidden = !editable;
             editor.setAttribute("aria-label", editable ? "JSON editor" : "JSON viewer");
             render();
             attribute.addOnChange(render);
@@ -625,11 +450,6 @@
         editor.addEventListener("scroll", syncScroll);
         editor.addEventListener("input", synchronize);
         editor.addEventListener("blur", notifyChange);
-        for (const event of ["select", "click", "pointerup", "keyup", "selectionchange"]) {
-            editor.addEventListener(event, updateSelectedPath);
-        }
-        document.addEventListener("selectionchange", updateSelectedPath);
-        copyPath.addEventListener("click", copySelectedPath);
 
         format.addEventListener("click", () => {
             if (!editable) return;
@@ -659,8 +479,6 @@
             resizeObserver.disconnect();
             themeObserver?.disconnect();
             cancelAnimationFrame(themeUpdate);
-            clearTimeout(copyFeedbackTimer);
-            document.removeEventListener("selectionchange", updateSelectedPath);
             try {
                 attribute?.removeOnChange(render);
                 form?.data?.entity?.removeOnSave(onSave);

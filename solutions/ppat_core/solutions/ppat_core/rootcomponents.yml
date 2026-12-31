@@ -1,6 +1,9 @@
 RootComponents:
   RootComponent:
   - '@type': 1
+    '@schemaName': ppat_apirequest
+    '@behavior': 0
+  - '@type': 1
     '@schemaName': ppat_changelog
     '@behavior': 0
   - '@type': 1
@@ -65,6 +68,9 @@ RootComponents:
     '@behavior': 0
   - '@type': 61
     '@schemaName': ppat_ic_fluent_globe_24_regular
+    '@behavior': 0
+  - '@type': 61
+    '@schemaName': ppat_JSON-viewer
     '@behavior': 0
   - '@type': 61
     '@schemaName': ppat_website

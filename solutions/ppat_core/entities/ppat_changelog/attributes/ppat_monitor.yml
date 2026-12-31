@@ -5,6 +5,7 @@ attribute:
   LogicalName: ppat_monitor
   RequiredLevel: required
   DisplayMask: ValidForAdvancedFind|ValidForForm|ValidForGrid
+  ImeMode: auto
   ValidForUpdateApi: 1
   ValidForReadApi: 1
   ValidForCreateApi: 1

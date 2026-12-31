@@ -24,6 +24,7 @@ attribute:
   CanModifyGlobalFilterSettings: 1
   CanModifyIsSortableSettings: 1
   IsDataSourceSecret: 0
+  AutoNumberFormat: ''
   IsSearchable: 0
   IsFilterable: 0
   IsRetrievable: 0

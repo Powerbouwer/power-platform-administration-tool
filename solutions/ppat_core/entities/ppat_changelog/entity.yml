@@ -73,9 +73,11 @@ Entity:
       CanCreateViews: 1
       CanModifyAdditionalSettings: 1
       CanEnableSyncToExternalSearchIndex: 1
+      IconVectorName: ppat_ic_fluent_branch_compare_24_regular
       EnforceStateTransitions: 0
       CanChangeHierarchicalRelationship: 1
       EntityHelpUrlEnabled: 0
+      EntityHelpUrl: ''
       ChangeTrackingEnabled: 1
       CanChangeTrackingBeEnabled: 1
       IsEnabledForExternalChannels: 0
