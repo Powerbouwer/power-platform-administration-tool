@@ -791,7 +791,8 @@
                         control.getName() === relatedComponent.getName()
                     )
               );
-            relatedLookup = lookupMatches.length === 1 ? lookupMatches[0] : null;
+            relatedLookup =
+              lookupMatches.length === 1 ? lookupMatches[0] : null;
             if (
               !relatedLookup ||
               typeof relatedLookup.addOnChange !== "function"
