@@ -9,5 +9,6 @@
   "json.schemaDownload.trustedDomains": {
     "https://github.com/IBM/audit-ci/raw/main/docs/schema.json": true
   },
-  "sarif-viewer.connectToGithubCodeScanning": "off"
+  "sarif-viewer.connectToGithubCodeScanning": "off",
+  "python-envs.defaultEnvManager": "ms-python.python:system"
 }

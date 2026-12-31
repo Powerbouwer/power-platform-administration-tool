@@ -42,6 +42,23 @@ Use short readable labels rather than exposing internal prefixes. Don't add mand
 
 Use icons from [Fluent Icons for AI agents](https://fluenticons.co/ai/). Keep the icon name identical to the downloaded file name for traceability. Include the source web address in the icon's Description field.
 
+## Status color palette (manual review required)
+
+Use these background colors consistently for status labels in model-driven app views and embedded grids:
+
+| Meaning        | Color        | Background |
+| -------------- | ------------ | ---------- |
+| Published      | Soft green   | `#DFF6DD`  |
+| Test           | Light blue   | `#DCEBFA`  |
+| `Disabled`     | Light gray   | `#EDEBE9`  |
+| Warning        | Light yellow | `#FFF4CE`  |
+| Error          | Light red    | `#FDE7E9`  |
+| Other category | Light purple | `#E8DFF5`  |
+
+Each background has a contrast ratio of at least 12:1 with dark text (`#242424`). Verify the actual text and background colors in the grid, because the rendered contrast can differ. Use a descriptive text label alongside color.
+
+The Power Apps grid control can display configured choice colors. Set **Enable OptionSet colors** to **Yes**. Check which colors and settings are available for the column and grid in your environment.
+
 ## Design review (manual review required)
 
 - Keep layouts task-focused and navigation understandable. Review tab/column counts rather than enforcing arbitrary universal limits.
