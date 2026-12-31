@@ -13,8 +13,6 @@ dotnet tool restore
 
 python -m venv "${HOME}/.venv"
 
-chmod +x .devcontainer/bin/pac
-
 npm install --global @github/copilot
 copilot plugin marketplace add microsoft/power-platform-skills
 for plugin in "${copilot_plugins[@]}"; do
