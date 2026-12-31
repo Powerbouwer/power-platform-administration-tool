@@ -81,7 +81,7 @@ attribute:
             '@languagecode': 1033
   displaynames:
     displayname:
-      '@description': State
+      '@description': Status
       '@languagecode': 1033
   Descriptions:
     Description:

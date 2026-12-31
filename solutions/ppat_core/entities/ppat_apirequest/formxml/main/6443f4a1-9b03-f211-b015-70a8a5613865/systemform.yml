@@ -214,9 +214,6 @@ systemform:
     DisplayConditions:
       '@Order': 1
       '@FallbackForm': true
-      Role:
-      - '@Id': '{908526fc-79fb-f111-a2ce-000d3a2046ac}'
-      - '@Id': '{daca1e02-7afb-f111-a2ce-000d3a2046ac}'
     controlDescriptions: 
   IsCustomizable: 1
   CanBeDeleted: 1

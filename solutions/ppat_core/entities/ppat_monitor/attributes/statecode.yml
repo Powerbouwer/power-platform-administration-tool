@@ -44,7 +44,7 @@ attribute:
     states:
       state:
       - '@value': 0
-        '@defaultstatus': 1
+        '@defaultstatus': 422590000
         '@invariantname': Active
         '@IsHidden': 0
         labels:
@@ -61,7 +61,7 @@ attribute:
             '@languagecode': 1033
   displaynames:
     displayname:
-      '@description': Status
+      '@description': State
       '@languagecode': 1033
   Descriptions:
     Description:

@@ -24,14 +24,8 @@ savedquery:
           '@width': 123
         - '@name': ppat_lastcheckedat
           '@width': 150
-        - '@name': ppat_method
-          '@width': 150
-        - '@name': ppat_endpoint
-          '@width': 150
-        - '@name': ppat_headers
-          '@width': 150
-        - '@name': ppat_body
-          '@width': 150
+        - '@name': ppat_apirequest
+          '@width': 112
       controlDescriptions:
         controlDescription:
           customControl:
@@ -372,13 +366,10 @@ savedquery:
         - '@name': ppat_monitorid
         - '@name': ppat_name
         - '@name': createdon
-        - '@name': ppat_method
-        - '@name': ppat_endpoint
-        - '@name': ppat_headers
-        - '@name': ppat_body
         - '@name': ppat_lastcheckedat
         - '@name': ppat_monitormode
         - '@name': statuscode
+        - '@name': ppat_apirequest
         order:
           '@attribute': ppat_name
           '@descending': false

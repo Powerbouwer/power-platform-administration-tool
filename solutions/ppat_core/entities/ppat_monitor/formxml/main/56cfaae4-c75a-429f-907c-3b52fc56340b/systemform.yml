@@ -189,7 +189,7 @@ systemform:
                   - 
                   - cell:
                       '@locklevel': 0
-                      '@id': '{a7b53dc9-9a28-458b-b49f-fe9de0957f87}'
+                      '@id': '{f6d4b72a-829d-40b5-a435-fd60a08ace6d}'
                       '@colspan': 1
                       '@rowspan': 1
                       labels:
@@ -200,10 +200,12 @@ systemform:
                         '@id': ppat_apirequest
                         '@classid': '{F9A8A302-114E-466A-B582-6771B2AE0D92}'
                         '@datafieldname': ppat_apirequest
-                        '@uniqueid': '{bb5b1de7-35ce-4952-b5b7-3691c51ebbce}'
+                        '@uniqueid': '{f83ffa53-b90d-45ff-be54-90e499a6c74e}'
                         '@disabled': true
                         parameters:
                           DefaultViewId: '{BD555074-9818-464D-BE55-DD8FBFD0201D}'
+                          AvailableViewIds: '{BD555074-9818-464D-BE55-DD8FBFD0201D}'
+                          DisableViewPicker: true
     header:
       '@id': '{32b463e5-5678-457f-8841-6a654b23f0f5}'
       '@celllabelposition': Top
@@ -275,7 +277,7 @@ systemform:
       Everyone: 
     controlDescriptions:
       controlDescription:
-        '@forControl': '{bb5b1de7-35ce-4952-b5b7-3691c51ebbce}'
+        '@forControl': '{f83ffa53-b90d-45ff-be54-90e499a6c74e}'
         customControl:
         - '@id': '{270BD3DB-D9AF-4782-9025-509E298DEC0A}'
           parameters:

@@ -75,6 +75,20 @@ systemform:
                         '@datafieldname': ppat_propertypath
                         '@disabled': false
                   - cell:
+                      '@id': '{654440c8-5356-4d83-a9ca-f7d7b2382266}'
+                      '@locklevel': 0
+                      '@colspan': 1
+                      '@rowspan': 1
+                      labels:
+                        label:
+                          '@description': State
+                          '@languagecode': 1033
+                      control:
+                        '@id': statuscode
+                        '@classid': '{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}'
+                        '@datafieldname': statuscode
+                        '@disabled': false
+                  - cell:
                       '@id': '{1F531284-0356-4645-BEFE-972F3BC5A05E}'
                       '@locklevel': 0
                       '@colspan': 1
