@@ -50,6 +50,22 @@
         }
       },
       "actions": {
+        "Initialize_variable_|_Property_schema": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "b51d0a10-1c6e-4d0f-9a51-7f2a4c8e1010"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "PropertySchema",
+                "type": "Object",
+                "value": {}
+              }
+            ]
+          }
+        },
         "Scope_|_Main_operation": {
           "actions": {
             "Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record": {
@@ -205,7 +221,66 @@
                         "operationMetadataId": "7c1f4b0e-5d52-4f55-9f0a-2b8f3f1a6c08"
                       },
                       "type": "Compose",
-                      "inputs": "@json(if(empty(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_lastknownstate']), '[]', outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_lastknownstate']))"
+                      "inputs": "@if(empty(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_lastknownstate']), createArray(), if(startsWith(trim(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_lastknownstate']), '['), json(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_lastknownstate']), coalesce(json(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_lastknownstate'])?['properties'], createArray())))"
+                    },
+                    "Select_|_Property_schema_entries": {
+                      "runAfter": {
+                        "Compose_|_Current_properties": ["Succeeded"]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "b51d0a10-1c6e-4d0f-9a51-7f2a4c8e1011"
+                      },
+                      "type": "Select",
+                      "inputs": {
+                        "from": "@xpath(outputs('Compose_|_API_response_as_XML'), concat(outputs('Compose_|_XPath_from_property_path'), '/*[not(name() = name(preceding-sibling::*[1]))]'))",
+                        "select": {
+                          "property": "@xpath(item(), 'local-name(/*)')",
+                          "type": "@if(not(empty(xpath(item(), '/*/*[local-name() = \"item\"]'))), 'array', if(not(empty(xpath(item(), '/*/*'))), 'object', if(or(equals(string(xpath(item(), 'string(/*)')), 'true'), equals(string(xpath(item(), 'string(/*)')), 'false')), 'boolean', if(isInt(string(xpath(item(), 'string(/*)'))), 'integer', if(isFloat(string(xpath(item(), 'string(/*)'))), 'number', 'string')))))"
+                        }
+                      }
+                    },
+                    "Apply_to_each_|_Property_schema_entry": {
+                      "foreach": "@body('Select_|_Property_schema_entries')",
+                      "actions": {
+                        "Compose_|_Updated_property_schema": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "b51d0a10-1c6e-4d0f-9a51-7f2a4c8e1012"
+                          },
+                          "type": "Compose",
+                          "inputs": "@setProperty(variables('PropertySchema'), items('Apply_to_each_|_Property_schema_entry')?['property'], items('Apply_to_each_|_Property_schema_entry')?['type'])"
+                        },
+                        "Set_variable_|_Property_schema": {
+                          "runAfter": {
+                            "Compose_|_Updated_property_schema": ["Succeeded"]
+                          },
+                          "metadata": {
+                            "operationMetadataId": "b51d0a10-1c6e-4d0f-9a51-7f2a4c8e1013"
+                          },
+                          "type": "SetVariable",
+                          "inputs": {
+                            "name": "PropertySchema",
+                            "value": "@outputs('Compose_|_Updated_property_schema')"
+                          }
+                        }
+                      },
+                      "runAfter": {
+                        "Select_|_Property_schema_entries": ["Succeeded"]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "b51d0a10-1c6e-4d0f-9a51-7f2a4c8e1014"
+                      },
+                      "type": "Foreach"
+                    },
+                    "Compose_|_Current_monitor_state": {
+                      "runAfter": {
+                        "Apply_to_each_|_Property_schema_entry": ["Succeeded"]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "b51d0a10-1c6e-4d0f-9a51-7f2a4c8e1015"
+                      },
+                      "type": "Compose",
+                      "inputs": "@addProperty(addProperty(json('{}'), 'properties', outputs('Compose_|_Current_properties')), 'schema', addProperty(json('{}'), outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_propertypath'], addProperty(json('{}'), last(split(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_propertypath'], '.')), variables('PropertySchema'))))"
                     },
                     "Filter_array_|_Added_properties": {
                       "runAfter": {
@@ -340,7 +415,8 @@
                     },
                     "Update_a_row_in_selected_environment_|_Save_properties": {
                       "runAfter": {
-                        "Condition_|_Log_property_changes": ["Succeeded"]
+                        "Condition_|_Log_property_changes": ["Succeeded"],
+                        "Compose_|_Current_monitor_state": ["Succeeded"]
                       },
                       "metadata": {
                         "operationMetadataId": "136d7dd3-8d34-485d-9b86-b33d4c7394d3"
@@ -356,7 +432,7 @@
                           "organization": "current",
                           "entityName": "ppat_monitors",
                           "recordId": "@triggerBody()?['text']",
-                          "item/ppat_lastknownstate": "@string(outputs('Compose_|_Current_properties'))",
+                          "item/ppat_lastknownstate": "@string(outputs('Compose_|_Current_monitor_state'))",
                           "item/ppat_lastcheckedat": "@utcNow()"
                         },
                         "authentication": {
@@ -483,7 +559,9 @@
               "type": "Switch"
             }
           },
-          "runAfter": {},
+          "runAfter": {
+            "Initialize_variable_|_Property_schema": ["Succeeded"]
+          },
           "metadata": {
             "operationMetadataId": "b51d0a10-1c6e-4d0f-9a51-7f2a4c8e1007"
           },
