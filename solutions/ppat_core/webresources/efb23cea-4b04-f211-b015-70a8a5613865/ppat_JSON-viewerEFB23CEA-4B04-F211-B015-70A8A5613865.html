@@ -79,7 +79,7 @@
           sans-serif;
       }
 
-      #toolbar {
+      #editToolbar {
         display: flex;
         align-items: center;
         gap: 12px;
@@ -107,6 +107,49 @@
         color: var(--colorNeutralForeground3, var(--fallback-muted));
       }
       #status[data-error="true"] {
+        color: var(--colorPaletteRedForeground1, var(--fallback-error));
+      }
+
+      #pathToolbar {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 4px 0 8px;
+      }
+
+      #path {
+        min-width: 0;
+        flex: 1 1 10rem;
+        padding: 5px 8px;
+        font: inherit;
+        color: inherit;
+        background: var(--colorNeutralBackground1, var(--fallback-background));
+        border: 1px solid var(--colorNeutralStroke2, var(--fallback-border));
+        border-radius: var(--borderRadiusMedium, 4px);
+      }
+
+      #copyPath {
+        padding: 5px 12px;
+        font: inherit;
+        color: inherit;
+        background: var(--colorNeutralBackground1, var(--fallback-background));
+        border: 1px solid var(--colorNeutralStroke2, var(--fallback-border));
+        border-radius: var(--borderRadiusMedium, 4px);
+        cursor: pointer;
+      }
+
+      #copyPath:disabled {
+        opacity: 0.6;
+        cursor: default;
+      }
+
+      #pathStatus {
+        overflow-wrap: anywhere;
+        color: var(--colorNeutralForeground3, var(--fallback-muted));
+      }
+
+      #pathStatus[data-error="true"] {
         color: var(--colorPaletteRedForeground1, var(--fallback-error));
       }
 
@@ -231,10 +274,17 @@
     </style>
   </head>
   <body>
-    <div id="toolbar" hidden>
+    <div id="editToolbar" hidden>
       <button id="format" type="button">Format JSON</button>
       <span id="status" role="status" aria-live="polite"></span>
     </div>
+
+    <div id="pathToolbar" hidden>
+      <label for="path">Path</label>
+      <input id="path" type="text" readonly placeholder="Select a JSON value" />
+      <button id="copyPath" type="button" disabled>Copy path</button>
+    </div>
+    <span id="pathStatus" role="status" aria-live="polite"></span>
 
     <div id="viewer">
       <div id="gutter" aria-hidden="true"><pre id="lineNumbers"></pre></div>
@@ -267,9 +317,13 @@
         gutter = document.getElementById("gutter"),
         lineNumbers = document.getElementById("lineNumbers"),
         viewer = document.getElementById("viewer"),
-        toolbar = document.getElementById("toolbar"),
+        editToolbar = document.getElementById("editToolbar"),
         status = document.getElementById("status"),
         format = document.getElementById("format"),
+        pathToolbar = document.getElementById("pathToolbar"),
+        path = document.getElementById("path"),
+        copyPath = document.getElementById("copyPath"),
+        pathStatus = document.getElementById("pathStatus"),
         themeProperties = [
           "--colorNeutralBackground1",
           "--colorNeutralBackground3",
@@ -291,6 +345,7 @@
         initialized = false,
         lastValue = null,
         pendingChange = false,
+        pathRanges = [],
         themeObserver = null,
         themeUpdate = 0,
         writeError = "";
@@ -453,6 +508,78 @@
         highlight.replaceChildren(fragment);
       }
 
+      function buildPathRanges(text) {
+        const tokens = text.matchAll(
+            /"(?:\\.|[^"\\])*"|[{}\[\],:]|[^\s{}\[\],:]+/gu,
+          ),
+          ranges = [],
+          stack = [];
+
+        for (const match of tokens) {
+          const token = match[0],
+            parentNode = stack[stack.length - 1];
+          if (token === ":" || token === ",") {
+            if (token === "," && parentNode?.type === "{") {
+              parentNode.expectKey = true;
+            }
+            continue;
+          }
+          if (token === "}" || token === "]") {
+            const node = stack.pop();
+            node.range.end = match.index + token.length;
+            continue;
+          }
+          if (parentNode?.type === "{" && parentNode.expectKey) {
+            parentNode.key = JSON.parse(token);
+            parentNode.keyStart = match.index;
+            parentNode.expectKey = false;
+            continue;
+          }
+
+          let valuePath = "$",
+            start = match.index;
+          if (parentNode?.type === "{") {
+            const {key} = parentNode;
+            valuePath = /^[A-Za-z_$][\w$]*$/u.test(key)
+              ? `${parentNode.range.path}.${key}`
+              : `${parentNode.range.path}[${JSON.stringify(key)}]`;
+            start = parentNode.keyStart;
+          } else if (parentNode?.type === "[") {
+            valuePath = `${parentNode.range.path}[${parentNode.nextIndex}]`;
+            parentNode.nextIndex += 1;
+          }
+
+          const range = {
+            start,
+            end: match.index + token.length,
+            path: valuePath,
+          };
+          ranges.push(range);
+          if (token === "{" || token === "[") {
+            stack.push({
+              type: token,
+              range,
+              expectKey: token === "{",
+              nextIndex: 0,
+            });
+          }
+        }
+        return ranges;
+      }
+
+      function selectPath() {
+        if (editable || pathToolbar.hidden) {
+          return;
+        }
+        const position = editor.selectionStart,
+   selected = pathRanges.findLast(
+          (range) => range.start <= position && position < range.end,
+        );
+        path.value = selected?.path || "";
+        copyPath.disabled = !selected;
+        pathStatus.textContent = "";
+      }
+
       function syncScroll() {
         highlight.style.transform = `translate(${-editor.scrollLeft}px,${-editor.scrollTop}px)`;
         lineNumbers.style.transform = `translateY(${-editor.scrollTop}px)`;
@@ -493,7 +620,9 @@
         editor.value = message;
         editor.readOnly = true;
         editable = false;
-        toolbar.hidden = true;
+        editToolbar.hidden = true;
+        pathToolbar.hidden = true;
+        pathStatus.textContent = "";
         paint();
       }
 
@@ -515,6 +644,15 @@
           }
           writeError = "";
           pendingChange = false;
+          path.value = "";
+          copyPath.disabled = true;
+          pathStatus.textContent = "";
+          pathRanges = [];
+          pathToolbar.hidden =
+            editable || !text.trim() || Boolean(validate(text));
+          if (!pathToolbar.hidden) {
+            pathRanges = buildPathRanges(editor.value);
+          }
           paint();
           if (editable) {
             updateStatus();
@@ -602,7 +740,7 @@
         }
 
         editor.readOnly = !editable;
-        toolbar.hidden = !editable;
+        editToolbar.hidden = !editable;
         editor.setAttribute(
           "aria-label",
           editable ? "JSON editor" : "JSON viewer",
@@ -614,6 +752,25 @@
       editor.addEventListener("scroll", syncScroll);
       editor.addEventListener("input", synchronize);
       editor.addEventListener("blur", notifyChange);
+      editor.addEventListener("click", selectPath);
+      editor.addEventListener("keyup", selectPath);
+      editor.addEventListener("select", selectPath);
+
+      copyPath.addEventListener("click", async () => {
+        try {
+          if (!navigator.clipboard?.writeText) {
+            throw new Error(
+              "Clipboard access is unavailable. Select and copy the path manually.",
+            );
+          }
+          await navigator.clipboard.writeText(path.value);
+          pathStatus.dataset.error = "false";
+          pathStatus.textContent = "Path copied.";
+        } catch (error) {
+          pathStatus.dataset.error = "true";
+          pathStatus.textContent = `Could not copy path: ${error.message}`;
+        }
+      });
 
       format.addEventListener("click", () => {
         if (!editable) {
