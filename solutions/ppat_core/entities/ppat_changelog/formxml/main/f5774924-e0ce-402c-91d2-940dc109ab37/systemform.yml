@@ -94,6 +94,7 @@ systemform:
                     - '@id': '{6c658d0a-6cc5-4cfc-8050-c52dacf924e4}'
                       '@rowspan': 5
                       '@auto': true
+                      '@visible': false
                       labels:
                         label:
                           '@description': Previous value
@@ -106,6 +107,7 @@ systemform:
                       '@colspan': 1
                       '@rowspan': 5
                       '@auto': true
+                      '@visible': false
                       labels:
                         label:
                           '@description': New value
@@ -114,6 +116,42 @@ systemform:
                         '@id': ppat_newvalue
                         '@classid': '{E0DECE4B-6FC8-4A8F-A065-082708572369}'
                         '@datafieldname': ppat_newvalue
+                  - 
+                  - 
+                  - 
+                  - 
+                  - cell:
+                      '@rowspan': 16
+                      '@id': '{eb338e6e-435c-4807-a5b6-4c1f77f70507}'
+                      '@showlabel': false
+                      '@colspan': 2
+                      labels:
+                        label:
+                          '@description': JSON Diff Viewer
+                          '@languagecode': 1033
+                      control:
+                        '@id': WebResource_new_1
+                        '@classid': '{9FDF5F91-88B1-47F4-AD53-C11EFC01A01D}'
+                        parameters:
+                          Url: ppat_JSON-diff-viewer
+                          PassParameters: false
+                          Security: false
+                          Scrolling: auto
+                          Border: false
+                          ShowOnMobileClient: false
+                          WebResourceId: '{db4998c9-1f05-f211-b015-70a8a5613865}'
+                          Data: ppat_previousvalue;ppat_newvalue
+                      events:
+                        event:
+                          '@name': onload
+                          '@application': false
+                          '@active': false
+                  - 
+                  - 
+                  - 
+                  - 
+                  - 
+                  - 
                   - 
                   - 
                   - 

@@ -143,6 +143,7 @@ SolutionComponents:
   - '@path': /entities/ppat_monitor/formxml/card/e0078e4c-93f5-4223-a268-0d81d1dcd3c9
   - '@path': /entities/ppat_monitor/formxml/main/56cfaae4-c75a-429f-907c-3b52fc56340b
   - '@path': /entities/ppat_monitor/formxml/quick/127adbe3-9a5d-4269-823b-8db645e40b45
+  - '@path': /entities/ppat_monitor/formxml/quickCreate/46fe5e57-2905-f211-b015-70a8a5613865
   - '@path': /entities/ppat_monitor/ribbondiffs
   - '@path': /entities/ppat_monitor/savedqueries/3cb313ba-f1c3-4d5b-9da4-e7e357efb51e
   - '@path': /entities/ppat_monitor/savedqueries/7c9aabcd-792e-4b7d-9e1f-b1551502f7fe

@@ -45,28 +45,43 @@ attribute:
       status:
       - '@value': 1
         '@state': 0
+        '@Color': '#DFF6DD'
         '@IsHidden': 0
         labels:
           label:
             '@description': Published
             '@languagecode': 1033
+        Descriptions:
+          Description:
+            '@description': ''
+            '@languagecode': 1033
       - '@value': 422590000
         '@state': 0
+        '@Color': '#DCEBFA'
         '@IsHidden': 0
         labels:
           label:
             '@description': Test
             '@languagecode': 1033
+        Descriptions:
+          Description:
+            '@description': ''
+            '@languagecode': 1033
       - '@value': 2
         '@state': 1
+        '@Color': '#EDEBE9'
         '@IsHidden': 0
         labels:
           label:
             '@description': Inactive
             '@languagecode': 1033
+        Descriptions:
+          Description:
+            '@description': ''
+            '@languagecode': 1033
   displaynames:
     displayname:
-      '@description': Status Reason
+      '@description': State
       '@languagecode': 1033
   Descriptions:
     Description:
