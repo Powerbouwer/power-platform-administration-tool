@@ -38,5 +38,5 @@ attribute:
       '@languagecode': 1033
   Descriptions:
     Description:
-      '@description': The path where a specific value is stored. Use the Power Automate notation to navigate through the JSON (e.g. body/data[0]/properties).
+      '@description': The path where a specific value is stored. Use JSON path notation to navigate through the response (e.g. $.body.data[0].properties).
       '@languagecode': 1033

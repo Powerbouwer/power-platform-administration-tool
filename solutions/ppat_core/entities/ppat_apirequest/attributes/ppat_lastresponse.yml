@@ -29,7 +29,7 @@ attribute:
   IsRetrievable: 0
   IsLocalizable: 0
   Format: text
-  MaxLength: 2000
+  MaxLength: 1048576
   displaynames:
     displayname:
       '@description': Last Response

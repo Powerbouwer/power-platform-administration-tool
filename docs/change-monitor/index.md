@@ -14,37 +14,63 @@ The change monitor tracks the presence of property paths, not changes to their v
 
 ## How it works
 
-The change monitor uses one app registration with read permissions for the monitored APIs. The source table contains the endpoints to check.
+The change monitor uses one app registration with read permissions for the monitored APIs. The API Request table contains the endpoints to call. Each monitor links to one API request, and monitors that need the same response share that request.
 
-1. A Power Automate flow reads the endpoints from the source table and retrieves a JSON response snapshot from each endpoint.
-2. The flow compares the property paths in each snapshot with the previous snapshot. The first snapshot provides the baseline for later comparisons.
-3. For each created or deleted property path, the flow adds a record to the changelog. Changes to values alone don't create records.
-4. An administrator reviews the changelog and decides whether to add or remove settings in configuration management profiles.
+1. A Power Automate flow calls each API request once, however many monitors link to it.
+2. The flow saves the full response, status code, and check time on the API request, also when the call fails.
+3. The flow evaluates the response for each linked monitor with the status reason **Active**. It skips monitors with any other status reason.
+4. The flow compares the result with the previous state of the monitor. The first result provides the baseline for later comparisons.
+5. An administrator reviews the changelog and decides whether to add or remove settings in configuration management profiles.
 
-Each changelog record identifies the source, property path, and whether the path appeared or disappeared. Dataverse records the change time in the Created On property.
+When you select monitors and run the flow manually, the flow checks all active monitors that share an API request with your selection.
+
+## Property paths
+
+The property path of a monitor is a JSON path into the saved response, such as `$.body.data[0].properties`. Use dots between property names and a zero-based index for array items.
+
+The monitor mode determines what the flow records:
+
+- **Properties:** a changelog record for each property added to or removed from the object at the path. Changes to values alone don't create records.
+- **Specific value:** a changelog record when the value at the path changes.
+
+Dataverse records the change time in the Created On property.
 
 ## Process
 
 ```mermaid
 flowchart TD
-  source@{ shape: procs } --> snapshot --> change
+  request[API request] --> response --> monitor@{ shape: procs, label: "monitors" } --> changelog
 ```
 
 ## Data model
 
 ```mermaid
 classDiagram
-    source --> changelog
+    apiRequest <-- monitor
+    monitor <-- changelog
 
-    class source {
+    class apiRequest {
         name
+        method
         endpoint
-        lastSnapshot
+        headers
+        body
+        lastResponse
+        lastStatusCode
+        lastCheckedAt
+    }
+
+    class monitor {
+        name
+        apiRequest
+        monitorMode
+        propertyPath
+        lastKnownState
         lastCheckedAt
     }
 
     class changelog {
-        source
+        monitor
         propertyPath
         changeType
     }

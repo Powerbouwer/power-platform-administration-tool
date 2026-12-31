@@ -29,8 +29,8 @@ attribute:
   IsRetrievable: 0
   IsLocalizable: 0
   Format: text
-  MaxLength: 100
-  Length: 200
+  MaxLength: 4000
+  Length: 8000
   displaynames:
     displayname:
       '@description': Property path
