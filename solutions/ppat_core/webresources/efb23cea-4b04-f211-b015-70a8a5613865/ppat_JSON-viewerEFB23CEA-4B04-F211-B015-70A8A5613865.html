@@ -304,10 +304,10 @@
 
     <script>
       /* global URLSearchParams, location, document, window, getComputedStyle, cancelAnimationFrame, requestAnimationFrame, MutationObserver, parent, ResizeObserver */
-      // Determine configuration from URL: data=ppat_column or data=ppat_column;readonly or data=ppat_column;edit
+      // Data format: column;view|edit[;formcomponent]
       const configuration =
           new URLSearchParams(location.search).get("data") || "",
-        [columnName, mode = "readonly"] = configuration
+        [columnName, mode = "", componentName = ""] = configuration
           .split(";")
           .map((value) => value.trim()),
         requestedEdit = mode.toLowerCase() === "edit",
@@ -336,7 +336,7 @@
           "--colorPaletteGreenForeground1",
           "--colorPaletteMarigoldForeground2",
           "--colorPalettePurpleForeground2",
-          "--colorPaletteRedForeground1",
+          "--colorPaletteRedForeground1"
         ];
 
       let attribute = null,
@@ -346,6 +346,12 @@
         lastValue = null,
         pendingChange = false,
         pathRanges = [],
+        relatedComponent = null,
+        relatedLookup = null,
+        relatedTimer = 0,
+        relatedWasLoading = false,
+        previousAttribute = null,
+        waitStarted = 0,
         themeObserver = null,
         themeUpdate = 0,
         writeError = "";
@@ -415,9 +421,9 @@
                 "class",
                 "style",
                 "data-theme",
-                "data-color-scheme",
+                "data-color-scheme"
               ],
-              attributes: true,
+              attributes: true
             });
           }
         } catch {
@@ -484,7 +490,7 @@
         for (const match of text.matchAll(pattern)) {
           if (match.index > position) {
             fragment.append(
-              document.createTextNode(text.slice(position, match.index)),
+              document.createTextNode(text.slice(position, match.index))
             );
           }
 
@@ -510,7 +516,7 @@
 
       function buildPathRanges(text) {
         const tokens = text.matchAll(
-            /"(?:\\.|[^"\\])*"|[{}\[\],:]|[^\s{}\[\],:]+/gu,
+            /"(?:\\.|[^"\\])*"|[{}\[\],:]|[^\s{}\[\],:]+/gu
           ),
           ranges = [],
           stack = [];
@@ -539,7 +545,7 @@
           let valuePath = "$",
             start = match.index;
           if (parentNode?.type === "{") {
-            const {key} = parentNode;
+            const { key } = parentNode;
             valuePath = /^[A-Za-z_$][\w$]*$/u.test(key)
               ? `${parentNode.range.path}.${key}`
               : `${parentNode.range.path}[${JSON.stringify(key)}]`;
@@ -552,7 +558,7 @@
           const range = {
             start,
             end: match.index + token.length,
-            path: valuePath,
+            path: valuePath
           };
           ranges.push(range);
           if (token === "{" || token === "[") {
@@ -560,7 +566,7 @@
               type: token,
               range,
               expectKey: token === "{",
-              nextIndex: 0,
+              nextIndex: 0
             });
           }
         }
@@ -572,9 +578,9 @@
           return;
         }
         const position = editor.selectionStart,
-   selected = pathRanges.findLast(
-          (range) => range.start <= position && position < range.end,
-        );
+          selected = pathRanges.findLast(
+            (range) => range.start <= position && position < range.end
+          );
         path.value = selected?.path || "";
         copyPath.disabled = !selected;
         pathStatus.textContent = "";
@@ -704,8 +710,110 @@
           form.ui.setFormNotification(
             `Cannot save ${columnName}: ${error}`,
             "ERROR",
-            notificationId,
+            notificationId
           );
+        }
+      }
+
+      function bindRelatedAttribute() {
+        try {
+          const candidates = form.ui.controls
+              .get()
+              .filter(
+                (control) =>
+                  typeof control.isLoaded === "function" &&
+                  typeof control.getControl === "function" &&
+                  (!relatedComponent || control === relatedComponent) &&
+                  (!componentName || control.getName() === componentName)
+              ),
+            loaded = candidates.filter((control) => control.isLoaded()),
+            matches = loaded
+              .map((control) => ({
+                component: control,
+                attribute: control.getControl(columnName)?.getAttribute()
+              }))
+              .filter((match) => match.attribute);
+
+          if (relatedComponent && !relatedComponent.isLoaded()) {
+            relatedWasLoading = true;
+          }
+
+          if (matches.length > 1) {
+            throw new Error(
+              `Column ${columnName} is present in multiple form components. Specify a component name in the data parameter.`
+            );
+          }
+
+          if (
+            matches.length &&
+            !componentName &&
+            loaded.length < candidates.length
+          ) {
+            if (Date.now() - waitStarted < 10000) {
+              relatedTimer = window.setTimeout(bindRelatedAttribute, 200);
+              return;
+            }
+            throw new Error(
+              `Could not identify the form component for ${columnName}. Specify a component name in the data parameter.`
+            );
+          }
+
+          const match = matches[0];
+          if (
+            !match ||
+            (relatedComponent && match.component !== relatedComponent) ||
+            (match.attribute === previousAttribute && !relatedWasLoading)
+          ) {
+            if (
+              candidates.length &&
+              Date.now() - waitStarted < 10000 &&
+              (loaded.length < candidates.length || previousAttribute)
+            ) {
+              relatedTimer = window.setTimeout(bindRelatedAttribute, 200);
+              return;
+            }
+            throw new Error(
+              `Could not load column ${columnName} from the form component.`
+            );
+          }
+
+          if (!relatedComponent) {
+            relatedComponent = match.component;
+            relatedLookup = form.getAttribute(relatedComponent.getName());
+            if (
+              !relatedLookup ||
+              typeof relatedLookup.addOnChange !== "function"
+            ) {
+              throw new Error(
+                `Cannot monitor the lookup for form component ${relatedComponent.getName()}.`
+              );
+            }
+            relatedLookup.addOnChange(onRelatedLookupChange);
+          }
+          attribute = match.attribute;
+          previousAttribute = null;
+          relatedWasLoading = false;
+          initialized = false;
+          render();
+          attribute.addOnChange(render);
+        } catch (error) {
+          showError(error.message);
+        }
+      }
+
+      function onRelatedLookupChange() {
+        window.clearTimeout(relatedTimer);
+        previousAttribute = attribute || previousAttribute;
+        attribute?.removeOnChange(render);
+        attribute = null;
+        initialized = false;
+        editor.value = "";
+        pathToolbar.hidden = true;
+        paint();
+        relatedWasLoading = !relatedComponent.isLoaded();
+        if (relatedLookup.getValue()) {
+          waitStarted = Date.now();
+          bindRelatedAttribute();
         }
       }
 
@@ -713,15 +821,27 @@
         if (!columnName) {
           throw new Error("Missing data parameter.");
         }
-        if (!["readonly", "edit"].includes(mode.toLowerCase())) {
+        if (!mode) {
+          throw new Error("Missing mode: use view or edit.");
+        }
+        if (!["view", "edit"].includes(mode.toLowerCase())) {
           throw new Error(`Invalid mode: ${mode}`);
         }
 
         form = parent.Xrm.Page;
-        attribute = form.getAttribute(columnName);
+        attribute = componentName ? null : form.getAttribute(columnName);
 
         if (!attribute || typeof attribute.getValue !== "function") {
-          throw new Error(`Invalid column: ${columnName}`);
+          if (requestedEdit) {
+            throw new Error(
+              "Editing a column in a form component is not supported."
+            );
+          }
+          editor.readOnly = true;
+          editToolbar.hidden = true;
+          waitStarted = Date.now();
+          bindRelatedAttribute();
+          return;
         }
 
         if (requestedEdit) {
@@ -743,7 +863,7 @@
         editToolbar.hidden = !editable;
         editor.setAttribute(
           "aria-label",
-          editable ? "JSON editor" : "JSON viewer",
+          editable ? "JSON editor" : "JSON viewer"
         );
         render();
         attribute.addOnChange(render);
@@ -760,7 +880,7 @@
         try {
           if (!navigator.clipboard?.writeText) {
             throw new Error(
-              "Clipboard access is unavailable. Select and copy the path manually.",
+              "Clipboard access is unavailable. Select and copy the path manually."
             );
           }
           await navigator.clipboard.writeText(path.value);
@@ -803,11 +923,13 @@
       }
 
       window.addEventListener("pagehide", () => {
+        window.clearTimeout(relatedTimer);
         resizeObserver.disconnect();
         themeObserver?.disconnect();
         cancelAnimationFrame(themeUpdate);
         try {
           attribute?.removeOnChange(render);
+          relatedLookup?.removeOnChange(onRelatedLookupChange);
           form?.data?.entity?.removeOnSave(onSave);
           form?.ui?.clearFormNotification(notificationId);
         } catch {

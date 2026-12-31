@@ -133,7 +133,7 @@ systemform:
                           Border: false
                           ShowOnMobileClient: false
                           WebResourceId: '{efb23cea-4b04-f211-b015-70a8a5613865}'
-                          Data: ppat_lastknownstate
+                          Data: ppat_lastknownstate;view
                       events:
                         event:
                           '@name': onload

@@ -79,7 +79,7 @@ systemform:
                           Border: false
                           ShowOnMobileClient: false
                           WebResourceId: '{efb23cea-4b04-f211-b015-70a8a5613865}'
-                          Data: ppat_lastresponse
+                          Data: ppat_lastresponse;view
                       events:
                         event:
                           '@name': onload
