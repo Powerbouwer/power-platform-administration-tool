@@ -1,0 +1,13 @@
+WebResource:
+  WebResourceId: '{db4998c9-1f05-f211-b015-70a8a5613865}'
+  Name: ppat_JSON-diff-viewer
+  DisplayName: JSON Diff Viewer
+  Description: This resource takes in old and new version of a JSON structure, and shows the diff.
+  WebResourceType: 1
+  IntroducedVersion: 1.0.0.0
+  IsEnabledForMobileClient: 0
+  IsAvailableForMobileOffline: 0
+  IsCustomizable: 1
+  CanBeDeleted: 1
+  IsHidden: 0
+  FileName: /webresources/db4998c9-1f05-f211-b015-70a8a5613865/ppat_JSON-diff-viewerDB4998C9-1F05-F211-B015-70A8A5613865.html

@@ -82,6 +82,9 @@ RootComponents:
     '@schemaName': ppat_ic_fluent_globe_24_regular
     '@behavior': 0
   - '@type': 61
+    '@schemaName': ppat_JSON-diff-viewer
+    '@behavior': 0
+  - '@type': 61
     '@schemaName': ppat_JSON-viewer
     '@behavior': 0
   - '@type': 61
