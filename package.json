@@ -1,6 +1,6 @@
 {
   "scripts": {
-    "audit": "audit-ci --config ./audit-ci.json",
+    "audit": "audit-ci --config ./audit-ci.jsonc",
     "powerbouwer:login": "npm login --scope=@powerbouwer --auth-type=legacy --registry=https://npm.pkg.github.com",
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
@@ -11,8 +11,8 @@
     "lint:vale:report": "npm run repo:report-dir && vale --glob=\"!docs/.vitepress/dist/**\" . --output=line > lint-reports/vale-report.txt",
     "lint:eslint": "eslint . --max-warnings 0",
     "lint:eslint:report": "npm run repo:report-dir && eslint . --max-warnings 0 --format stylish --no-color --output-file ./lint-reports/eslint-report.txt",
-    "lint:spectral": "spectral lint \"solutions/**/*.{json,yml,yaml}\" --ruleset .spectral.yaml",
-    "lint:spectral:report": "npm run repo:report-dir && spectral lint \"solutions/**/*.{json,yml,yaml}\" --ruleset .spectral.yaml --display-only-failures --format text --output \"./lint-reports/spectral-report.txt\"",
+    "lint:spectral": "spectral lint \"solutions/**/*.{json,yml,yaml}\" --ruleset .spectral.mjs",
+    "lint:spectral:report": "npm run repo:report-dir && spectral lint \"solutions/**/*.{json,yml,yaml}\" --ruleset .spectral.mjs --display-only-failures --format text --output \"./lint-reports/spectral-report.txt\"",
     "lint:check-ghsa": "node scripts/check-vulnerability-docs.mjs",
     "lint:check-ghsa:report": "npm run repo:report-dir && node scripts/check-vulnerability-docs.mjs > lint-reports/vulnerability-docs-report.txt 2>&1",
     "lint": "npm run lint:check-ghsa && npm run lint:prettier && npm run lint:vale && npm run lint:eslint && npm run lint:spectral",
@@ -24,15 +24,13 @@
     "repo:sync-main": "git fetch origin && git merge origin/main && npm run repo:reset"
   },
   "devDependencies": {
-    "@eslint/js": "10.0.1",
-    "@microsoft/eslint-plugin-power-apps": "0.6.0",
+    "@microsoft/dataverse": "1.0.100",
     "@powerbouwer/coding-standards": "latest",
     "@stoplight/spectral-cli": "6.17.1",
     "@unify-js/vitepress-mermaid": "1.0.2",
     "@vvago/vale": "3.25.1",
     "audit-ci": "8.0.1",
     "eslint": "10.17.0",
-    "eslint-plugin-html": "8.2.1",
     "globals": "17.15.0",
     "mermaid": "11.17.2",
     "prettier": "3.10.3",

@@ -253,6 +253,7 @@
     </div>
 
     <script>
+      /* global URLSearchParams, location, document, window, getComputedStyle, cancelAnimationFrame, requestAnimationFrame, MutationObserver, parent, ResizeObserver */
       // Determine configuration from URL: data=ppat_column or data=ppat_column;readonly or data=ppat_column;edit
       const configuration =
           new URLSearchParams(location.search).get("data") || "",
@@ -284,13 +285,13 @@
           "--colorPaletteRedForeground1",
         ];
 
-      let attribute,
+      let attribute = null,
         editable = false,
-        form,
+        form = null,
         initialized = false,
-        lastValue,
+        lastValue = null,
         pendingChange = false,
-        themeObserver,
+        themeObserver = null,
         themeUpdate = 0,
         writeError = "";
       const notificationId = `ppat_json_editor_${columnName}`;
@@ -321,12 +322,14 @@
             const probe = document.createElement("span");
             probe.style.color = foreground;
             document.body.appendChild(probe);
-            const rgb = getComputedStyle(probe).color.match(/[\d.]+/g);
+            const rgb = getComputedStyle(probe).color.match(/[\d.]+/gu);
             probe.remove();
             if (rgb && rgb.length >= 3) {
-              const [r, g, b] = rgb.map(Number);
+              const [red, green, blue] = rgb.map(Number);
               root.dataset.theme =
-                r * 0.299 + g * 0.587 + b * 0.114 > 128 ? "dark" : "light";
+                red * 0.299 + green * 0.587 + blue * 0.114 > 128
+                  ? "dark"
+                  : "light";
             } else {
               delete root.dataset.theme;
             }
@@ -353,13 +356,13 @@
           themeObserver = new MutationObserver(scheduleThemeUpdate);
           for (let element = frame; element; element = element.parentElement) {
             themeObserver.observe(element, {
-              attributes: true,
               attributeFilter: [
                 "class",
                 "style",
                 "data-theme",
                 "data-color-scheme",
               ],
+              attributes: true,
             });
           }
         } catch {
@@ -386,7 +389,7 @@
         }
         JSON.parse(text);
         const tokens =
-          text.match(/"(?:\\.|[^"\\])*"|[{}\[\],:]|[^\s{}\[\],:]+/g) || [];
+          text.match(/"(?:\\.|[^"\\])*"|[{}\[\],:]|[^\s{}\[\],:]+/gu) || [];
         let depth = 0,
           result = "";
         const newline = () => `\n${"    ".repeat(depth)}`;
@@ -396,12 +399,12 @@
             next = tokens[index + 1];
           if (token === "{" || token === "[") {
             result += token;
-            depth++;
+            depth += 1;
             if (next !== "}" && next !== "]") {
               result += newline();
             }
           } else if (token === "}" || token === "]") {
-            depth--;
+            depth -= 1;
             if (previous !== "{" && previous !== "[") {
               result += newline();
             }
@@ -420,7 +423,7 @@
       function syntaxHighlight(text) {
         const fragment = document.createDocumentFragment(),
           pattern =
-            /"(?:\\.|[^"\\])*"|-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?|\b(?:true|false|null)\b/g;
+            /"(?:\\.|[^"\\])*"|-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?|\b(?:true|false|null)\b/gu;
         let position = 0;
 
         for (const match of text.matchAll(pattern)) {
@@ -430,16 +433,18 @@
             );
           }
 
-          const token = match[0],
+          const [token] = match,
             node = document.createElement("span");
           position = match.index + token.length;
-          node.className = token.startsWith('"')
-            ? /^\s*:/.test(text.slice(position))
+          if (token.startsWith('"')) {
+            node.className = /^\s*:/u.test(text.slice(position))
               ? "key"
-              : "string"
-            : /^-?\d/.test(token)
-              ? "number"
-              : "literal";
+              : "string";
+          } else if (/^-?\d/u.test(token)) {
+            node.className = "number";
+          } else {
+            node.className = "literal";
+          }
           node.textContent = token;
           fragment.append(node);
         }
@@ -484,6 +489,14 @@
         return error;
       }
 
+      function showError(message) {
+        editor.value = message;
+        editor.readOnly = true;
+        editable = false;
+        toolbar.hidden = true;
+        paint();
+      }
+
       function render() {
         try {
           const raw = attribute.getValue();
@@ -492,7 +505,8 @@
           }
           initialized = true;
           lastValue = raw;
-          const text = raw == null ? "" : String(raw);
+          const text =
+            raw === null || typeof raw === "undefined" ? "" : String(raw);
 
           try {
             editor.value = prettyJson(text);
@@ -555,14 +569,6 @@
             notificationId,
           );
         }
-      }
-
-      function showError(message) {
-        editor.value = message;
-        editor.readOnly = true;
-        editable = false;
-        toolbar.hidden = true;
-        paint();
       }
 
       function setup() {
