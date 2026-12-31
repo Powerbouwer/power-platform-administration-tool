@@ -213,16 +213,26 @@
                       "type": "Compose",
                       "inputs": "@union(body('Select_|_Properties_for_API_response'), body('Select_|_Properties_for_API_response'))"
                     },
-                    "Select_|_Previous_schema_properties": {
+                    "Compose_|_Previous_schema": {
                       "runAfter": {
                         "Compose_|_Current_properties": ["Succeeded"]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "3a9d5c02-7e41-4b8a-a1f6-9c2e4d7b5a10"
+                      },
+                      "type": "Compose",
+                      "inputs": "@if(or(empty(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_lastknownstate']), startsWith(trim(coalesce(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_lastknownstate'], '')), '[')), json('{}'), coalesce(json(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_lastknownstate'])?[outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_propertypath']], json('{}')))"
+                    },
+                    "Select_|_Previous_schema_properties": {
+                      "runAfter": {
+                        "Compose_|_Previous_schema": ["Succeeded"]
                       },
                       "metadata": {
                         "operationMetadataId": "c70c35db-b9a2-42f3-a0e3-7f6d64184301"
                       },
                       "type": "Select",
                       "inputs": {
-                        "from": "@xpath(xml(addProperty(json('{}'), 'root', if(or(empty(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_lastknownstate']), startsWith(trim(coalesce(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_lastknownstate'], '')), '[')), json('{}'), coalesce(json(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_lastknownstate'])?[outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_propertypath']], json('{}'))))), '/root/*')",
+                        "from": "@xpath(xml(addProperty(json('{}'), 'root', outputs('Compose_|_Previous_schema'))), '/root/*')",
                         "select": "@xpath(item(), 'local-name(/*)')"
                       }
                     },
@@ -321,87 +331,54 @@
                         "where": "@not(contains(outputs('Compose_|_Current_properties'), item()))"
                       }
                     },
+                    "Filter_array_|_Changed_types": {
+                      "runAfter": {
+                        "Filter_array_|_Removed_properties": ["Succeeded"],
+                        "Apply_to_each_|_Property_schema_entry": ["Succeeded"]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "e8b14f67-2c93-4d05-8a7e-5f1c9b3d6a24"
+                      },
+                      "type": "Query",
+                      "inputs": {
+                        "from": "@body('Select_|_Property_schema_entries')",
+                        "where": "@and(not(equals(outputs('Compose_|_Previous_schema')?[item()?['property']], null)), not(equals(outputs('Compose_|_Previous_schema')?[item()?['property']], item()?['type'])))"
+                      }
+                    },
                     "Condition_|_Log_property_changes": {
                       "actions": {
-                        "Apply_to_each_|_Added_property": {
-                          "foreach": "@body('Filter_array_|_Added_properties')",
-                          "actions": {
-                            "Add_a_new_row_to_selected_environment_|_Log_property_added": {
-                              "runAfter": {},
-                              "metadata": {
-                                "operationMetadataId": "1de1110f-9c37-4d11-a477-0e92006fc684"
-                              },
-                              "type": "OpenApiConnection",
-                              "inputs": {
-                                "host": {
-                                  "connectionName": "shared_commondataserviceforapps",
-                                  "operationId": "CreateRecordWithOrganization",
-                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-                                },
-                                "parameters": {
-                                  "organization": "current",
-                                  "entityName": "ppat_changelogs",
-                                  "item/ppat_changetype": 422590000,
-                                  "item/ppat_Monitor@odata.bind": "ppat_monitors(@{triggerBody()?['text']})",
-                                  "item/ppat_propertypath": "@concat(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_propertypath'], '.', items('Apply_to_each_|_Added_property'))",
-                                  "item/ppat_name": "@outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_name']",
-                                  "item/ppat_newvalue": "@items('Apply_to_each_|_Added_property')"
-                                },
-                                "authentication": {
-                                  "type": "Raw",
-                                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
-                                }
-                              }
-                            }
-                          },
+                        "Add_a_new_row_to_selected_environment_|_Log_schema_change": {
                           "runAfter": {},
                           "metadata": {
-                            "operationMetadataId": "7c1f4b0e-5d52-4f55-9f0a-2b8f3f1a6c11"
+                            "operationMetadataId": "1de1110f-9c37-4d11-a477-0e92006fc684"
                           },
-                          "type": "Foreach"
-                        },
-                        "Apply_to_each_|_Removed_property": {
-                          "foreach": "@body('Filter_array_|_Removed_properties')",
-                          "actions": {
-                            "Add_a_new_row_to_selected_environment_|_Log_property_removed": {
-                              "runAfter": {},
-                              "metadata": {
-                                "operationMetadataId": "7c1f4b0e-5d52-4f55-9f0a-2b8f3f1a6c12"
-                              },
-                              "type": "OpenApiConnection",
-                              "inputs": {
-                                "host": {
-                                  "connectionName": "shared_commondataserviceforapps",
-                                  "operationId": "CreateRecordWithOrganization",
-                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-                                },
-                                "parameters": {
-                                  "organization": "current",
-                                  "entityName": "ppat_changelogs",
-                                  "item/ppat_changetype": 422590001,
-                                  "item/ppat_Monitor@odata.bind": "ppat_monitors(@{triggerBody()?['text']})",
-                                  "item/ppat_propertypath": "@concat(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_propertypath'], '.', items('Apply_to_each_|_Removed_property'))",
-                                  "item/ppat_name": "@outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_name']",
-                                  "item/ppat_previousvalue": "@items('Apply_to_each_|_Removed_property')"
-                                },
-                                "authentication": {
-                                  "type": "Raw",
-                                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
-                                }
-                              }
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_commondataserviceforapps",
+                              "operationId": "CreateRecordWithOrganization",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            },
+                            "parameters": {
+                              "organization": "current",
+                              "entityName": "ppat_changelogs",
+                              "item/ppat_changetype": "@if(and(empty(body('Filter_array_|_Removed_properties')), empty(body('Filter_array_|_Changed_types'))), 422590000, if(and(empty(body('Filter_array_|_Added_properties')), empty(body('Filter_array_|_Changed_types'))), 422590001, 422590002))",
+                              "item/ppat_Monitor@odata.bind": "ppat_monitors(@{triggerBody()?['text']})",
+                              "item/ppat_propertypath": "@outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_propertypath']",
+                              "item/ppat_name": "@outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_name']",
+                              "item/ppat_previousvalue": "@outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_lastknownstate']",
+                              "item/ppat_newvalue": "@string(outputs('Compose_|_Current_monitor_state'))"
+                            },
+                            "authentication": {
+                              "type": "Raw",
+                              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
                             }
-                          },
-                          "runAfter": {
-                            "Apply_to_each_|_Added_property": ["Succeeded"]
-                          },
-                          "metadata": {
-                            "operationMetadataId": "7c1f4b0e-5d52-4f55-9f0a-2b8f3f1a6c13"
-                          },
-                          "type": "Foreach"
+                          }
                         }
                       },
                       "runAfter": {
-                        "Filter_array_|_Removed_properties": ["Succeeded"]
+                        "Filter_array_|_Changed_types": ["Succeeded"],
+                        "Compose_|_Current_monitor_state": ["Succeeded"]
                       },
                       "else": {
                         "actions": {}
@@ -424,6 +401,12 @@
                                 "@true"
                               ]
                             }
+                          },
+                          {
+                            "greater": [
+                              "@add(add(length(body('Filter_array_|_Added_properties')), length(body('Filter_array_|_Removed_properties'))), length(body('Filter_array_|_Changed_types')))",
+                              0
+                            ]
                           }
                         ]
                       },
