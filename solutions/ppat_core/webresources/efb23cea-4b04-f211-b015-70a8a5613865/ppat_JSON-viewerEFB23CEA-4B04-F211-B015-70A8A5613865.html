@@ -779,7 +779,19 @@
 
           if (!relatedComponent) {
             relatedComponent = match.component;
-            relatedLookup = form.getAttribute(relatedComponent.getName());
+            const lookupMatches = form.data.entity.attributes
+              .get()
+              .filter(
+                (item) =>
+                  item.getAttributeType() === "lookup" &&
+                  item.controls
+                    .get()
+                    .some(
+                      (control) =>
+                        control.getName() === relatedComponent.getName()
+                    )
+              );
+            relatedLookup = lookupMatches.length === 1 ? lookupMatches[0] : null;
             if (
               !relatedLookup ||
               typeof relatedLookup.addOnChange !== "function"
