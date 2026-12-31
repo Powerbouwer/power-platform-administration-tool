@@ -1,0 +1,100 @@
+systemform:
+  formid: '{46fe5e57-2905-f211-b015-70a8a5613865}'
+  IntroducedVersion: 1.0
+  FormPresentation: 0
+  FormActivationState: 1
+  form:
+    tabs:
+      tab:
+        '@id': '{6E7E5B09-2DF1-4F0C-9B2D-8D406A83BD80}'
+        '@IsUserDefined': 0
+        '@name': general
+        '@expanded': true
+        '@locklevel': 0
+        labels:
+          label:
+            '@description': General
+            '@languagecode': 1033
+        columns:
+          column:
+            '@width': 100%
+            sections:
+              section:
+                '@id': '{3D33275E-F0CC-4FEF-836A-B0FDA808DAAB}'
+                '@showlabel': true
+                '@showbar': false
+                '@IsUserDefined': 0
+                '@name': MONITOR_SECTION
+                '@layout': varwidth
+                '@columns': 1
+                '@labelwidth': 115
+                '@celllabelalignment': Left
+                '@celllabelposition': Left
+                labels:
+                  label:
+                    '@description': Monitor
+                    '@languagecode': 1033
+                rows:
+                  row:
+                  - cell:
+                      '@id': '{0557CAB2-79B5-41D4-AA1A-66B64AEBA05A}'
+                      labels:
+                        label:
+                          '@description': Name
+                          '@languagecode': 1033
+                      control:
+                        '@id': ppat_name
+                        '@classid': '{4273EDBD-AC1D-40d3-9FB2-095C621B552D}'
+                        '@datafieldname': ppat_name
+                  - cell:
+                      '@id': '{BEFE1881-0BAC-4C23-812E-C3B36B61C8D7}'
+                      '@locklevel': 0
+                      '@colspan': 1
+                      '@rowspan': 1
+                      labels:
+                        label:
+                          '@description': Monitor Mode
+                          '@languagecode': 1033
+                      control:
+                        '@id': ppat_monitormode
+                        '@classid': '{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}'
+                        '@datafieldname': ppat_monitormode
+                        '@disabled': false
+                  - cell:
+                      '@id': '{C96A61DF-F8F5-4E70-B12C-A5CC5B93CE4D}'
+                      '@locklevel': 0
+                      '@colspan': 1
+                      '@rowspan': 1
+                      labels:
+                        label:
+                          '@description': Property Path
+                          '@languagecode': 1033
+                      control:
+                        '@id': ppat_propertypath
+                        '@classid': '{4273EDBD-AC1D-40D3-9FB2-095C621B552D}'
+                        '@datafieldname': ppat_propertypath
+                        '@disabled': false
+                  - cell:
+                      '@id': '{1F531284-0356-4645-BEFE-972F3BC5A05E}'
+                      '@locklevel': 0
+                      '@colspan': 1
+                      '@rowspan': 1
+                      '@visible': false
+                      labels:
+                        label:
+                          '@description': API Request
+                          '@languagecode': 1033
+                      control:
+                        '@id': ppat_apirequest
+                        '@classid': '{270BD3DB-D9AF-4782-9025-509E298DEC0A}'
+                        '@datafieldname': ppat_apirequest
+                        '@disabled': false
+    DisplayConditions:
+      '@Order': 1
+      Everyone: 
+  IsCustomizable: 1
+  CanBeDeleted: 1
+  LocalizedNames:
+    LocalizedName:
+      '@description': Monitor Quick Create
+      '@languagecode': 1033

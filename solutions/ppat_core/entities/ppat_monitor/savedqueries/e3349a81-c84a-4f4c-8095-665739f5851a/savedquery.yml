@@ -18,6 +18,8 @@ savedquery:
         cell:
         - '@name': ppat_name
           '@width': 300
+        - '@name': statuscode
+          '@width': 119
         - '@name': ppat_monitormode
           '@width': 123
         - '@name': ppat_lastcheckedat
@@ -30,6 +32,335 @@ savedquery:
           '@width': 150
         - '@name': ppat_body
           '@width': 150
+      controlDescriptions:
+        controlDescription:
+          customControl:
+          - '@id': '{E7A81278-8635-4D9E-8D4D-59480B391C5B}'
+            parameters: 
+          - '@name': Microsoft.PowerApps.PowerAppsOneGrid
+            '@formFactor': 0
+            parameters:
+              data-set:
+                '@name': Items
+                ViewId: 00000000-0000-0000-0000-000000000000
+              AccessibleLabel:
+                '@static': true
+                '@type': SingleLine.Text
+              EnableEditing:
+                '@static': true
+                '@type': Enum
+                '#text': no
+              DisableChildItemsEditing:
+                '@static': true
+                '@type': Enum
+                '#text': no
+              EnableFiltering:
+                '@static': true
+                '@type': Enum
+                '#text': yes
+              EnableSorting:
+                '@static': true
+                '@type': Enum
+                '#text': yes
+              EnableGrouping:
+                '@static': true
+                '@type': Enum
+                '#text': no
+              EnableAggregation:
+                '@static': true
+                '@type': Enum
+                '#text': no
+              EnableColumnMoving:
+                '@static': true
+                '@type': Enum
+                '#text': no
+              EnableMultipleSelection:
+                '@static': true
+                '@type': Enum
+                '#text': yes
+              EnableRangeSelection:
+                '@static': true
+                '@type': Enum
+                '#text': yes
+              EnableJumpBar:
+                '@static': true
+                '@type': Enum
+                '#text': no
+              EnablePagination:
+                '@static': true
+                '@type': Enum
+                '#text': no
+              EnableDropdownColor:
+                '@static': true
+                '@type': Enum
+                '#text': yes
+              EnableStatusIcons:
+                '@static': true
+                '@type': Enum
+                '#text': yes
+              EnableTypeIcons:
+                '@static': true
+                '@type': Enum
+                '#text': no
+              NavigationTypesAllowed:
+                '@static': true
+                '@type': Enum
+                '#text': all
+              ReflowBehavior:
+                '@static': true
+                '@type': Enum
+                '#text': Reflow
+              ShowAvatar:
+                '@static': true
+                '@type': Enum
+                '#text': yes
+              ShowColumnNamesForListView:
+                '@static': true
+                '@type': Enum
+                '#text': no
+              EnableBandedRowsForListView:
+                '@static': true
+                '@type': Enum
+                '#text': no
+              NumberOfListColumns:
+                '@static': true
+                '@type': Whole.None
+                '#text': 3
+              ContextualLookupColumnFilters:
+                '@static': true
+                '@type': Enum
+                '#text': yes
+              LookupFilterBeginsWith:
+                '@static': true
+                '@type': Enum
+                '#text': no
+              UseFirstColumnForLookupEdits:
+                '@static': true
+                '@type': Enum
+                '#text': no
+              GridCustomizerControlFullName:
+                '@static': true
+                '@type': SingleLine.Text
+              EnableStatusColumn:
+                '@static': true
+                '@type': Enum
+                '#text': yes
+          - '@name': Microsoft.PowerApps.PowerAppsOneGrid
+            '@formFactor': 1
+            parameters:
+              data-set:
+                '@name': Items
+                ViewId: 00000000-0000-0000-0000-000000000000
+              AccessibleLabel:
+                '@static': true
+                '@type': SingleLine.Text
+              EnableEditing:
+                '@static': true
+                '@type': Enum
+                '#text': no
+              DisableChildItemsEditing:
+                '@static': true
+                '@type': Enum
+                '#text': no
+              EnableFiltering:
+                '@static': true
+                '@type': Enum
+                '#text': yes
+              EnableSorting:
+                '@static': true
+                '@type': Enum
+                '#text': yes
+              EnableGrouping:
+                '@static': true
+                '@type': Enum
+                '#text': no
+              EnableAggregation:
+                '@static': true
+                '@type': Enum
+                '#text': no
+              EnableColumnMoving:
+                '@static': true
+                '@type': Enum
+                '#text': no
+              EnableMultipleSelection:
+                '@static': true
+                '@type': Enum
+                '#text': yes
+              EnableRangeSelection:
+                '@static': true
+                '@type': Enum
+                '#text': yes
+              EnableJumpBar:
+                '@static': true
+                '@type': Enum
+                '#text': no
+              EnablePagination:
+                '@static': true
+                '@type': Enum
+                '#text': no
+              EnableDropdownColor:
+                '@static': true
+                '@type': Enum
+                '#text': yes
+              EnableStatusIcons:
+                '@static': true
+                '@type': Enum
+                '#text': yes
+              EnableTypeIcons:
+                '@static': true
+                '@type': Enum
+                '#text': no
+              NavigationTypesAllowed:
+                '@static': true
+                '@type': Enum
+                '#text': all
+              ReflowBehavior:
+                '@static': true
+                '@type': Enum
+                '#text': Reflow
+              ShowAvatar:
+                '@static': true
+                '@type': Enum
+                '#text': yes
+              ShowColumnNamesForListView:
+                '@static': true
+                '@type': Enum
+                '#text': no
+              EnableBandedRowsForListView:
+                '@static': true
+                '@type': Enum
+                '#text': no
+              NumberOfListColumns:
+                '@static': true
+                '@type': Whole.None
+                '#text': 3
+              ContextualLookupColumnFilters:
+                '@static': true
+                '@type': Enum
+                '#text': yes
+              LookupFilterBeginsWith:
+                '@static': true
+                '@type': Enum
+                '#text': no
+              UseFirstColumnForLookupEdits:
+                '@static': true
+                '@type': Enum
+                '#text': no
+              GridCustomizerControlFullName:
+                '@static': true
+                '@type': SingleLine.Text
+              EnableStatusColumn:
+                '@static': true
+                '@type': Enum
+                '#text': yes
+          - '@name': Microsoft.PowerApps.PowerAppsOneGrid
+            '@formFactor': 2
+            parameters:
+              data-set:
+                '@name': Items
+                ViewId: 00000000-0000-0000-0000-000000000000
+              AccessibleLabel:
+                '@static': true
+                '@type': SingleLine.Text
+              EnableEditing:
+                '@static': true
+                '@type': Enum
+                '#text': no
+              DisableChildItemsEditing:
+                '@static': true
+                '@type': Enum
+                '#text': no
+              EnableFiltering:
+                '@static': true
+                '@type': Enum
+                '#text': yes
+              EnableSorting:
+                '@static': true
+                '@type': Enum
+                '#text': yes
+              EnableGrouping:
+                '@static': true
+                '@type': Enum
+                '#text': no
+              EnableAggregation:
+                '@static': true
+                '@type': Enum
+                '#text': no
+              EnableColumnMoving:
+                '@static': true
+                '@type': Enum
+                '#text': no
+              EnableMultipleSelection:
+                '@static': true
+                '@type': Enum
+                '#text': yes
+              EnableRangeSelection:
+                '@static': true
+                '@type': Enum
+                '#text': yes
+              EnableJumpBar:
+                '@static': true
+                '@type': Enum
+                '#text': no
+              EnablePagination:
+                '@static': true
+                '@type': Enum
+                '#text': no
+              EnableDropdownColor:
+                '@static': true
+                '@type': Enum
+                '#text': yes
+              EnableStatusIcons:
+                '@static': true
+                '@type': Enum
+                '#text': yes
+              EnableTypeIcons:
+                '@static': true
+                '@type': Enum
+                '#text': no
+              NavigationTypesAllowed:
+                '@static': true
+                '@type': Enum
+                '#text': all
+              ReflowBehavior:
+                '@static': true
+                '@type': Enum
+                '#text': Reflow
+              ShowAvatar:
+                '@static': true
+                '@type': Enum
+                '#text': yes
+              ShowColumnNamesForListView:
+                '@static': true
+                '@type': Enum
+                '#text': no
+              EnableBandedRowsForListView:
+                '@static': true
+                '@type': Enum
+                '#text': no
+              NumberOfListColumns:
+                '@static': true
+                '@type': Whole.None
+                '#text': 3
+              ContextualLookupColumnFilters:
+                '@static': true
+                '@type': Enum
+                '#text': yes
+              LookupFilterBeginsWith:
+                '@static': true
+                '@type': Enum
+                '#text': no
+              UseFirstColumnForLookupEdits:
+                '@static': true
+                '@type': Enum
+                '#text': no
+              GridCustomizerControlFullName:
+                '@static': true
+                '@type': SingleLine.Text
+              EnableStatusColumn:
+                '@static': true
+                '@type': Enum
+                '#text': yes
   querytype: 0
   fetchxml:
     fetch:
@@ -47,6 +378,7 @@ savedquery:
         - '@name': ppat_body
         - '@name': ppat_lastcheckedat
         - '@name': ppat_monitormode
+        - '@name': statuscode
         order:
           '@attribute': ppat_name
           '@descending': false

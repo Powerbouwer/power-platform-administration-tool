@@ -201,6 +201,50 @@ systemform:
                   - 
                   - 
                   - 
+              - '@name': MONITORS_SECTION
+                '@id': '{A9E1106C-ECA1-4C21-B216-D1915C775E0E}'
+                '@IsUserDefined': 1
+                '@showlabel': true
+                '@showbar': false
+                '@layout': varwidth
+                '@columns': 1
+                '@labelwidth': 115
+                '@celllabelalignment': Left
+                '@celllabelposition': Top
+                labels:
+                  label:
+                    '@description': Monitors
+                    '@languagecode': 1033
+                rows:
+                  row:
+                  - cell:
+                      '@id': '{244D7DE2-D483-4517-BF9E-88070CD1FEAE}'
+                      '@showlabel': false
+                      '@colspan': 1
+                      '@auto': false
+                      '@rowspan': 6
+                      labels:
+                        label:
+                          '@description': Monitors
+                          '@languagecode': 1033
+                      control:
+                        '@id': MonitorsGrid
+                        '@classid': '{E7A81278-8635-4d9e-8D4D-59480B391C5B}'
+                        parameters:
+                          ViewId: '{E3349A81-C84A-4F4C-8095-665739F5851A}'
+                          RelationshipName: ppat_monitor_APIRequest_ppat_apirequest
+                          TargetEntityType: ppat_monitor
+                          AutoExpand: Fixed
+                          EnableQuickFind: false
+                          EnableViewPicker: true
+                          EnableJumpBar: false
+                          EnableChartPicker: false
+                          RecordsPerPage: 10
+                  - 
+                  - 
+                  - 
+                  - 
+                  - 
           - '@width': 50%
             sections:
               section:

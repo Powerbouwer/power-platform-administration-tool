@@ -52,7 +52,7 @@ Entity:
       MobileOfflineFilters: ''
       IsMapiGridEnabled: 1
       IsReadingPaneEnabled: 1
-      IsQuickCreateEnabled: 0
+      IsQuickCreateEnabled: 1
       SyncToExternalSearchIndex: 0
       IntroducedVersion: 1.0
       IsCustomizable: 1
