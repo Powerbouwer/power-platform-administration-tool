@@ -2,30 +2,33 @@
   "properties": {
     "connectionReferences": {
       "shared_powerplatformadminv2": {
-        "api": {
-          "name": "shared_powerplatformadminv2"
-        },
+        "runtimeSource": "invoker",
         "connection": {
           "connectionReferenceLogicalName": "ppat_PowerPlatformAdminsV2"
         },
-        "runtimeSource": "invoker"
+        "api": {
+          "name": "shared_powerplatformadminv2"
+        }
       }
     },
     "definition": {
       "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
       "contentVersion": "1.0.0.0",
       "parameters": {
-        "$authentication": {
-          "defaultValue": {},
-          "type": "SecureObject"
-        },
         "$connections": {
           "defaultValue": {},
           "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
         }
       },
       "triggers": {
         "manual": {
+          "metadata": {
+            "operationMetadataId": "fe24a44d-b394-4801-ac59-f2846d4391d4"
+          },
           "type": "Request",
           "kind": "PowerAppV2",
           "inputs": {
@@ -76,33 +79,11 @@
                 "text_4"
               ]
             }
-          },
-          "metadata": {
-            "operationMetadataId": "fe24a44d-b394-4801-ac59-f2846d4391d4"
           }
         }
       },
       "actions": {
         "Export_completed_daily_resource_metrics_(preview)": {
-          "type": "OpenApiConnection",
-          "inputs": {
-            "parameters": {
-              "api-version": "2024-10-01",
-              "environmentId": "@triggerBody()['text_2']",
-              "resourceType": "@triggerBody()['text']",
-              "resourceSubType": "@triggerBody()['text_1']",
-              "body/resourceIds": [
-                "@triggerBody()['text_3']"
-              ],
-              "body/timeRange/startDate": "@addDays(outputs('Compose_|_Enddate'), -28, 'yyyy-MM-dd')",
-              "body/timeRange/endDate": "@outputs('Compose_|_Enddate')"
-            },
-            "host": {
-              "apiId": "/providers/Microsoft.PowerApps/apis/shared_powerplatformadminv2",
-              "operationId": "ExportMetrics",
-              "connectionName": "shared_powerplatformadminv2"
-            }
-          },
           "runAfter": {
             "Compose_|_Enddate": [
               "Succeeded"
@@ -110,19 +91,37 @@
           },
           "metadata": {
             "operationMetadataId": "d293ae3b-d24e-4674-b97d-d0048065a903"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_powerplatformadminv2",
+              "operationId": "ExportMetrics",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_powerplatformadminv2"
+            },
+            "parameters": {
+              "environmentId": "@triggerBody()['text_2']",
+              "resourceType": "@triggerBody()['text']",
+              "resourceSubType": "@triggerBody()['text_1']",
+              "api-version": "2024-10-01",
+              "body/resourceIds": [
+                "@triggerBody()['text_3']"
+              ],
+              "body/timeRange/startDate": "@addDays(outputs('Compose_|_Enddate'), -28, 'yyyy-MM-dd')",
+              "body/timeRange/endDate": "@outputs('Compose_|_Enddate')"
+            },
+            "authentication": "@parameters('$authentication')"
           }
         },
         "Compose_|_Enddate": {
-          "type": "Compose",
-          "inputs": "@utcNow('yyyy-MM-dd')",
           "runAfter": {},
           "metadata": {
             "operationMetadataId": "cbce2ad3-30a6-4a66-a128-24c4367342b4"
-          }
+          },
+          "type": "Compose",
+          "inputs": "@utcNow('yyyy-MM-dd')"
         },
         "Compose": {
-          "type": "Compose",
-          "inputs": "@string(body('Export_completed_daily_resource_metrics_(preview)')?['resourceMetrics']?[0]?['scopeMetrics'])",
           "runAfter": {
             "Export_completed_daily_resource_metrics_(preview)": [
               "Succeeded"
@@ -130,38 +129,41 @@
           },
           "metadata": {
             "operationMetadataId": "0cd24f6e-63b1-4c5e-b4f6-607a0a36ebf6"
-          }
+          },
+          "type": "Compose",
+          "inputs": "@string(body('Export_completed_daily_resource_metrics_(preview)')?['resourceMetrics']?[0]?['scopeMetrics'])"
         },
         "Respond_to_a_Power_App_or_flow": {
+          "runAfter": {
+            "Compose": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "32cd65af-12b2-44db-b3de-8041345d7f33"
+          },
           "type": "Response",
           "kind": "PowerApp",
           "inputs": {
+            "statusCode": 200,
+            "body": {
+              "response": "@{\n \n\n\nconcat(\n  '{\"scopeMetrics\":',\n  string(body('Export_completed_daily_resource_metrics_(preview)')?['resourceMetrics']?[0]?['scopeMetrics']),\n  '}'\n)  }"
+            },
             "schema": {
               "type": "object",
               "properties": {
                 "response": {
                   "title": "response",
-                  "type": "string",
-                  "x-ms-content-hint": "TEXT",
-                  "x-ms-dynamically-added": true
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
                 }
-              },
-              "additionalProperties": {}
-            },
-            "statusCode": 200,
-            "body": {
-              "response": "@{\n \n\n\nconcat(\n  '{\"scopeMetrics\":',\n  string(body('Export_completed_daily_resource_metrics_(preview)')?['resourceMetrics']?[0]?['scopeMetrics']),\n  '}'\n)  }"
+              }
             }
-          },
-          "runAfter": {
-            "Compose": [
-              "SUCCEEDED"
-            ]
           }
         }
       }
     },
-    "templateName": null
+    "templateName": ""
   },
   "schemaVersion": "1.0.0.0"
 }
