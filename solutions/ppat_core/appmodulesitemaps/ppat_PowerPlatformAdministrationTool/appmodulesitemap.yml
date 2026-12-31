@@ -68,6 +68,14 @@ AppModuleSiteMap:
           '@AvailableOffline': true
           '@PassParams': false
           '@Sku': All,OnPremise,Live,SPLA
+        - '@Id': subarea_changemonitor_apirequests
+          '@VectorIcon': /WebResources/ppat_ic_fluent_cloud_bidirectional_24_filled
+          '@Icon': /WebResources/ppat_ic_fluent_cloud_bidirectional_24_filled
+          '@Entity': ppat_apirequest
+          '@Client': All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web
+          '@AvailableOffline': true
+          '@PassParams': false
+          '@Sku': All,OnPremise,Live,SPLA
       - '@Id': group_inventory
         '@ResourceId': SitemapDesigner.NewGroup
         '@DescriptionResourceId': SitemapDesigner.NewGroup

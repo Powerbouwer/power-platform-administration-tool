@@ -1,0 +1,14 @@
+WebResource:
+  WebResourceId: '{094974d7-fc04-f211-b015-70a8a5613865}'
+  Name: ppat_ic_fluent_cloud_bidirectional_24_filled
+  DisplayName: ic_fluent_cloud_bidirectional_24_filled
+  Description: https://fluenticons.co/icon/cloud-bidirectional/
+  LanguageCode: 0
+  WebResourceType: 11
+  IntroducedVersion: 1.0.0.0
+  IsEnabledForMobileClient: 1
+  IsAvailableForMobileOffline: 0
+  IsCustomizable: 1
+  CanBeDeleted: 1
+  IsHidden: 0
+  FileName: /webresources/094974d7-fc04-f211-b015-70a8a5613865/ppat_ic_fluent_cloud_bidirectional_24_filled094974D7-FC04-F211-B015-70A8A5613865.svg

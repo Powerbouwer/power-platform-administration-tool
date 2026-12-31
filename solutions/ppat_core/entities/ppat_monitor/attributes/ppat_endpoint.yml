@@ -3,7 +3,7 @@ attribute:
   Type: nvarchar
   Name: ppat_endpoint
   LogicalName: ppat_endpoint
-  RequiredLevel: required
+  RequiredLevel: none
   DisplayMask: ValidForForm|ValidForGrid
   ImeMode: auto
   ValidForUpdateApi: 1

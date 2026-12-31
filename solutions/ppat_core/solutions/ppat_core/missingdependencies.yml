@@ -14,6 +14,16 @@ MissingDependencies:
       '@schemaName': ppat_PowerPlatformAdministrationTool
       '@displayName': Power Platform Administration Tool
   - Required:
+      '@type': 66
+      '@schemaName': MscrmControls.ModelForm.ModelFormControl
+      '@displayName': MscrmControls.ModelForm.ModelFormControl
+      '@solution': BaseCustomControlsCore (9.0.2611.3009)
+    Dependent:
+      '@type': 60
+      '@displayName': Information
+      '@parentDisplayName': Monitor
+      '@id': '{56cfaae4-c75a-429f-907c-3b52fc56340b}'
+  - Required:
       '@type': SettingDefinition
       '@displayName': AppChannel
       '@solution': msdyn_AppFrameworkInfraExtensions (1.0.0.28)

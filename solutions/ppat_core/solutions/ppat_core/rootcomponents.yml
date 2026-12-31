@@ -67,6 +67,9 @@ RootComponents:
     '@schemaName': ppat_ic_fluent_branch_compare_24_regular
     '@behavior': 0
   - '@type': 61
+    '@schemaName': ppat_ic_fluent_cloud_bidirectional_24_filled
+    '@behavior': 0
+  - '@type': 61
     '@schemaName': ppat_ic_fluent_globe_24_regular
     '@behavior': 0
   - '@type': 61

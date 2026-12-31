@@ -36,7 +36,6 @@ SolutionComponents:
   - '@path': /entities/ppat_apirequest/formxml/main/6443f4a1-9b03-f211-b015-70a8a5613865
   - '@path': /entities/ppat_apirequest/formxml/main/bd24de9c-6d65-4301-9721-d1a75399f18b
   - '@path': /entities/ppat_apirequest/formxml/quick/c910dc11-7661-4203-a982-25f4d54e3011
-  - '@path': /entities/ppat_apirequest/formxml/quick/e670d989-9603-f211-b015-70a8a5613865
   - '@path': /entities/ppat_apirequest/ribbondiffs
   - '@path': /entities/ppat_apirequest/savedqueries/13cfed17-9850-46cd-8031-70fea6720edc
   - '@path': /entities/ppat_apirequest/savedqueries/32861fae-2d71-4dc2-863b-5ace0c98251f
@@ -126,6 +125,7 @@ SolutionComponents:
   - '@path': /entities/ppat_monitor/attributes/owningbusinessunit.yml
   - '@path': /entities/ppat_monitor/attributes/owningteam.yml
   - '@path': /entities/ppat_monitor/attributes/owninguser.yml
+  - '@path': /entities/ppat_monitor/attributes/ppat_apirequest.yml
   - '@path': /entities/ppat_monitor/attributes/ppat_body.yml
   - '@path': /entities/ppat_monitor/attributes/ppat_endpoint.yml
   - '@path': /entities/ppat_monitor/attributes/ppat_headers.yml
@@ -168,6 +168,7 @@ SolutionComponents:
   - '@path': /entityrelationships/owner_ppat_inventoryqueries
   - '@path': /entityrelationships/owner_ppat_monitor
   - '@path': /entityrelationships/ppat_changelog_Monitor_ppat_monitor
+  - '@path': /entityrelationships/ppat_monitor_APIRequest_ppat_apirequest
   - '@path': /entityrelationships/team_ppat_apirequest
   - '@path': /entityrelationships/team_ppat_changelog
   - '@path': /entityrelationships/team_ppat_inventoryqueries
@@ -181,6 +182,7 @@ SolutionComponents:
   - '@path': /modernflows/ca27d5d6-2bc3-f111-a05c-70a8a507ac5b
   - '@path': /modernflows/e1ce54ca-af02-f211-b015-70a8a5613865
   - '@path': /publishers/ppat
+  - '@path': /webresources/094974d7-fc04-f211-b015-70a8a5613865
   - '@path': /webresources/26b93eeb-aaff-f111-a2ce-70a8a5613865
   - '@path': /webresources/28ee943c-c4f7-f111-a2d0-70a8a52b1d89
   - '@path': /webresources/5b27d262-c9f7-f111-a2d0-70a8a52b1d89

@@ -1,0 +1,31 @@
+EntityRelationship:
+  '@Name': ppat_monitor_APIRequest_ppat_apirequest
+  EntityRelationshipType: OneToMany
+  IsCustomizable: 1
+  IntroducedVersion: 1.0.0.0
+  IsHierarchical: 0
+  ReferencingEntityName: ppat_Monitor
+  ReferencedEntityName: ppat_APIRequest
+  CascadeAssign: NoCascade
+  CascadeDelete: RemoveLink
+  CascadeArchive: RemoveLink
+  CascadeReparent: NoCascade
+  CascadeShare: NoCascade
+  CascadeUnshare: NoCascade
+  CascadeRollupView: NoCascade
+  IsValidForAdvancedFind: 1
+  ReferencingAttributeName: ppat_APIRequest
+  RelationshipDescription:
+    Descriptions:
+      Description:
+        '@description': ''
+        '@languagecode': 1033
+  EntityRelationshipRoles:
+    EntityRelationshipRole:
+    - NavPaneDisplayOption: UseCollectionName
+      NavPaneArea: Details
+      NavPaneOrder: 10000
+      NavigationPropertyName: ppat_APIRequest
+      RelationshipRoleType: 1
+    - NavigationPropertyName: ppat_monitor_APIRequest_ppat_apirequest
+      RelationshipRoleType: 0

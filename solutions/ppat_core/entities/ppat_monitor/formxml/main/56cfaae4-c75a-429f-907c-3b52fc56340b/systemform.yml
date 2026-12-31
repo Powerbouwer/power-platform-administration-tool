@@ -20,7 +20,7 @@ systemform:
           - '@width': 50%
             sections:
               section:
-                '@showlabel': true
+              - '@showlabel': true
                 '@showbar': false
                 '@IsUserDefined': 0
                 '@id': '{50D44FA2-03E5-435B-93B0-A9C87E2763C4}'
@@ -41,6 +41,20 @@ systemform:
                         '@id': ppat_name
                         '@classid': '{4273EDBD-AC1D-40d3-9FB2-095C621B552D}'
                         '@datafieldname': ppat_name
+                  - cell:
+                      '@id': '{d0d83cb7-3b96-4c3d-83bd-df7df249ab40}'
+                      '@locklevel': 0
+                      '@colspan': 1
+                      '@rowspan': 1
+                      labels:
+                        label:
+                          '@description': API Request
+                          '@languagecode': 1033
+                      control:
+                        '@id': ppat_apirequest
+                        '@classid': '{270BD3DB-D9AF-4782-9025-509E298DEC0A}'
+                        '@datafieldname': ppat_apirequest
+                        '@disabled': false
                   - cell:
                       '@id': '{472f0b60-9787-48f4-b1b5-3a8c0f8c1a82}'
                       '@locklevel': 0
@@ -81,12 +95,64 @@ systemform:
                         '@classid': '{5b773807-9fb2-42db-97c3-7a91eff8adff}'
                         '@datafieldname': ppat_lastcheckedat
                         '@disabled': true
+              - '@name': LAST_KNOWN_STATE_SECTION
+                '@id': 199f400e-d11c-40bd-8f17-c7d09b4a5cad
+                '@IsUserDefined': 0
+                '@locklevel': 0
+                '@showlabel': true
+                '@showbar': false
+                '@layout': varwidth
+                '@celllabelalignment': Left
+                '@celllabelposition': Left
+                '@columns': 1
+                '@labelwidth': 115
+                labels:
+                  label:
+                    '@description': Last Known State
+                    '@languagecode': 1033
+                rows:
+                  row:
+                  - 
+                  - cell:
+                      '@rowspan': 8
+                      '@id': '{d6dd934d-c0db-43ac-8315-ae05f45519c8}'
+                      '@showlabel': false
+                      '@colspan': 1
+                      labels:
+                        label:
+                          '@description': Last Known State
+                          '@languagecode': 1033
+                      control:
+                        '@id': WebResource_LastKnownState
+                        '@classid': '{9FDF5F91-88B1-47F4-AD53-C11EFC01A01D}'
+                        parameters:
+                          Url: ppat_JSON-viewer
+                          PassParameters: false
+                          Security: false
+                          Scrolling: auto
+                          Border: false
+                          ShowOnMobileClient: false
+                          WebResourceId: '{efb23cea-4b04-f211-b015-70a8a5613865}'
+                          Data: ppat_lastknownstate
+                      events:
+                        event:
+                          '@name': onload
+                          '@application': false
+                          '@active': false
+                  - 
+                  - 
+                  - 
+                  - 
+                  - 
+                  - 
+                  - 
                   - cell:
                       '@id': '{4a3f9fd3-e306-49b1-a4b8-51775e1532ed}'
                       '@locklevel': 0
                       '@colspan': 1
                       '@rowspan': 5
                       '@auto': true
+                      '@visible': false
                       labels:
                         label:
                           '@description': Last Known State
@@ -122,62 +188,22 @@ systemform:
                   row:
                   - 
                   - cell:
-                      '@id': '{8de3b9f5-e0e0-4b5a-a813-a6f3dbd7c680}'
+                      '@locklevel': 0
+                      '@id': '{a7b53dc9-9a28-458b-b49f-fe9de0957f87}'
                       '@colspan': 1
                       '@rowspan': 1
                       labels:
                         label:
-                          '@description': Method
+                          '@description': API Request
                           '@languagecode': 1033
                       control:
-                        '@id': ppat_method
-                        '@classid': '{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}'
-                        '@datafieldname': ppat_method
-                  - cell:
-                      '@id': '{84a303fd-1c92-4f21-b023-82da776f5426}'
-                      '@colspan': 1
-                      '@rowspan': 1
-                      labels:
-                        label:
-                          '@description': Endpoint
-                          '@languagecode': 1033
-                      control:
-                        '@id': ppat_endpoint
-                        '@classid': '{4273edbd-ac1d-40d3-9fb2-095c621b552d}'
-                        '@datafieldname': ppat_endpoint
-                  - cell:
-                      '@id': '{2e7b73d3-0797-4033-92bc-b2961f630a49}'
-                      '@colspan': 1
-                      '@rowspan': 5
-                      labels:
-                        label:
-                          '@description': Headers
-                          '@languagecode': 1033
-                      control:
-                        '@id': ppat_headers
-                        '@classid': '{E0DECE4B-6FC8-4A8F-A065-082708572369}'
-                        '@datafieldname': ppat_headers
-                  - 
-                  - 
-                  - 
-                  - 
-                  - cell:
-                      '@id': '{c6ff3008-3dc7-42e0-8905-2d0411c5f7e3}'
-                      '@colspan': 1
-                      '@rowspan': 5
-                      '@auto': true
-                      labels:
-                        label:
-                          '@description': Body
-                          '@languagecode': 1033
-                      control:
-                        '@id': ppat_body
-                        '@classid': '{E0DECE4B-6FC8-4A8F-A065-082708572369}'
-                        '@datafieldname': ppat_body
-                  - 
-                  - 
-                  - 
-                  - 
+                        '@id': ppat_apirequest
+                        '@classid': '{F9A8A302-114E-466A-B582-6771B2AE0D92}'
+                        '@datafieldname': ppat_apirequest
+                        '@uniqueid': '{bb5b1de7-35ce-4952-b5b7-3691c51ebbce}'
+                        '@disabled': true
+                        parameters:
+                          DefaultViewId: '{BD555074-9818-464D-BE55-DD8FBFD0201D}'
     header:
       '@id': '{32b463e5-5678-457f-8841-6a654b23f0f5}'
       '@celllabelposition': Top
@@ -247,7 +273,151 @@ systemform:
       '@Order': 0
       '@FallbackForm': true
       Everyone: 
-    controlDescriptions: 
+    controlDescriptions:
+      controlDescription:
+        '@forControl': '{bb5b1de7-35ce-4952-b5b7-3691c51ebbce}'
+        customControl:
+        - '@id': '{270BD3DB-D9AF-4782-9025-509E298DEC0A}'
+          parameters:
+            datafieldname: ppat_apirequest
+        - '@id': '{270BD3DB-D9AF-4782-9025-509E298DEC0A}'
+          parameters:
+            datafieldname: ppat_apirequest
+        - '@formFactor': 0
+          '@name': MscrmControls.ModelForm.ModelFormControl
+          parameters:
+            value:
+              BindAttribute: ppat_apirequest
+              DefaultViewId: '{BD555074-9818-464D-BE55-DD8FBFD0201D}'
+              FilterRelationshipName: 
+              DependentAttributeName: 
+              DependentAttributeType: 
+              AvailableViewIds: 
+              AllowFilterOff: false
+              DisableQuickFind: false
+              DisableViewPicker: false
+            QuickForms:
+              '@type': SingleLine.Text
+              '@static': true
+              '#text': <QuickForms><QuickFormIds><QuickFormId entityname="ppat_apirequest">6443f4a1-9b03-f211-b015-70a8a5613865</QuickFormId></QuickFormIds></QuickForms>
+            SaveMode:
+              '@type': Enum
+              '@static': true
+              '#text': 0
+            EnableHighDensityPageHeader:
+              '@type': Enum
+              '@static': true
+              '#text': false
+            DisplayFormSelector:
+              '@type': Enum
+              '@static': true
+              '#text': false
+            AddToRecentItems:
+              '@type': Enum
+              '@static': true
+              '#text': false
+            DisplayPopoutCommand:
+              '@type': Enum
+              '@static': true
+              '#text': false
+            DisplayNavigateBackCommand:
+              '@type': Enum
+              '@static': true
+              '#text': false
+            OverrideXrmPageByFormContext:
+              '@type': Enum
+              '@static': true
+              '#text': false
+        - '@formFactor': 2
+          '@name': MscrmControls.ModelForm.ModelFormControl
+          parameters:
+            value:
+              BindAttribute: ppat_apirequest
+              DefaultViewId: '{BD555074-9818-464D-BE55-DD8FBFD0201D}'
+              FilterRelationshipName: 
+              DependentAttributeName: 
+              DependentAttributeType: 
+              AvailableViewIds: 
+              AllowFilterOff: false
+              DisableQuickFind: false
+              DisableViewPicker: false
+            QuickForms:
+              '@type': SingleLine.Text
+              '@static': true
+              '#text': <QuickForms><QuickFormIds><QuickFormId entityname="ppat_apirequest">6443f4a1-9b03-f211-b015-70a8a5613865</QuickFormId></QuickFormIds></QuickForms>
+            SaveMode:
+              '@type': Enum
+              '@static': true
+              '#text': 0
+            EnableHighDensityPageHeader:
+              '@type': Enum
+              '@static': true
+              '#text': false
+            DisplayFormSelector:
+              '@type': Enum
+              '@static': true
+              '#text': false
+            AddToRecentItems:
+              '@type': Enum
+              '@static': true
+              '#text': false
+            DisplayPopoutCommand:
+              '@type': Enum
+              '@static': true
+              '#text': false
+            DisplayNavigateBackCommand:
+              '@type': Enum
+              '@static': true
+              '#text': false
+            OverrideXrmPageByFormContext:
+              '@type': Enum
+              '@static': true
+              '#text': false
+        - '@formFactor': 1
+          '@name': MscrmControls.ModelForm.ModelFormControl
+          parameters:
+            value:
+              BindAttribute: ppat_apirequest
+              DefaultViewId: '{BD555074-9818-464D-BE55-DD8FBFD0201D}'
+              FilterRelationshipName: 
+              DependentAttributeName: 
+              DependentAttributeType: 
+              AvailableViewIds: 
+              AllowFilterOff: false
+              DisableQuickFind: false
+              DisableViewPicker: false
+            QuickForms:
+              '@type': SingleLine.Text
+              '@static': true
+              '#text': <QuickForms><QuickFormIds><QuickFormId entityname="ppat_apirequest">6443f4a1-9b03-f211-b015-70a8a5613865</QuickFormId></QuickFormIds></QuickForms>
+            SaveMode:
+              '@type': Enum
+              '@static': true
+              '#text': 0
+            EnableHighDensityPageHeader:
+              '@type': Enum
+              '@static': true
+              '#text': false
+            DisplayFormSelector:
+              '@type': Enum
+              '@static': true
+              '#text': false
+            AddToRecentItems:
+              '@type': Enum
+              '@static': true
+              '#text': false
+            DisplayPopoutCommand:
+              '@type': Enum
+              '@static': true
+              '#text': false
+            DisplayNavigateBackCommand:
+              '@type': Enum
+              '@static': true
+              '#text': false
+            OverrideXrmPageByFormContext:
+              '@type': Enum
+              '@static': true
+              '#text': false
   IsCustomizable: 1
   CanBeDeleted: 1
   LocalizedNames:

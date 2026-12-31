@@ -3,7 +3,7 @@ attribute:
   Type: picklist
   Name: ppat_method
   LogicalName: ppat_method
-  RequiredLevel: required
+  RequiredLevel: none
   DisplayMask: ValidForForm|ValidForGrid
   ImeMode: auto
   ValidForUpdateApi: 1
