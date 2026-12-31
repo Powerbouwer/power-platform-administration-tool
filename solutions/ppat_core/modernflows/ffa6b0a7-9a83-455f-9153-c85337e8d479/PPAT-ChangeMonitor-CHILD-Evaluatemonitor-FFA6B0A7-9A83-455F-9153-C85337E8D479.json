@@ -221,7 +221,7 @@
                         "operationMetadataId": "7c1f4b0e-5d52-4f55-9f0a-2b8f3f1a6c08"
                       },
                       "type": "Compose",
-                      "inputs": "@if(empty(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_lastknownstate']), createArray(), if(startsWith(trim(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_lastknownstate']), '['), json(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_lastknownstate']), coalesce(json(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_lastknownstate'])?['properties'], createArray())))"
+                      "inputs": "@if(empty(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_lastknownstate']), json('[]'), if(startsWith(trim(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_lastknownstate']), '['), json(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_lastknownstate']), coalesce(json(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_lastknownstate'])?['properties'], json('[]'))))"
                     },
                     "Select_|_Property_schema_entries": {
                       "runAfter": {
@@ -280,7 +280,10 @@
                         "operationMetadataId": "b51d0a10-1c6e-4d0f-9a51-7f2a4c8e1015"
                       },
                       "type": "Compose",
-                      "inputs": "@addProperty(addProperty(json('{}'), 'properties', outputs('Compose_|_Current_properties')), 'schema', addProperty(json('{}'), outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_propertypath'], addProperty(json('{}'), last(split(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_propertypath'], '.')), variables('PropertySchema'))))"
+                      "inputs": {
+                        "properties": "@outputs('Compose_|_Current_properties')",
+                        "schema": "@json(concat('{', slice(string(createArray(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_propertypath'])), 1, -1), ':{', slice(string(createArray(last(split(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_propertypath'], '.')))), 1, -1), ':', string(variables('PropertySchema')), '}}'))"
+                      }
                     },
                     "Filter_array_|_Added_properties": {
                       "runAfter": {
