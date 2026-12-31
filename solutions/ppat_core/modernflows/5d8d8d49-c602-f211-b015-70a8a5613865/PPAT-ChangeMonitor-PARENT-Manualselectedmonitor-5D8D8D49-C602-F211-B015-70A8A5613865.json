@@ -26,6 +26,7 @@
       },
       "triggers": {
         "manual": {
+          "splitOn": "@triggerBody()['rows']",
           "metadata": {
             "operationMetadataId": "619f6c91-9bd4-488d-b74e-c376d3ef4cca"
           },
@@ -77,82 +78,23 @@
         }
       },
       "actions": {
-        "Select_|_Selected_monitor_IDs": {
+        "Run_a_Child_Flow_|_No_retry_policy": {
           "runAfter": {},
           "metadata": {
-            "operationMetadataId": "3a9d6c52-8e14-4b7a-a1f3-6d2c9b0e4f01"
+            "operationMetadataId": "d93340c5-3744-4e7e-b726-5d2f1f962cc0"
           },
-          "type": "Select",
-          "inputs": {
-            "from": "@triggerBody()?['rows']",
-            "select": "@item()?['entity']?['ppat_monitorid']"
-          }
-        },
-        "List_rows_from_selected_environment_|_Selected_monitors": {
-          "runAfter": {
-            "Select_|_Selected_monitor_IDs": ["Succeeded"]
-          },
-          "metadata": {
-            "operationMetadataId": "3a9d6c52-8e14-4b7a-a1f3-6d2c9b0e4f02"
-          },
-          "type": "OpenApiConnection",
+          "type": "Workflow",
           "inputs": {
             "host": {
-              "connectionName": "shared_commondataserviceforapps_1",
-              "operationId": "ListRecordsWithOrganization",
-              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+              "workflowReferenceName": "ffa6b0a7-9a83-455f-9153-c85337e8d479"
             },
-            "parameters": {
-              "organization": "current",
-              "entityName": "ppat_monitors",
-              "$select": "_ppat_apirequest_value",
-              "$filter": "Microsoft.Dynamics.CRM.In(PropertyName='ppat_monitorid',PropertyValues=['@{join(body('Select_|_Selected_monitor_IDs'), ''',''')}']) and _ppat_apirequest_value ne null"
+            "body": {
+              "text": "@triggerBody()?['entity']?['ppat_monitorid']"
             },
-            "authentication": "@parameters('$authentication')"
-          }
-        },
-        "Select_|_API_Request_IDs": {
-          "runAfter": {
-            "List_rows_from_selected_environment_|_Selected_monitors": ["Succeeded"]
-          },
-          "metadata": {
-            "operationMetadataId": "3a9d6c52-8e14-4b7a-a1f3-6d2c9b0e4f03"
-          },
-          "type": "Select",
-          "inputs": {
-            "from": "@outputs('List_rows_from_selected_environment_|_Selected_monitors')?['body/value']",
-            "select": "@item()?['_ppat_apirequest_value']"
-          }
-        },
-        "Apply_to_each_|_Unique_API_Request": {
-          "foreach": "@union(body('Select_|_API_Request_IDs'), body('Select_|_API_Request_IDs'))",
-          "actions": {
-            "Run_a_Child_Flow_|_No_retry_policy": {
-              "runAfter": {},
-              "metadata": {
-                "operationMetadataId": "d93340c5-3744-4e7e-b726-5d2f1f962cc0"
-              },
-              "type": "Workflow",
-              "inputs": {
-                "host": {
-                  "workflowReferenceName": "e1ce54ca-af02-f211-b015-70a8a5613865"
-                },
-                "body": {
-                  "text": "@items('Apply_to_each_|_Unique_API_Request')"
-                },
-                "retryPolicy": {
-                  "type": "none"
-                }
-              }
+            "retryPolicy": {
+              "type": "none"
             }
-          },
-          "runAfter": {
-            "Select_|_API_Request_IDs": ["Succeeded"]
-          },
-          "metadata": {
-            "operationMetadataId": "3a9d6c52-8e14-4b7a-a1f3-6d2c9b0e4f04"
-          },
-          "type": "Foreach"
+          }
         }
       }
     },

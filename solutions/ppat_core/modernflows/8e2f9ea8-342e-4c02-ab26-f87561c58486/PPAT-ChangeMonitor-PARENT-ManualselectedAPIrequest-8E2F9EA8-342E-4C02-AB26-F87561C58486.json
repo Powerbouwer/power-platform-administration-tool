@@ -1,0 +1,98 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "ppat_MicrosoftDataverse"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "splitOn": "@triggerBody()['rows']",
+          "metadata": {
+            "operationMetadataId": "e4b9f1a7-3c25-4d69-8a02-5f6c1d7e3001"
+          },
+          "type": "Request",
+          "kind": "ApiConnection",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "rows": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "entity": {
+                        "type": "object",
+                        "properties": {
+                          "ppat_apirequestid": {
+                            "title": "API Request",
+                            "type": "string",
+                            "format": "guid"
+                          }
+                        },
+                        "required": ["ppat_apirequestid"]
+                      }
+                    },
+                    "required": ["entity"]
+                  }
+                }
+              },
+              "required": ["rows"]
+            },
+            "host": {
+              "connection": {
+                "name": "@parameters('$connections')['shared_commondataserviceforapps_1']['connectionId']"
+              }
+            },
+            "operationId": "RecordSelected",
+            "parameters": {
+              "entityName": "ppat_apirequests"
+            }
+          }
+        }
+      },
+      "actions": {
+        "Run_a_Child_Flow_|_API_request_handler": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "e4b9f1a7-3c25-4d69-8a02-5f6c1d7e3002"
+          },
+          "type": "Workflow",
+          "inputs": {
+            "host": {
+              "workflowReferenceName": "e1ce54ca-af02-f211-b015-70a8a5613865"
+            },
+            "body": {
+              "text": "@triggerBody()?['entity']?['ppat_apirequestid']"
+            },
+            "retryPolicy": {
+              "type": "none"
+            }
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

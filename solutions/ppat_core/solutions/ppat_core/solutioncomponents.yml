@@ -178,9 +178,12 @@ SolutionComponents:
   - '@path': /entityrelationships/user_ppat_inventoryqueries
   - '@path': /entityrelationships/user_ppat_monitor
   - '@path': /modernflows/5d8d8d49-c602-f211-b015-70a8a5613865
+  - '@path': /modernflows/8e2f9ea8-342e-4c02-ab26-f87561c58486
   - '@path': /modernflows/9fdf81a7-f1f7-f111-a2ce-002248a1b531
+  - '@path': /modernflows/c23aa29f-392a-4a3c-acb3-0a3855085f84
   - '@path': /modernflows/ca27d5d6-2bc3-f111-a05c-70a8a507ac5b
   - '@path': /modernflows/e1ce54ca-af02-f211-b015-70a8a5613865
+  - '@path': /modernflows/ffa6b0a7-9a83-455f-9153-c85337e8d479
   - '@path': /publishers/ppat
   - '@path': /webresources/094974d7-fc04-f211-b015-70a8a5613865
   - '@path': /webresources/26b93eeb-aaff-f111-a2ce-70a8a5613865

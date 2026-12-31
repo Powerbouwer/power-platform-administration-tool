@@ -1,0 +1,154 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "ppat_MicrosoftDataverse"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "Recurrence": {
+          "recurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "timeZone": "W. Europe Standard Time",
+            "schedule": {
+              "hours": ["6"],
+              "minutes": [0]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "d0a7c3e2-6b41-4c8a-9f15-2e7b8a4d2001"
+          },
+          "type": "Recurrence"
+        }
+      },
+      "actions": {
+        "List_rows_from_selected_environment_|_Active_API_Requests": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "d0a7c3e2-6b41-4c8a-9f15-2e7b8a4d2002"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecordsWithOrganization",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "organization": "current",
+              "entityName": "ppat_apirequests",
+              "$select": "ppat_apirequestid",
+              "$filter": "statecode eq 0"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Apply_to_each_|_API_Request": {
+          "foreach": "@outputs('List_rows_from_selected_environment_|_Active_API_Requests')?['body/value']",
+          "actions": {
+            "Run_a_Child_Flow_|_API_request_handler": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "d0a7c3e2-6b41-4c8a-9f15-2e7b8a4d2003"
+              },
+              "type": "Workflow",
+              "inputs": {
+                "host": {
+                  "workflowReferenceName": "e1ce54ca-af02-f211-b015-70a8a5613865"
+                },
+                "body": {
+                  "text": "@items('Apply_to_each_|_API_Request')?['ppat_apirequestid']"
+                },
+                "retryPolicy": {
+                  "type": "none"
+                }
+              }
+            },
+            "List_rows_from_selected_environment_|_Published_monitors": {
+              "runAfter": {
+                "Run_a_Child_Flow_|_API_request_handler": ["Succeeded"]
+              },
+              "metadata": {
+                "operationMetadataId": "d0a7c3e2-6b41-4c8a-9f15-2e7b8a4d2004"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecordsWithOrganization",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "organization": "current",
+                  "entityName": "ppat_monitors",
+                  "$select": "ppat_monitorid",
+                  "$filter": "_ppat_apirequest_value eq @{items('Apply_to_each_|_API_Request')?['ppat_apirequestid']} and statuscode eq 1"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Apply_to_each_|_Monitor": {
+              "foreach": "@outputs('List_rows_from_selected_environment_|_Published_monitors')?['body/value']",
+              "actions": {
+                "Run_a_Child_Flow_|_Evaluate_monitor": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "d0a7c3e2-6b41-4c8a-9f15-2e7b8a4d2005"
+                  },
+                  "type": "Workflow",
+                  "inputs": {
+                    "host": {
+                      "workflowReferenceName": "ffa6b0a7-9a83-455f-9153-c85337e8d479"
+                    },
+                    "body": {
+                      "text": "@items('Apply_to_each_|_Monitor')?['ppat_monitorid']"
+                    },
+                    "retryPolicy": {
+                      "type": "none"
+                    }
+                  }
+                }
+              },
+              "runAfter": {
+                "List_rows_from_selected_environment_|_Published_monitors": ["Succeeded"]
+              },
+              "metadata": {
+                "operationMetadataId": "d0a7c3e2-6b41-4c8a-9f15-2e7b8a4d2006"
+              },
+              "type": "Foreach"
+            }
+          },
+          "runAfter": {
+            "List_rows_from_selected_environment_|_Active_API_Requests": ["Succeeded"]
+          },
+          "metadata": {
+            "operationMetadataId": "d0a7c3e2-6b41-4c8a-9f15-2e7b8a4d2007"
+          },
+          "type": "Foreach"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

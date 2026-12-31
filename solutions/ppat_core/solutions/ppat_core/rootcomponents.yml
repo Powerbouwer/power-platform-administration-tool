@@ -16,13 +16,22 @@ RootComponents:
     '@id': '{5d8d8d49-c602-f211-b015-70a8a5613865}'
     '@behavior': 0
   - '@type': 29
+    '@id': '{8e2f9ea8-342e-4c02-ab26-f87561c58486}'
+    '@behavior': 0
+  - '@type': 29
     '@id': '{9fdf81a7-f1f7-f111-a2ce-002248a1b531}'
+    '@behavior': 0
+  - '@type': 29
+    '@id': '{c23aa29f-392a-4a3c-acb3-0a3855085f84}'
     '@behavior': 0
   - '@type': 29
     '@id': '{ca27d5d6-2bc3-f111-a05c-70a8a507ac5b}'
     '@behavior': 0
   - '@type': 29
     '@id': '{e1ce54ca-af02-f211-b015-70a8a5613865}'
+    '@behavior': 0
+  - '@type': 29
+    '@id': '{ffa6b0a7-9a83-455f-9153-c85337e8d479}'
     '@behavior': 0
   - '@type': 61
     '@schemaName': ppat_icon-apps

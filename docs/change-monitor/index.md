@@ -16,13 +16,32 @@ The change monitor tracks the presence of property paths, not changes to their v
 
 The change monitor uses one app registration with read permissions for the monitored APIs. The API Request table contains the endpoints to call. Each monitor links to one API request, and monitors that need the same response share that request.
 
-1. A Power Automate flow calls each API request once, however many monitors link to it.
+1. Every day at 06:00 Western European time, a Power Automate flow calls each active API request once, however many monitors link to it.
 2. The flow saves the full response, status code, and check time on the API request, also when the call fails.
-3. The flow evaluates the response for each linked monitor with the status reason **Active**. It skips monitors with any other status reason.
+3. After a successful call, the flow evaluates the saved response for each linked monitor with the status reason **Published**.
 4. The flow compares the result with the previous state of the monitor. The first result provides the baseline for later comparisons.
 5. An administrator reviews the changelog and decides whether to add or remove settings in configuration management profiles.
 
-When you select monitors and run the flow manually, the flow checks all active monitors that share an API request with your selection.
+## Flows
+
+The names of all flows start with `PPAT - Change Monitor -`.
+
+| Flow                                   | Start                     | Purpose                                               |
+| -------------------------------------- | ------------------------- | ----------------------------------------------------- |
+| `CHILD - API request handler`          | Another flow              | Calls one API request and saves the response.         |
+| `CHILD - Evaluate monitor`             | Another flow              | Evaluates one monitor against the saved response.     |
+| `PARENT - Daily run`                   | Daily                     | Calls all active API requests and evaluates monitors. |
+| `PARENT - Manual selected API request` | Selected API request rows | Gets a new response without evaluating monitors.      |
+| `PARENT - Manual selected monitor`     | Selected monitor rows     | Evaluates monitors without calling the API again.     |
+
+## Test a monitor
+
+1. Set the status reason of the monitor to **Test**.
+2. Run `PARENT - Manual selected API request` on its API request.
+3. Run `PARENT - Manual selected monitor` on the monitor, and check **Last Known State**. Repeat this step after you change the property path.
+4. Set the status reason to **Published**.
+
+A test monitor saves its state but doesn't write to the changelog, and the daily run skips it. The last test result becomes the baseline, so evaluate the monitor again after your last change.
 
 ## Property paths
 
