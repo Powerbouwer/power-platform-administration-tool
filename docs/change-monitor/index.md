@@ -52,23 +52,20 @@ The monitor mode determines what the flow records:
 - **Properties:** a changelog record for each property added to or removed from the object at the path. Changes to values alone don't create records.
 - **Specific value:** a changelog record when the value at the path changes.
 
-For **Properties** monitors, **Last Known State** stores both the direct property names and an inferred type schema. The schema uses the full monitor path as a key, then the path's final segment, followed by each direct property's inferred JSON type. Nested properties aren't expanded, and type changes don't create changelog records.
+For **Properties** monitors, **Last Known State** stores the inferred JSON type of each direct property under the full monitor path. Nested properties aren't expanded, and type changes don't create changelog records.
 
 For example, a monitor with the path `$.body.data[0].properties` can store:
 
 ```json
 {
-  "properties": ["enabled", "name"],
-  "schema": {
-    "$.body.data[0].properties": {
-      "properties": {
-        "enabled": "boolean",
-        "name": "string"
-      }
-    }
+  "$.body.data[0].properties": {
+    "enabled": "boolean",
+    "name": "string"
   }
 }
 ```
+
+Existing states in the earlier array or object format remain usable. When the property path changes after a state has been saved in the new format, the next evaluation establishes a new baseline without logging property changes.
 
 This inference can classify numeric-looking strings as numbers and the strings `true` or `false` as booleans. It can't distinguish an empty string from `null`.
 
