@@ -76,6 +76,16 @@ systemform:
                         '@classid': '{4273edbd-ac1d-40d3-9fb2-095c621b552d}'
                         '@datafieldname': ppat_endpoint
                   - cell:
+                      '@id': '{f0757c30-38ba-4f3d-af41-f2db59ac69d7}'
+                      labels:
+                        label:
+                          '@description': Docs
+                          '@languagecode': 1033
+                      control:
+                        '@id': ppat_docs
+                        '@classid': '{4273edbd-ac1d-40d3-9fb2-095c621b552d}'
+                        '@datafieldname': ppat_docs
+                  - cell:
                       '@id': '{6b0f3c52-8d1e-4a47-9f3b-2c7e5a1d9b84}'
                       labels:
                         label:
