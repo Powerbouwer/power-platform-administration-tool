@@ -506,7 +506,7 @@
                         "operationMetadataId": "732a045f-0666-43c5-9fcf-95479b2752bd"
                       },
                       "type": "Compose",
-                      "inputs": "@string(addProperty(json('{}'), outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_propertypath'], variables('SelectedValue')?['value']))"
+                      "inputs": "@concat('{', slice(string(createArray(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_propertypath'])), 1, -1), ':', slice(string(createArray(variables('SelectedValue')?['value'])), 1, -1), '}')"
                     },
                     "Condition_|_Log_value_change": {
                       "actions": {
