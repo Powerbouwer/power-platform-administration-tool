@@ -24,10 +24,10 @@ savedquery:
           '@width': 150
         - '@name': ppat_propertypath
           '@width': 150
-        - '@name': ppat_previousvalue
-          '@width': 150
-        - '@name': ppat_newvalue
-          '@width': 150
+        - '@name': ppat_value_old
+          '@width': 100
+        - '@name': ppat_value_new
+          '@width': 102
   querytype: 0
   fetchxml:
     fetch:
@@ -42,8 +42,8 @@ savedquery:
         - '@name': ppat_monitor
         - '@name': ppat_changetype
         - '@name': ppat_propertypath
-        - '@name': ppat_previousvalue
-        - '@name': ppat_newvalue
+        - '@name': ppat_value_old
+        - '@name': ppat_value_new
         order:
           '@attribute': ppat_name
           '@descending': false

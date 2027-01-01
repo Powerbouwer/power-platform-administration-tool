@@ -14,9 +14,9 @@ MissingDependencies:
       '@id': '{e3349a81-c84a-4f4c-8095-665739f5851a}'
   - Required:
       '@type': 66
-      '@schemaName': MscrmControls.ModelForm.ModelFormControl
-      '@displayName': MscrmControls.ModelForm.ModelFormControl
-      '@solution': BaseCustomControlsCore (9.0.2611.3009)
+      '@schemaName': MscrmControls.OptionSet.OptionSetControl
+      '@displayName': MscrmControls.OptionSet.OptionSetControl
+      '@solution': CustomControlsCore (9.2.26113.00166)
     Dependent:
       '@type': 60
       '@displayName': Information
