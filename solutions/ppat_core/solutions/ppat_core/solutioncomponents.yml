@@ -23,6 +23,7 @@ SolutionComponents:
   - '@path': /entities/ppat_apirequest/attributes/ppat_apirequestid.yml
   - '@path': /entities/ppat_apirequest/attributes/ppat_auth.yml
   - '@path': /entities/ppat_apirequest/attributes/ppat_body.yml
+  - '@path': /entities/ppat_apirequest/attributes/ppat_docs.yml
   - '@path': /entities/ppat_apirequest/attributes/ppat_endpoint.yml
   - '@path': /entities/ppat_apirequest/attributes/ppat_headers.yml
   - '@path': /entities/ppat_apirequest/attributes/ppat_lastcheckedat.yml

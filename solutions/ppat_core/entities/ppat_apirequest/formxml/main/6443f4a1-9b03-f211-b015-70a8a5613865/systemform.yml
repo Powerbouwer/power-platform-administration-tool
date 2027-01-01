@@ -21,7 +21,7 @@ systemform:
             '@width': 100%
             sections:
               section:
-                '@showlabel': true
+                '@showlabel': false
                 '@showbar': false
                 '@IsUserDefined': 0
                 '@id': '{766A80B4-63F8-4028-9D74-7953DAE18752}'
@@ -35,24 +35,13 @@ systemform:
                 rows:
                   row:
                   - cell:
-                      '@id': '{E83DE6DF-DED5-46EF-8675-E186A0F164CE}'
-                      '@labelid': '{6f9fd6a1-8137-43c1-88ae-5d9623a55c17}'
-                      labels:
-                        label:
-                          '@description': ''
-                          '@languagecode': 1033
-                      control:
-                        '@id': ppat_name
-                        '@classid': '{4273EDBD-AC1D-40d3-9FB2-095C621B552D}'
-                        '@datafieldname': ppat_Name
-                  - cell:
                       '@id': '{32c2fe55-1e91-41d9-bcc6-316f468b3ef1}'
                       '@locklevel': 0
                       '@colspan': 1
                       '@rowspan': 1
                       labels:
                         label:
-                          '@description': Status Code
+                          '@description': Last Response Code
                           '@languagecode': 1033
                       control:
                         '@id': ppat_laststatuscode

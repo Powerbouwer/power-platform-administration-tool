@@ -16,6 +16,8 @@ The change monitor tracks property paths and their inferred types. A **Full valu
 
 The change monitor uses one app registration with read permissions for the monitored APIs. The API Request table contains the endpoints to call. Each monitor links to one API request, and monitors that need the same response share that request.
 
+Optionally, use **Docs** on an API request to link to its API documentation.
+
 1. Every day at 06:00 Western European time, a Power Automate flow calls each active API request once, however many monitors link to it.
 2. The flow saves the full response, status code, and check time on the API request, also when the call fails.
 3. After a successful call, the flow evaluates the saved response for each linked monitor with the status reason **Published**.
@@ -108,6 +110,7 @@ classDiagram
         name
         method
         endpoint
+        docs
         auth
         headers
         body
