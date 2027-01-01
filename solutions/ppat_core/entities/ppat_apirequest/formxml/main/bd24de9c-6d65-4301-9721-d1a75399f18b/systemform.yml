@@ -75,6 +75,16 @@ systemform:
                         '@id': ppat_endpoint
                         '@classid': '{4273edbd-ac1d-40d3-9fb2-095c621b552d}'
                         '@datafieldname': ppat_endpoint
+                  - cell:
+                      '@id': '{6b0f3c52-8d1e-4a47-9f3b-2c7e5a1d9b84}'
+                      labels:
+                        label:
+                          '@description': Auth
+                          '@languagecode': 1033
+                      control:
+                        '@id': ppat_auth
+                        '@classid': '{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}'
+                        '@datafieldname': ppat_auth
               - '@name': HEADERS_SECTION
                 '@id': 5763c4e6-1c08-40fc-beb9-f534097a4acc
                 '@IsUserDefined': 0

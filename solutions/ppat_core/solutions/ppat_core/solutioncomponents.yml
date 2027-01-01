@@ -20,6 +20,7 @@ SolutionComponents:
   - '@path': /entities/ppat_apirequest/attributes/owningteam.yml
   - '@path': /entities/ppat_apirequest/attributes/owninguser.yml
   - '@path': /entities/ppat_apirequest/attributes/ppat_apirequestid.yml
+  - '@path': /entities/ppat_apirequest/attributes/ppat_auth.yml
   - '@path': /entities/ppat_apirequest/attributes/ppat_body.yml
   - '@path': /entities/ppat_apirequest/attributes/ppat_endpoint.yml
   - '@path': /entities/ppat_apirequest/attributes/ppat_headers.yml

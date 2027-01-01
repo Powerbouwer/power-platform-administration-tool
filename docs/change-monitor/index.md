@@ -22,6 +22,19 @@ The change monitor uses one app registration with read permissions for the monit
 4. The flow compares the result with the previous state of the monitor. The first result provides the baseline for later comparisons.
 5. An administrator reviews the changelog and decides whether to add or remove settings in configuration management profiles.
 
+## Authentication
+
+The **Auth** column of an API request determines how the flow calls the endpoint:
+
+| Auth                             | Action                                | Use for                               |
+| -------------------------------- | ------------------------------------- | ------------------------------------- |
+| **Power Platform API** (default) | HTTP with Microsoft Entra ID          | Endpoints on `api.powerplatform.com`. |
+| **No Auth**                      | HTTP, without authentication settings | Public endpoints without sign-in.     |
+
+For example, use **No Auth** with the method `GET` and the endpoint `https://learn.microsoft.com/en-us/rest/api/toc.json` to track the API documentation index.
+
+Because the child flow contains an HTTP action, your data policies must allow the HTTP connector, a premium connector, in the same data group as Dataverse and HTTP with Microsoft Entra ID. This also applies when all API requests use **Power Platform API**. Endpoint filtering in a data policy doesn't apply to the **No Auth** action, because the flow reads the endpoint at runtime. Limit who can create and edit API requests, and don't put secrets in the headers of a **No Auth** request.
+
 ## Flows
 
 The names of all flows start with `PPAT - Change Monitor -`.
@@ -91,6 +104,7 @@ classDiagram
         name
         method
         endpoint
+        auth
         headers
         body
         lastResponse

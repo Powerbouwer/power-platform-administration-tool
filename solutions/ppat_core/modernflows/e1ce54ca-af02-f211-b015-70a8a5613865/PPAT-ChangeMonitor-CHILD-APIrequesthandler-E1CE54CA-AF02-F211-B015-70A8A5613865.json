@@ -86,37 +86,73 @@
                 }
               }
             },
-            "Invoke_an_HTTP_request_|_Power_Platform_API_request": {
+            "Condition_|_Authentication_is_No_Auth": {
+              "actions": {
+                "HTTP_|_No_Auth_request": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "3e9a1c74-6b2d-4f08-a5c1-9d47e2b8f350"
+                  },
+                  "type": "Http",
+                  "inputs": {
+                    "method": "@outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_API_Request_Record')?['body/ppat_method@OData.Community.Display.V1.FormattedValue']",
+                    "uri": "@outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_API_Request_Record')?['body/ppat_endpoint']",
+                    "headers": "@json(if(empty(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_API_Request_Record')?['body/ppat_headers']), '{}', outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_API_Request_Record')?['body/ppat_headers']))",
+                    "body": "@if(empty(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_API_Request_Record')?['body/ppat_body']), null, json(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_API_Request_Record')?['body/ppat_body']))"
+                  }
+                }
+              },
               "runAfter": {
                 "Get_a_row_by_ID_from_selected_environment_|_Fetch_API_Request_Record": [
                   "Succeeded"
                 ]
               },
-              "metadata": {
-                "operationMetadataId": "50524756-73ee-4f40-ad32-62dc5e3d8dad"
-              },
-              "type": "OpenApiConnection",
-              "inputs": {
-                "host": {
-                  "connectionName": "shared_webcontents_1",
-                  "operationId": "InvokeHttp",
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_webcontents"
-                },
-                "parameters": {
-                  "request/method": "@outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_API_Request_Record')?['body/ppat_method@OData.Community.Display.V1.FormattedValue']",
-                  "request/url": "@outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_API_Request_Record')?['body/ppat_endpoint']",
-                  "request/headers": "@json(if(empty(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_API_Request_Record')?['body/ppat_headers']), '{}', outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_API_Request_Record')?['body/ppat_headers']))",
-                  "request/body": "@json(if(empty(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_API_Request_Record')?['body/ppat_body']), '{}', outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_API_Request_Record')?['body/ppat_body']))"
-                },
-                "authentication": {
-                  "type": "Raw",
-                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+              "else": {
+                "actions": {
+                  "Invoke_an_HTTP_request_|_Power_Platform_API_request": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "50524756-73ee-4f40-ad32-62dc5e3d8dad"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_webcontents_1",
+                        "operationId": "InvokeHttp",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_webcontents"
+                      },
+                      "parameters": {
+                        "request/method": "@outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_API_Request_Record')?['body/ppat_method@OData.Community.Display.V1.FormattedValue']",
+                        "request/url": "@outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_API_Request_Record')?['body/ppat_endpoint']",
+                        "request/headers": "@json(if(empty(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_API_Request_Record')?['body/ppat_headers']), '{}', outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_API_Request_Record')?['body/ppat_headers']))",
+                        "request/body": "@json(if(empty(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_API_Request_Record')?['body/ppat_body']), '{}', outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_API_Request_Record')?['body/ppat_body']))"
+                      },
+                      "authentication": {
+                        "type": "Raw",
+                        "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                      }
+                    }
+                  }
                 }
-              }
+              },
+              "expression": {
+                "and": [
+                  {
+                    "equals": [
+                      "@outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_API_Request_Record')?['body/ppat_auth']",
+                      422590001
+                    ]
+                  }
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "b4d2f6a9-1c83-4e5b-8a07-6f2d9c1e4b75"
+              },
+              "type": "If"
             },
             "Compose_|_Response_to_save": {
               "runAfter": {
-                "Invoke_an_HTTP_request_|_Power_Platform_API_request": [
+                "Condition_|_Authentication_is_No_Auth": [
                   "Succeeded",
                   "Failed",
                   "TimedOut"
@@ -126,7 +162,7 @@
                 "operationMetadataId": "7c1f4b0e-5d52-4f55-9f0a-2b8f3f1a6c15"
               },
               "type": "Compose",
-              "inputs": "@if(empty(outputs('Invoke_an_HTTP_request_|_Power_Platform_API_request')), '{\"error\":\"No response received.\"}', if(greater(length(string(outputs('Invoke_an_HTTP_request_|_Power_Platform_API_request'))), 1048576), '{\"error\":\"The response exceeds 1,048,576 characters and was not saved.\"}', string(outputs('Invoke_an_HTTP_request_|_Power_Platform_API_request'))))"
+              "inputs": "@if(empty(coalesce(outputs('HTTP_|_No_Auth_request'), outputs('Invoke_an_HTTP_request_|_Power_Platform_API_request'))), '{\"error\":\"No response received.\"}', if(greater(length(string(coalesce(outputs('HTTP_|_No_Auth_request'), outputs('Invoke_an_HTTP_request_|_Power_Platform_API_request')))), 1048576), '{\"error\":\"The response exceeds 1,048,576 characters and was not saved.\"}', string(coalesce(outputs('HTTP_|_No_Auth_request'), outputs('Invoke_an_HTTP_request_|_Power_Platform_API_request')))))"
             },
             "Update_a_row_in_selected_environment_|_Save_last_response": {
               "runAfter": {
@@ -150,8 +186,9 @@
                   "recordId": "@triggerBody()?['text']",
                   "item/ppat_endpoint": "@outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_API_Request_Record')?['body/ppat_endpoint']",
                   "item/ppat_method": "@outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_API_Request_Record')?['body/ppat_method']",
+                  "item/ppat_auth": "@coalesce(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_API_Request_Record')?['body/ppat_auth'], 422590000)",
                   "item/ppat_lastresponse": "@outputs('Compose_|_Response_to_save')",
-                  "item/ppat_laststatuscode": "@coalesce(outputs('Invoke_an_HTTP_request_|_Power_Platform_API_request')?['statusCode'], 0)",
+                  "item/ppat_laststatuscode": "@coalesce(outputs('HTTP_|_No_Auth_request')?['statusCode'], outputs('Invoke_an_HTTP_request_|_Power_Platform_API_request')?['statusCode'], 0)",
                   "item/ppat_lastcheckedat": "@utcNow()"
                 },
                 "authentication": {
@@ -171,7 +208,7 @@
                   "inputs": {
                     "runStatus": "Failed",
                     "runError": {
-                      "code": "@{coalesce(outputs('Invoke_an_HTTP_request_|_Power_Platform_API_request')?['statusCode'], 'NoResponse')}",
+                      "code": "@{coalesce(outputs('HTTP_|_No_Auth_request')?['statusCode'], outputs('Invoke_an_HTTP_request_|_Power_Platform_API_request')?['statusCode'], 'NoResponse')}",
                       "message": "The API request failed or the response was too large. See Last Response on the API Request record."
                     }
                   }
@@ -190,14 +227,14 @@
                   {
                     "not": {
                       "equals": [
-                        "@actions('Invoke_an_HTTP_request_|_Power_Platform_API_request')?['status']",
+                        "@actions('Condition_|_Authentication_is_No_Auth')?['status']",
                         "Succeeded"
                       ]
                     }
                   },
                   {
                     "greater": [
-                      "@length(string(outputs('Invoke_an_HTTP_request_|_Power_Platform_API_request')))",
+                      "@length(string(coalesce(outputs('HTTP_|_No_Auth_request'), outputs('Invoke_an_HTTP_request_|_Power_Platform_API_request'))))",
                       1048576
                     ]
                   }
