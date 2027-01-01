@@ -50,7 +50,7 @@ attribute:
         '@IsHidden': 0
         labels:
           label:
-            '@description': Properties
+            '@description': One-level schema
             '@languagecode': 1033
         Descriptions:
           Description:
@@ -61,7 +61,7 @@ attribute:
         '@IsHidden': 0
         labels:
           label:
-            '@description': Specific value
+            '@description': Full value
             '@languagecode': 1033
         Descriptions:
           Description:

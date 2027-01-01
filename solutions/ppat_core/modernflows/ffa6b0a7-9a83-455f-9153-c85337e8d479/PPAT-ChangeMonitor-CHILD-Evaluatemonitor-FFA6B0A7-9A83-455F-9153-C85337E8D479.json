@@ -66,6 +66,19 @@
             ]
           }
         },
+        "Initialize_variable_|_Selected_value": {
+          "runAfter": {},
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "SelectedValue",
+                "type": "Object",
+                "value": {}
+              }
+            ]
+          }
+        },
         "Scope_|_Main_operation": {
           "actions": {
             "Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record": {
@@ -164,36 +177,36 @@
               },
               "type": "If"
             },
-            "Compose_|_API_response_as_XML": {
-              "runAfter": {
-                "Condition_|_No_successful_response": ["Succeeded"]
-              },
-              "metadata": {
-                "operationMetadataId": "7c1f4b0e-5d52-4f55-9f0a-2b8f3f1a6c04"
-              },
-              "type": "Compose",
-              "inputs": "@xml(addProperty(json('{}'), 'root', outputs('Compose_|_Saved_response')))"
-            },
-            "Compose_|_XPath_from_property_path": {
-              "runAfter": {
-                "Compose_|_API_response_as_XML": ["Succeeded"]
-              },
-              "metadata": {
-                "operationMetadataId": "7c1f4b0e-5d52-4f55-9f0a-2b8f3f1a6c06"
-              },
-              "type": "Compose",
-              "inputs": "@if(startsWith(coalesce(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_propertypath'], ''), '$.'), concat('/root', replace(replace(slice(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_propertypath'], 1), '.', '/'), '[', '[position() - 1 = ')), '!invalid property path, expected $.body...')"
-            },
             "Switch_|_Monitor_mode": {
               "runAfter": {
-                "Compose_|_XPath_from_property_path": ["Succeeded"]
+                "Condition_|_No_successful_response": ["Succeeded"]
               },
               "cases": {
                 "Case_|_Property_changes": {
                   "case": 422590000,
                   "actions": {
-                    "Select_|_Properties_for_API_response": {
+                    "Compose_|_API_response_as_XML": {
                       "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "7c1f4b0e-5d52-4f55-9f0a-2b8f3f1a6c04"
+                      },
+                      "type": "Compose",
+                      "inputs": "@xml(addProperty(json('{}'), 'root', outputs('Compose_|_Saved_response')))"
+                    },
+                    "Compose_|_XPath_from_property_path": {
+                      "runAfter": {
+                        "Compose_|_API_response_as_XML": ["Succeeded"]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "7c1f4b0e-5d52-4f55-9f0a-2b8f3f1a6c06"
+                      },
+                      "type": "Compose",
+                      "inputs": "@if(startsWith(coalesce(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_propertypath'], ''), '$.'), concat('/root', replace(replace(slice(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_propertypath'], 1), '.', '/'), '[', '[position() - 1 = ')), '!invalid property path, expected $.body...')"
+                    },
+                    "Select_|_Properties_for_API_response": {
+                      "runAfter": {
+                        "Compose_|_XPath_from_property_path": ["Succeeded"]
+                      },
                       "metadata": {
                         "operationMetadataId": "b6a47944-34f1-4e56-863d-5125889e05c1"
                       },
@@ -366,8 +379,8 @@
                               "item/ppat_Monitor@odata.bind": "ppat_monitors(@{triggerBody()?['text']})",
                               "item/ppat_propertypath": "@outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_propertypath']",
                               "item/ppat_name": "@outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_name']",
-                              "item/ppat_previousvalue": "@outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_lastknownstate']",
-                              "item/ppat_newvalue": "@string(outputs('Compose_|_Current_monitor_state'))"
+                              "item/ppat_value_old": "@outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_lastknownstate']",
+                              "item/ppat_value_new": "@string(outputs('Compose_|_Current_monitor_state'))"
                             },
                             "authentication": {
                               "type": "Raw",
@@ -448,13 +461,52 @@
                 "Case_|_Specific_value": {
                   "case": 422590001,
                   "actions": {
-                    "Compose_|_Value_from_API_response": {
+                    "Set_variable_|_Response": {
                       "runAfter": {},
+                      "type": "SetVariable",
+                      "inputs": {
+                        "name": "SelectedValue",
+                        "value": "@addProperty(json('{}'), 'value', outputs('Compose_|_Saved_response'))"
+                      }
+                    },
+                    "Apply_to_each_|_Path_segment": {
+                      "foreach": "@split(if(startsWith(coalesce(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_propertypath'], ''), '$.'), replace(slice(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_propertypath'], 2), '[', '.['), '!invalid property path, expected $.body...'), '.')",
+                      "actions": {
+                        "Compose_|_Next_path_value": {
+                          "runAfter": {},
+                          "type": "Compose",
+                          "inputs": "@if(startsWith(items('Apply_to_each_|_Path_segment'), '['), variables('SelectedValue')['value'][int(slice(items('Apply_to_each_|_Path_segment'), 1, sub(length(items('Apply_to_each_|_Path_segment')), 1)))], variables('SelectedValue')['value'][items('Apply_to_each_|_Path_segment')])"
+                        },
+                        "Set_variable_|_Selected_value": {
+                          "runAfter": {
+                            "Compose_|_Next_path_value": ["Succeeded"]
+                          },
+                          "type": "SetVariable",
+                          "inputs": {
+                            "name": "SelectedValue",
+                            "value": "@addProperty(json('{}'), 'value', outputs('Compose_|_Next_path_value'))"
+                          }
+                        }
+                      },
+                      "runAfter": {
+                        "Set_variable_|_Response": ["Succeeded"]
+                      },
+                      "runtimeConfiguration": {
+                        "concurrency": {
+                          "repetitions": 1
+                        }
+                      },
+                      "type": "Foreach"
+                    },
+                    "Compose_|_Value_from_API_response": {
+                      "runAfter": {
+                        "Apply_to_each_|_Path_segment": ["Succeeded"]
+                      },
                       "metadata": {
                         "operationMetadataId": "732a045f-0666-43c5-9fcf-95479b2752bd"
                       },
                       "type": "Compose",
-                      "inputs": "@xpath(outputs('Compose_|_API_response_as_XML'), concat('string(', outputs('Compose_|_XPath_from_property_path'), ')'))"
+                      "inputs": "@string(addProperty(json('{}'), outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_propertypath'], variables('SelectedValue')?['value']))"
                     },
                     "Condition_|_Log_value_change": {
                       "actions": {
@@ -477,8 +529,8 @@
                               "item/ppat_Monitor@odata.bind": "ppat_monitors(@{triggerBody()?['text']})",
                               "item/ppat_propertypath": "@outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_propertypath']",
                               "item/ppat_name": "@outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_name']",
-                              "item/ppat_newvalue": "@outputs('Compose_|_Value_from_API_response')",
-                              "item/ppat_previousvalue": "@outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_lastknownstate']"
+                              "item/ppat_value_new": "@outputs('Compose_|_Value_from_API_response')",
+                              "item/ppat_value_old": "@outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_lastknownstate']"
                             },
                             "authentication": {
                               "type": "Raw",
@@ -497,6 +549,12 @@
                         "and": [
                           {
                             "equals": ["@outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/statuscode']", 1]
+                          },
+                          {
+                            "equals": [
+                              "@startsWith(coalesce(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_lastknownstate'], ''), concat('{', slice(string(createArray(outputs('Get_a_row_by_ID_from_selected_environment_|_Fetch_Monitor_Record')?['body/ppat_propertypath'])), 1, -1), ':'))",
+                              "@true"
+                            ]
                           },
                           {
                             "not": {
@@ -562,7 +620,8 @@
             }
           },
           "runAfter": {
-            "Initialize_variable_|_Property_schema": ["Succeeded"]
+            "Initialize_variable_|_Property_schema": ["Succeeded"],
+            "Initialize_variable_|_Selected_value": ["Succeeded"]
           },
           "metadata": {
             "operationMetadataId": "b51d0a10-1c6e-4d0f-9a51-7f2a4c8e1007"

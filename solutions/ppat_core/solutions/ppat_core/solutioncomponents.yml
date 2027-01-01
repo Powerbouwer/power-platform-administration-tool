@@ -65,6 +65,8 @@ SolutionComponents:
   - '@path': /entities/ppat_changelog/attributes/ppat_newvalue.yml
   - '@path': /entities/ppat_changelog/attributes/ppat_previousvalue.yml
   - '@path': /entities/ppat_changelog/attributes/ppat_propertypath.yml
+  - '@path': /entities/ppat_changelog/attributes/ppat_value_new.yml
+  - '@path': /entities/ppat_changelog/attributes/ppat_value_old.yml
   - '@path': /entities/ppat_changelog/attributes/statecode.yml
   - '@path': /entities/ppat_changelog/attributes/statuscode.yml
   - '@path': /entities/ppat_changelog/attributes/timezoneruleversionnumber.yml

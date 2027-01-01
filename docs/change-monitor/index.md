@@ -10,7 +10,7 @@ PPAT maintainers can use these changes to develop and maintain PPAT, while Power
 
 For example, a new property path in an Inventory API response may reveal a setting to add to a configuration management profile. A deleted path may indicate that an administrator should remove a setting from a profile.
 
-The change monitor tracks property paths and their inferred types. A **Specific value** monitor also tracks the value at one path. [Configuration Management](../configuration-management/index.md) defines the desired values in profiles and detects drift from those values. The change monitor supports the lifecycle of those profiles by identifying features to review for addition or removal.
+The change monitor tracks property paths and their inferred types. A **Full value** monitor tracks the complete value at one path. [Configuration Management](../configuration-management/index.md) defines the desired values in profiles and detects drift from those values. The change monitor supports the lifecycle of those profiles by identifying features to review for addition or removal.
 
 ## How it works
 
@@ -62,12 +62,14 @@ The property path of a monitor is a JSON path into the saved response, such as `
 
 The monitor mode determines what the flow records:
 
-- **Properties:** one changelog record per evaluation when the object at the path gains or loses properties, or an inferred type changes. **Previous value** holds the complete old state and **New value** the complete new state. Value changes that keep the same type don't create records.
-- **Specific value:** a changelog record when the value at the path changes.
+- **One-level schema:** one changelog record per evaluation when the object at the path gains or loses properties, or an inferred type changes. Value changes that keep the same type don't create records.
+- **Full value:** a changelog record when the value at the path changes. The value includes all nested objects and arrays, but not properties alongside the path.
 
-For **Properties** monitors, **Last Known State** stores the inferred JSON type of each direct property under the full monitor path. Nested properties aren't expanded.
+For both modes, **Old Value** and **New Value** hold the complete states, up to 1,048,576 characters each. Earlier changelog records retain their original values in the previous columns; the JSON Diff Viewer uses only the new columns.
 
-The change type of the record is **Property added** or **Property removed** when that's the only kind of difference. Otherwise, it's **Value changed**. **Previous value** and **New value** each hold at most 4,000 characters, so the evaluation fails for a larger state.
+For **One-level schema** monitors, **Last Known State** stores the inferred JSON type of each direct property under the full monitor path. Nested properties aren't expanded.
+
+The change type of the record is **Property added** or **Property removed** when that's the only kind of difference. Otherwise, it's **Value changed**.
 
 For example, a monitor with the path `$.body.data[0].properties` can store:
 
@@ -83,6 +85,8 @@ For example, a monitor with the path `$.body.data[0].properties` can store:
 Existing states in the earlier array or object format remain usable, but only added or removed properties count as differences for them. When the property path changes after a state has been saved in the new format, the next evaluation establishes a new baseline without logging property changes.
 
 This inference can classify numeric-looking strings as numbers and the strings `true` or `false` as booleans. It can't distinguish an empty string from `null`.
+
+For **Full value** monitors, the state is a JSON object with the property path as its key and the selected value as its value. After upgrading from the earlier text-only format, or changing the path, the next evaluation establishes a new baseline without logging a change.
 
 Dataverse records the change time in the Created On property.
 
