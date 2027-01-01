@@ -304,7 +304,7 @@
 
     <script>
       /* global URLSearchParams, location, document, window, getComputedStyle, cancelAnimationFrame, requestAnimationFrame, MutationObserver, parent, ResizeObserver */
-      // Data format: column;view|edit[;formcomponent]
+      // Data format: column;view|edit[;lookup column or form component]
       const configuration =
           new URLSearchParams(location.search).get("data") || "",
         [columnName, mode = "", componentName = ""] = configuration
@@ -350,6 +350,9 @@
         relatedLookup = null,
         relatedTimer = 0,
         relatedWasLoading = false,
+        relatedRecordMode = false,
+        relatedRecordValue = null,
+        relatedRecordRequest = 0,
         previousAttribute = null,
         waitStarted = 0,
         themeObserver = null,
@@ -634,7 +637,9 @@
 
       function render() {
         try {
-          const raw = attribute.getValue();
+          const raw = relatedRecordMode
+            ? relatedRecordValue
+            : attribute.getValue();
           if (initialized && raw === lastValue) {
             return;
           }
@@ -815,6 +820,17 @@
       }
 
       function onRelatedLookupChange() {
+        if (relatedRecordMode) {
+          window.clearTimeout(relatedTimer);
+          relatedRecordValue = null;
+          initialized = false;
+          editor.value = "";
+          pathToolbar.hidden = true;
+          paint();
+          loadRelatedRecord();
+          return;
+        }
+
         window.clearTimeout(relatedTimer);
         previousAttribute = attribute || previousAttribute;
         attribute?.removeOnChange(render);
@@ -830,6 +846,37 @@
         }
       }
 
+      async function loadRelatedRecord() {
+        const request = ++relatedRecordRequest;
+        initialized = false;
+        relatedRecordValue = null;
+
+        try {
+          const lookup = relatedLookup.getValue()?.[0];
+          if (!lookup) {
+            render();
+            return;
+          }
+
+          const record = await parent.Xrm.WebApi.retrieveRecord(
+            lookup.entityType,
+            lookup.id.replace(/[{}]/gu, ""),
+            `?$select=${encodeURIComponent(columnName)}`
+          );
+          if (request !== relatedRecordRequest) {
+            return;
+          }
+          relatedRecordValue = record[columnName] ?? null;
+          render();
+        } catch (error) {
+          if (request === relatedRecordRequest) {
+            showError(
+              `Could not load column ${columnName} from the related record: ${error.message}`
+            );
+          }
+        }
+      }
+
       function setup() {
         if (!columnName) {
           throw new Error("Missing data parameter.");
@@ -842,6 +889,24 @@
         }
 
         form = parent.Xrm.Page;
+        const configuredLookup = componentName
+          ? form.getAttribute(componentName)
+          : null;
+        if (configuredLookup?.getAttributeType() === "lookup") {
+          if (requestedEdit) {
+            throw new Error(
+              "Editing a column on a related record is not supported."
+            );
+          }
+          relatedRecordMode = true;
+          relatedLookup = configuredLookup;
+          editor.readOnly = true;
+          editToolbar.hidden = true;
+          relatedLookup.addOnChange(onRelatedLookupChange);
+          loadRelatedRecord();
+          return;
+        }
+
         attribute = componentName ? null : form.getAttribute(columnName);
 
         if (!attribute || typeof attribute.getValue !== "function") {
@@ -937,6 +1002,7 @@
 
       window.addEventListener("pagehide", () => {
         window.clearTimeout(relatedTimer);
+        relatedRecordRequest += 1;
         resizeObserver.disconnect();
         themeObserver?.disconnect();
         cancelAnimationFrame(themeUpdate);
