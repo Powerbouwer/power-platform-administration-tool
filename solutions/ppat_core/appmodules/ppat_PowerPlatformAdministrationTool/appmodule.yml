@@ -1,7 +1,7 @@
 AppModule:
   UniqueName: ppat_PowerPlatformAdministrationTool
   IntroducedVersion: 1.0.0.0
-  WebResourceId: 953b9fac-1e5e-e611-80d6-00155ded156f
+  WebResourceId: 4f8f715d-b305-f211-b015-70a8a5613865
   OptimizedFor: ''
   statecode: 0
   statuscode: 1
@@ -19,6 +19,10 @@ AppModule:
   LocalizedNames:
     LocalizedName:
       '@description': Power Platform Administration Tool
+      '@languagecode': 1033
+  Descriptions:
+    Description:
+      '@description': Community admin tool to manage your Power Platform.
       '@languagecode': 1033
   appelements:
     appelement:

@@ -88,6 +88,9 @@ RootComponents:
     '@schemaName': ppat_JSON-viewer
     '@behavior': 0
   - '@type': 61
+    '@schemaName': ppat_logo
+    '@behavior': 0
+  - '@type': 61
     '@schemaName': ppat_website
     '@behavior': 0
   - '@type': 62

@@ -6,6 +6,7 @@ SolutionComponents:
   - '@path': /connectionreferences/ppat_MicrosoftDataverse
   - '@path': /connectionreferences/ppat_PowerPlatformAdminsV2
   - '@path': /connectionreferences/ppat_httpEntraPreauthPowerPlatformApi
+  - '@path': /dvtablesearchs/3d08b7bd-fb04-f211-b017-7ced8d8f2200
   - '@path': /entities/ppat_apirequest
   - '@path': /entities/ppat_apirequest/attributes/createdby.yml
   - '@path': /entities/ppat_apirequest/attributes/createdon.yml
@@ -192,6 +193,7 @@ SolutionComponents:
   - '@path': /webresources/094974d7-fc04-f211-b015-70a8a5613865
   - '@path': /webresources/26b93eeb-aaff-f111-a2ce-70a8a5613865
   - '@path': /webresources/28ee943c-c4f7-f111-a2d0-70a8a52b1d89
+  - '@path': /webresources/4f8f715d-b305-f211-b015-70a8a5613865
   - '@path': /webresources/5b27d262-c9f7-f111-a2d0-70a8a52b1d89
   - '@path': /webresources/6061c5e7-c0f7-f111-a2d0-70a8a52b1d89
   - '@path': /webresources/70fe03dc-85ff-f111-a2ce-70a8a5613865

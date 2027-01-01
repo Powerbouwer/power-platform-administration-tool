@@ -1,0 +1,10 @@
+dvtablesearch:
+  '@dvtablesearchid': 3d08b7bd-fb04-f211-b017-7ced8d8f2200
+  appmoduleuniquename: ppat_PowerPlatformAdministrationTool
+  iscustomizable: 1
+  m365appmoduleid:
+    uniquename: ppat_PowerPlatformAdministrationTool
+  name: M365_Primary_model_ppat_PowerPlatformAdministrationTool
+  searchtype: 0
+  statecode: 1
+  statuscode: 2

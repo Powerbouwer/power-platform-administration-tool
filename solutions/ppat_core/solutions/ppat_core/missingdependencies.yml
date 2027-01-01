@@ -1,19 +1,6 @@
 MissingDependencies:
   MissingDependency:
   - Required:
-      '@type': 61
-      '@schemaName': msdyn_/Images/AppModule_Default_Icon.png
-      '@displayName': msdyn_/Images/AppModule_Default_Icon.png
-      '@solution': AppModuleWebResources (2.5)
-      package:
-        '@appName': AppModule Web Resources Package
-        '@version': 2.5
-        '#text': AppModuleWebResources (2.5)
-    Dependent:
-      '@type': 80
-      '@schemaName': ppat_PowerPlatformAdministrationTool
-      '@displayName': Power Platform Administration Tool
-  - Required:
       '@type': 66
       '@schemaName': Microsoft.PowerApps.PowerAppsOneGrid
       '@displayName': Microsoft.PowerApps.PowerAppsOneGrid
