@@ -13,16 +13,6 @@ MissingDependencies:
       '@parentDisplayName': Monitor
       '@id': '{e3349a81-c84a-4f4c-8095-665739f5851a}'
   - Required:
-      '@type': 66
-      '@schemaName': MscrmControls.OptionSet.OptionSetControl
-      '@displayName': MscrmControls.OptionSet.OptionSetControl
-      '@solution': CustomControlsCore (9.2.26113.00166)
-    Dependent:
-      '@type': 60
-      '@displayName': Information
-      '@parentDisplayName': Monitor
-      '@id': '{56cfaae4-c75a-429f-907c-3b52fc56340b}'
-  - Required:
       '@type': SettingDefinition
       '@displayName': AppChannel
       '@solution': msdyn_AppFrameworkInfraExtensions (1.0.0.28)

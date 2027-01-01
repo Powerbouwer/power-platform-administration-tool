@@ -34,7 +34,7 @@ systemform:
                   row:
                   - cell:
                     - '@id': '{5F9762B9-36CB-45C4-BAD6-3091039185BC}'
-                      '@colspan': 3
+                      '@colspan': 2
                       labels:
                         label:
                           '@description': Name
@@ -45,7 +45,7 @@ systemform:
                         '@datafieldname': ppat_name
                     - '@id': '{1eb7a60d-5a4a-408d-b614-60f3a70be4af}'
                       '@locklevel': 0
-                      '@colspan': 1
+                      '@colspan': 2
                       '@rowspan': 1
                       labels:
                         label:
@@ -471,34 +471,7 @@ systemform:
       '@Order': 0
       '@FallbackForm': true
       Everyone: 
-    controlDescriptions:
-      controlDescription:
-        '@forControl': '{d7f3d726-9408-4ea0-ae7d-087d883b391c}'
-        customControl:
-        - '@id': '{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}'
-          parameters:
-            datafieldname: statuscode
-        - '@id': '{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}'
-          parameters:
-            datafieldname: statuscode
-        - '@formFactor': 0
-          '@name': MscrmControls.OptionSet.OptionSetControl
-          parameters:
-            value:
-              '@type': OptionSet
-              '#text': statuscode
-        - '@formFactor': 2
-          '@name': MscrmControls.OptionSet.OptionSetControl
-          parameters:
-            value:
-              '@type': OptionSet
-              '#text': statuscode
-        - '@formFactor': 1
-          '@name': MscrmControls.OptionSet.OptionSetControl
-          parameters:
-            value:
-              '@type': OptionSet
-              '#text': statuscode
+    controlDescriptions: 
   IsCustomizable: 1
   CanBeDeleted: 1
   LocalizedNames:
