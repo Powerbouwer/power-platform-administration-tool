@@ -34,7 +34,7 @@ attribute:
   Length: 8000
   displaynames:
     displayname:
-      '@description': New value
+      '@description': New value DEPRECATED
       '@languagecode': 1033
   Descriptions:
     Description:
