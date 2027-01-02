@@ -1,0 +1,29 @@
+Workflow:
+  '@WorkflowId': '{31920e22-63bb-4a44-a735-ddbce6428dac}'
+  '@Name': PPAT - Change Monitor - PARENT - Create Jira issue
+  JsonFileName: /modernflows/31920e22-63bb-4a44-a735-ddbce6428dac/PPAT-ChangeMonitor-PARENT-CreateJiraissue-31920E22-63BB-4A44-A735-DDBCE6428DAC.json
+  Type: 1
+  Subprocess: 0
+  Category: 5
+  Mode: 0
+  Scope: 4
+  OnDemand: 0
+  TriggerOnCreate: 0
+  TriggerOnDelete: 0
+  AsyncAutodelete: 0
+  SyncWorkflowLogOnFailure: 0
+  StateCode: 0
+  StatusCode: 1
+  RunAs: 1
+  IsTransacted: 1
+  IntroducedVersion: 1.0.0.0
+  IsCustomizable: 1
+  RendererObjectTypeCode: 0
+  BusinessProcessType: 0
+  IsCustomProcessingStepAllowedForOtherPublishers: 1
+  ModernFlowType: 0
+  PrimaryEntity: none
+  LocalizedNames:
+    LocalizedName:
+      '@languagecode': 1033
+      '@description': PPAT - Change Monitor - PARENT - Create Jira issue

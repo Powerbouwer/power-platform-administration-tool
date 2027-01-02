@@ -1,0 +1,99 @@
+attribute:
+  '@PhysicalName': ppat_TicketStatus
+  Type: picklist
+  Name: ppat_ticketstatus
+  LogicalName: ppat_ticketstatus
+  RequiredLevel: none
+  DisplayMask: ValidForForm|ValidForGrid
+  ImeMode: auto
+  ValidForUpdateApi: 1
+  ValidForReadApi: 1
+  ValidForCreateApi: 1
+  IsCustomField: 1
+  IsAuditEnabled: 1
+  IsSecured: 0
+  IntroducedVersion: 1.0
+  IsCustomizable: 1
+  IsRenameable: 1
+  CanModifySearchSettings: 1
+  CanModifyRequirementLevelSettings: 1
+  CanModifyAdditionalSettings: 1
+  SourceType: 0
+  IsGlobalFilterEnabled: 0
+  IsSortableEnabled: 0
+  CanModifyGlobalFilterSettings: 1
+  CanModifyIsSortableSettings: 1
+  IsDataSourceSecret: 0
+  IsSearchable: 0
+  IsFilterable: 0
+  IsRetrievable: 0
+  IsLocalizable: 0
+  AppDefaultValue: 422590000
+  optionset:
+    '@Name': ppat_changelog_ppat_ticketstatus
+    OptionSetType: picklist
+    IntroducedVersion: 1.0
+    IsCustomizable: 1
+    ExternalTypeName: ''
+    displaynames:
+      displayname:
+        '@description': Ticket status
+        '@languagecode': 1033
+    Descriptions:
+      Description:
+        '@description': ''
+        '@languagecode': 1033
+    options:
+      option:
+      - '@value': 422590000
+        '@ExternalValue': ''
+        '@IsHidden': 0
+        labels:
+          label:
+            '@description': Not requested
+            '@languagecode': 1033
+        Descriptions:
+          Description:
+            '@description': ''
+            '@languagecode': 1033
+      - '@value': 422590001
+        '@ExternalValue': ''
+        '@IsHidden': 0
+        labels:
+          label:
+            '@description': Sending ticket
+            '@languagecode': 1033
+        Descriptions:
+          Description:
+            '@description': ''
+            '@languagecode': 1033
+      - '@value': 422590002
+        '@ExternalValue': ''
+        '@IsHidden': 0
+        labels:
+          label:
+            '@description': Ticket created
+            '@languagecode': 1033
+        Descriptions:
+          Description:
+            '@description': ''
+            '@languagecode': 1033
+      - '@value': 422590003
+        '@ExternalValue': ''
+        '@IsHidden': 0
+        labels:
+          label:
+            '@description': Failed
+            '@languagecode': 1033
+        Descriptions:
+          Description:
+            '@description': ''
+            '@languagecode': 1033
+  displaynames:
+    displayname:
+      '@description': Ticket status
+      '@languagecode': 1033
+  Descriptions:
+    Description:
+      '@description': 'Ticket integration execution state.'
+      '@languagecode': 1033

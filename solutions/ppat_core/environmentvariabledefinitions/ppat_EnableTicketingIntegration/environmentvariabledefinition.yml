@@ -1,0 +1,17 @@
+environmentvariabledefinition:
+  '@schemaname': ppat_EnableTicketingIntegration
+  defaultvalue: 'no'
+  displaynames:
+    displayname:
+      '@description': Enable ticketing integration
+      '@languagecode': 1033
+  descriptions:
+    description:
+      '@description': Enable the Change Log Create ticket command after configuring an integration flow. Set to yes to enable.
+      '@languagecode': 1033
+  iscustomizable: 1
+  isrequired: 0
+  secretstore: 0
+  statecode: 0
+  statuscode: 1
+  type: 100000000
