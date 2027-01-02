@@ -346,6 +346,8 @@
         lastValue = null,
         pendingChange = false,
         pathRanges = [],
+        virtualView = null,
+        scrollUpdate = 0,
         relatedComponent = null,
         relatedLookup = null,
         relatedTimer = 0,
@@ -358,7 +360,10 @@
         themeObserver = null,
         themeUpdate = 0,
         writeError = "";
-      const notificationId = `ppat_json_editor_${columnName}`;
+      const notificationId = `ppat_json_editor_${columnName}`,
+        virtualLineThreshold = 1000,
+        virtualTextThreshold = 250000,
+        virtualOverscan = 12;
 
       function inheritTheme() {
         try {
@@ -517,7 +522,9 @@
         highlight.replaceChildren(fragment);
       }
 
-      function buildPathRanges(text) {
+      // For large views, resolve only the selected path instead of storing a
+      // range for every value. Both modes use the same JSON token traversal.
+      function buildPathRanges(text, target = null) {
         const tokens = text.matchAll(
             /"(?:\\.|[^"\\])*"|[{}\[\],:]|[^\s{}\[\],:]+/gu
           ),
@@ -527,6 +534,14 @@
         for (const match of tokens) {
           const token = match[0],
             parentNode = stack[stack.length - 1];
+          if (
+            target !== null &&
+            match.index > target &&
+            !parentNode?.pendingValue
+          ) {
+            return parentNode?.range || null;
+          }
+
           if (token === ":" || token === ",") {
             if (token === "," && parentNode?.type === "{") {
               parentNode.expectKey = true;
@@ -536,12 +551,16 @@
           if (token === "}" || token === "]") {
             const node = stack.pop();
             node.range.end = match.index + token.length;
+            if (target !== null && target < node.range.end) {
+              return node.range;
+            }
             continue;
           }
           if (parentNode?.type === "{" && parentNode.expectKey) {
             parentNode.key = JSON.parse(token);
             parentNode.keyStart = match.index;
             parentNode.expectKey = false;
+            parentNode.pendingValue = true;
             continue;
           }
 
@@ -553,6 +572,7 @@
               ? `${parentNode.range.path}.${key}`
               : `${parentNode.range.path}[${JSON.stringify(key)}]`;
             start = parentNode.keyStart;
+            parentNode.pendingValue = false;
           } else if (parentNode?.type === "[") {
             valuePath = `${parentNode.range.path}[${parentNode.nextIndex}]`;
             parentNode.nextIndex += 1;
@@ -563,51 +583,150 @@
             end: match.index + token.length,
             path: valuePath
           };
-          ranges.push(range);
+          if (target === null) {
+            ranges.push(range);
+          } else if (target < range.end) {
+            return range;
+          }
           if (token === "{" || token === "[") {
             stack.push({
               type: token,
               range,
               expectKey: token === "{",
+              pendingValue: false,
               nextIndex: 0
             });
           }
         }
-        return ranges;
+        return target === null ? ranges : null;
       }
 
       function selectPath() {
         if (editable || pathToolbar.hidden) {
           return;
         }
-        const position = editor.selectionStart,
+        const position = editor.selectionStart;
+        let selected;
+        if (virtualView) {
+          if (virtualView.pathPosition !== position) {
+            virtualView.pathRange = buildPathRanges(virtualView.text, position);
+            virtualView.pathPosition = position;
+          }
+          selected = virtualView.pathRange;
+        } else {
           selected = pathRanges.findLast(
             (range) => range.start <= position && position < range.end
           );
+        }
         path.value = selected?.path || "";
         copyPath.disabled = !selected;
         pathStatus.textContent = "";
       }
 
+      function renderVisibleLines() {
+        const state = virtualView,
+          styles = getComputedStyle(editor),
+          lineHeight = parseFloat(styles.lineHeight),
+          paddingTop = parseFloat(styles.paddingTop),
+          firstVisible = Math.floor(
+            (editor.scrollTop - paddingTop) / lineHeight
+          ),
+          lastVisible = Math.ceil(
+            (editor.scrollTop + editor.clientHeight - paddingTop) / lineHeight
+          ),
+          start = Math.min(
+            state.offsets.length - 1,
+            Math.max(0, firstVisible - virtualOverscan)
+          ),
+          end = Math.min(
+            state.offsets.length,
+            Math.max(start + 1, lastVisible + virtualOverscan)
+          );
+
+        if (start !== state.start || end !== state.end) {
+          const endOffset =
+            end < state.offsets.length
+              ? state.offsets[end] - 1
+              : state.text.length;
+          syntaxHighlight(state.text.slice(state.offsets[start], endOffset));
+          lineNumbers.textContent = Array.from(
+            { length: end - start },
+            (_, index) => start + index + 1
+          ).join("\n");
+          state.start = start;
+          state.end = end;
+        }
+
+        return start * lineHeight;
+      }
+
       function syncScroll() {
-        highlight.style.transform = `translate(${-editor.scrollLeft}px,${-editor.scrollTop}px)`;
-        lineNumbers.style.transform = `translateY(${-editor.scrollTop}px)`;
         // Keep overlay text out of the textarea's native scrollbar area.
         mirror.style.width = `${editor.clientWidth}px`;
         mirror.style.height = `${editor.clientHeight}px`;
         gutter.style.height = `${editor.clientHeight}px`;
+
+        const offset = virtualView ? renderVisibleLines() : 0,
+          verticalOffset = offset - editor.scrollTop;
+        highlight.style.transform = `translate(${-editor.scrollLeft}px,${verticalOffset}px)`;
+        lineNumbers.style.transform = `translateY(${verticalOffset}px)`;
+      }
+
+      function scheduleScroll() {
+        if (!scrollUpdate) {
+          scrollUpdate = requestAnimationFrame(() => {
+            scrollUpdate = 0;
+            syncScroll();
+          });
+        }
       }
 
       function paint() {
         const text = editor.value;
-        syntaxHighlight(text);
-        lineNumbers.textContent =
-          text || editable
-            ? text
-                .split("\n")
-                .map((_, index) => index + 1)
-                .join("\n")
-            : "";
+        virtualView = null;
+        lineNumbers.style.minWidth = "";
+
+        if (!editable && text) {
+          const offsets = [0];
+          for (
+            let index = text.indexOf("\n");
+            index !== -1;
+            index = text.indexOf("\n", index + 1)
+          ) {
+            offsets.push(index + 1);
+          }
+
+          if (
+            offsets.length > virtualLineThreshold ||
+            text.length > virtualTextThreshold
+          ) {
+            // The textarea still holds the full text for native scrolling,
+            // selection and copying. Only its visual overlays are windowed.
+            virtualView = {
+              text,
+              offsets,
+              start: -1,
+              end: -1,
+              pathPosition: -1,
+              pathRange: null
+            };
+            // Reserve room for the largest line number so the gutter does
+            // not change width when scrolling across a decimal boundary.
+            lineNumbers.style.minWidth = `${String(offsets.length).length}ch`;
+            lineNumbers.textContent = "";
+          }
+        }
+
+        if (!virtualView) {
+          syntaxHighlight(text);
+          lineNumbers.textContent =
+            text || editable
+              ? text
+                  .split("\n")
+                  .map((_, index) => index + 1)
+                  .join("\n")
+              : "";
+        }
         syncScroll();
       }
 
@@ -648,10 +767,12 @@
           const text =
             raw === null || typeof raw === "undefined" ? "" : String(raw);
 
+          let valid = true;
           try {
             editor.value = prettyJson(text);
           } catch {
             editor.value = text;
+            valid = false;
           }
           writeError = "";
           pendingChange = false;
@@ -659,12 +780,11 @@
           copyPath.disabled = true;
           pathStatus.textContent = "";
           pathRanges = [];
-          pathToolbar.hidden =
-            editable || !text.trim() || Boolean(validate(text));
-          if (!pathToolbar.hidden) {
+          pathToolbar.hidden = editable || !text.trim() || !valid;
+          paint();
+          if (!pathToolbar.hidden && !virtualView) {
             pathRanges = buildPathRanges(editor.value);
           }
-          paint();
           if (editable) {
             updateStatus();
           }
@@ -947,7 +1067,7 @@
         attribute.addOnChange(render);
       }
 
-      editor.addEventListener("scroll", syncScroll);
+      editor.addEventListener("scroll", scheduleScroll);
       editor.addEventListener("input", synchronize);
       editor.addEventListener("blur", notifyChange);
       editor.addEventListener("click", selectPath);
@@ -985,7 +1105,7 @@
         }
       });
 
-      const resizeObserver = new ResizeObserver(syncScroll);
+      const resizeObserver = new ResizeObserver(scheduleScroll);
       resizeObserver.observe(editor);
 
       watchTheme();
@@ -1006,6 +1126,7 @@
         resizeObserver.disconnect();
         themeObserver?.disconnect();
         cancelAnimationFrame(themeUpdate);
+        cancelAnimationFrame(scrollUpdate);
         try {
           attribute?.removeOnChange(render);
           relatedLookup?.removeOnChange(onRelatedLookupChange);

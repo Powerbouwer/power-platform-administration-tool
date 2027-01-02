@@ -66,7 +66,7 @@ systemform:
                           Security: false
                           Scrolling: auto
                           Border: false
-                          ShowOnMobileClient: false
+                          ShowOnMobileClient: true
                           WebResourceId: '{efb23cea-4b04-f211-b015-70a8a5613865}'
                           Data: ppat_lastresponse;view
                       events:
