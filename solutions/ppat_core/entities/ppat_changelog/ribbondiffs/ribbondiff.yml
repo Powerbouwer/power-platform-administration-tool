@@ -1,11 +1,67 @@
 RibbonDiffXml:
-  CustomActions: 
+  CustomActions:
+    CustomAction:
+      '@Id': ppat.ppat_changelog.CreateTicket.CustomAction
+      '@Location': Mscrm.Form.ppat_changelog.MainTab.Save.Controls._children
+      '@Sequence': 70
+      CommandUIDefinition:
+        Button:
+          '@Id': ppat.ppat_changelog.CreateTicket.Button
+          '@Command': ppat.ppat_changelog.CreateTicket.Command
+          '@Sequence': 70
+          '@LabelText': $LocLabels:ppat.ppat_changelog.CreateTicket.Label
+          '@ToolTipTitle': $LocLabels:ppat.ppat_changelog.CreateTicket.Label
+          '@ToolTipDescription': $LocLabels:ppat.ppat_changelog.CreateTicket.Description
+          '@ModernImage': $webresource:ppat_ic_fluent_cloud_bidirectional_24_filled
+          '@TemplateAlias': o1
   Templates:
     RibbonTemplates:
       '@Id': Mscrm.Templates
-  CommandDefinitions: 
+  CommandDefinitions:
+    CommandDefinition:
+      '@Id': ppat.ppat_changelog.CreateTicket.Command
+      EnableRules:
+        EnableRule:
+          '@Id': ppat.ppat_changelog.CreateTicket.Enable
+      DisplayRules:
+      Actions:
+        JavaScriptFunction:
+          '@Library': $webresource:ppat_Commands
+          '@FunctionName': PPAT.Commands.executeStatusAction
+          CrmParameter:
+            '@Value': PrimaryControl
+          StringParameter:
+          - '@Value': ppat_ticketstatus
+          - '@Value': '422590000'
+          - '@Value': '422590001'
+          - '@Value': '422590002'
+          - '@Value': Creating ticket...
+          - '@Value': ppat_EnableTicketingIntegration
   RuleDefinitions:
-    TabDisplayRules: 
-    DisplayRules: 
-    EnableRules: 
-  LocLabels: 
+    TabDisplayRules:
+    DisplayRules:
+    EnableRules:
+      EnableRule:
+        '@Id': ppat.ppat_changelog.CreateTicket.Enable
+        CustomRule:
+          '@Library': $webresource:ppat_Commands
+          '@FunctionName': PPAT.Commands.canExecute
+          '@Default': false
+          CrmParameter:
+            '@Value': PrimaryControl
+          StringParameter:
+          - '@Value': ppat_ticketstatus
+          - '@Value': '422590000'
+          - '@Value': ppat_EnableTicketingIntegration
+  LocLabels:
+    LocLabel:
+    - '@Id': ppat.ppat_changelog.CreateTicket.Label
+      Titles:
+        Title:
+          '@languagecode': 1033
+          '@description': Create ticket
+    - '@Id': ppat.ppat_changelog.CreateTicket.Description
+      Titles:
+        Title:
+          '@languagecode': 1033
+          '@description': Send this change to the configured ticketing system.

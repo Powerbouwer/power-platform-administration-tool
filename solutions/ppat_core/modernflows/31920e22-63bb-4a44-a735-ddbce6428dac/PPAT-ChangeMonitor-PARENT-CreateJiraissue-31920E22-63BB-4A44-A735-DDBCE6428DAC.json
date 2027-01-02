@@ -1,0 +1,205 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "ppat_MicrosoftDataverse"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_jira": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "ppat_Jira"
+        },
+        "api": {
+          "name": "shared_jira"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_ticket_requested": {
+          "type": "OpenApiConnectionWebhook",
+          "metadata": {
+            "operationMetadataId": "f3243db5-704b-432c-a522-46a76396faaf"
+          },
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "ppat_changelog",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "ppat_ticketstatus",
+              "subscriptionRequest/filterexpression": "ppat_ticketstatus eq 422590001 and statecode eq 0"
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "runtimeConfiguration": {
+            "concurrency": {
+              "runs": 1
+            }
+          }
+        }
+      },
+      "actions": {
+        "Get_change_log": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "f4ab972e-0b16-44bd-9328-6dfdaa861a9d"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItemWithOrganization",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "organization": "current",
+              "entityName": "ppat_changelogs",
+              "recordId": "@triggerBody()?['ppat_changelogid']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "If_ticket_still_requested": {
+          "runAfter": {
+            "Get_change_log": [
+              "Succeeded"
+            ]
+          },
+          "type": "If",
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@body('Get_change_log')?['ppat_ticketstatus']",
+                  422590001
+                ]
+              },
+              {
+                "equals": [
+                  "@empty(body('Get_change_log')?['ppat_ticketreference'])",
+                  true
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "Create_and_save": {
+              "type": "Scope",
+              "actions": {
+                "Create_Jira_issue": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "456d81f7-cb00-46c3-a3af-c6dbce11ff85"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_jira",
+                      "operationId": "CreateIssue_V3",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_jira"
+                    },
+                    "parameters": {
+                      "X-Request-Jirainstance": "https://example.invalid",
+                      "projectKey": "CONFIGURE_PROJECT",
+                      "issueTypeIds": "CONFIGURE_ISSUE_TYPE",
+                      "item/summary": "@take(concat('PPAT change: ', coalesce(body('Get_change_log')?['ppat_name'], body('Get_change_log')?['ppat_changelogid'])), 255)",
+                      "item/description": "@concat('PPAT Change Log ID: ', body('Get_change_log')?['ppat_changelogid'])"
+                    },
+                    "authentication": "@parameters('$authentication')",
+                    "retryPolicy": {
+                      "type": "none"
+                    }
+                  }
+                },
+                "Save_ticket_result": {
+                  "runAfter": {
+                    "Create_Jira_issue": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "8c96f5ea-f9ab-469e-8d39-49152c648851"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateOnlyRecordWithOrganization",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "organization": "current",
+                      "entityName": "ppat_changelogs",
+                      "recordId": "@triggerBody()?['ppat_changelogid']",
+                      "item/ppat_ticketstatus": 422590002,
+                      "item/ppat_ticketreference": "@body('Create_Jira_issue')?['key']",
+                      "item/ppat_ticketurl": "@concat('https://example.invalid/browse/', body('Create_Jira_issue')?['key'])",
+                      "item/ppat_ticketerror": null
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {}
+            },
+            "Save_failure": {
+              "runAfter": {
+                "Create_and_save": [
+                  "Failed",
+                  "TimedOut"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "8c6f052b-7360-47b4-ab81-e53fd1df27c0"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateOnlyRecordWithOrganization",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "organization": "current",
+                  "entityName": "ppat_changelogs",
+                  "recordId": "@triggerBody()?['ppat_changelogid']",
+                  "item/ppat_ticketstatus": 422590003,
+                  "item/ppat_ticketerror": "Jira ticket creation or result write-back failed. Check the flow run and reconcile any issue before retrying."
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

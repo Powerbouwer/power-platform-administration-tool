@@ -1,0 +1,8 @@
+connectionreference:
+  '@connectionreferencelogicalname': ppat_Jira
+  connectionreferencedisplayname: PPAT - Jira
+  connectorid: /providers/Microsoft.PowerApps/apis/shared_jira
+  iscustomizable: 1
+  promptingbehavior: 0
+  statecode: 0
+  statuscode: 1

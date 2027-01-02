@@ -20,7 +20,7 @@ systemform:
             '@width': 100%
             sections:
               section:
-                '@showlabel': false
+              - '@showlabel': false
                 '@showbar': false
                 '@IsUserDefined': 0
                 '@id': '{362A2540-BDE6-4719-A3AC-D07124828B9E}'
@@ -186,6 +186,63 @@ systemform:
                   - 
                   - 
                   - 
+              - '@showlabel': true
+                '@showbar': true
+                '@IsUserDefined': 1
+                '@id': '{d587a111-847c-43f7-bd21-159e8419c703}'
+                '@columns': 1
+                '@name': ticket_integration
+                '@celllabelposition': Left
+                labels:
+                  label:
+                    '@description': Ticket integration
+                    '@languagecode': 1033
+                rows:
+                  row:
+                  - cell:
+                      '@id': '{af432d4f-67c1-42ca-9c29-d229ad0e6613}'
+                      labels:
+                        label:
+                          '@description': Ticket status
+                          '@languagecode': 1033
+                      control:
+                        '@id': ppat_ticketstatus
+                        '@classid': '{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}'
+                        '@datafieldname': ppat_ticketstatus
+                        '@disabled': true
+                  - cell:
+                      '@id': '{3519c8e0-4e17-4062-9688-01ab67d45c02}'
+                      labels:
+                        label:
+                          '@description': Ticket reference
+                          '@languagecode': 1033
+                      control:
+                        '@id': ppat_ticketreference
+                        '@classid': '{4273EDBD-AC1D-40D3-9FB2-095C621B552D}'
+                        '@datafieldname': ppat_ticketreference
+                        '@disabled': true
+                  - cell:
+                      '@id': '{6e283280-cd51-48e2-9637-9b80e14bbbc6}'
+                      labels:
+                        label:
+                          '@description': Ticket URL
+                          '@languagecode': 1033
+                      control:
+                        '@id': ppat_ticketurl
+                        '@classid': '{71716B6C-711E-476C-8AB8-5D11542BFB47}'
+                        '@datafieldname': ppat_ticketurl
+                        '@disabled': true
+                  - cell:
+                      '@id': '{9fc9a76b-eab4-40a5-90bd-3782fac49067}'
+                      labels:
+                        label:
+                          '@description': Ticket error
+                          '@languagecode': 1033
+                      control:
+                        '@id': ppat_ticketerror
+                        '@classid': '{E0DECE4B-6FC8-4A8F-A065-082708572369}'
+                        '@datafieldname': ppat_ticketerror
+                        '@disabled': true
     header:
       '@id': '{d9c8ba0a-806b-45ec-b6be-4ff045ed0499}'
       '@celllabelposition': Top

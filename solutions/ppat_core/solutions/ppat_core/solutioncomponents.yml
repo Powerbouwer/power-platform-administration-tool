@@ -3,6 +3,7 @@ SolutionComponents:
   - '@path': /appmodules/ppat_PowerPlatformAdministrationTool
   - '@path': /appmodulesitemaps/ppat_PowerPlatformAdministrationTool
   - '@path': /canvasapps/ppat_ppatresources_2c91b
+  - '@path': /connectionreferences/ppat_Jira
   - '@path': /connectionreferences/ppat_MicrosoftDataverse
   - '@path': /connectionreferences/ppat_PowerPlatformAdminsV2
   - '@path': /connectionreferences/ppat_httpEntraPreauthPowerPlatformApi
@@ -67,6 +68,10 @@ SolutionComponents:
   - '@path': /entities/ppat_changelog/attributes/ppat_newvalue.yml
   - '@path': /entities/ppat_changelog/attributes/ppat_previousvalue.yml
   - '@path': /entities/ppat_changelog/attributes/ppat_propertypath.yml
+  - '@path': /entities/ppat_changelog/attributes/ppat_ticketerror.yml
+  - '@path': /entities/ppat_changelog/attributes/ppat_ticketreference.yml
+  - '@path': /entities/ppat_changelog/attributes/ppat_ticketstatus.yml
+  - '@path': /entities/ppat_changelog/attributes/ppat_ticketurl.yml
   - '@path': /entities/ppat_changelog/attributes/ppat_value_new.yml
   - '@path': /entities/ppat_changelog/attributes/ppat_value_old.yml
   - '@path': /entities/ppat_changelog/attributes/statecode.yml
@@ -179,6 +184,8 @@ SolutionComponents:
   - '@path': /entityrelationships/user_ppat_changelog
   - '@path': /entityrelationships/user_ppat_inventoryqueries
   - '@path': /entityrelationships/user_ppat_monitor
+  - '@path': /environmentvariabledefinitions/ppat_EnableTicketingIntegration
+  - '@path': /modernflows/31920e22-63bb-4a44-a735-ddbce6428dac
   - '@path': /modernflows/5d8d8d49-c602-f211-b015-70a8a5613865
   - '@path': /modernflows/8e2f9ea8-342e-4c02-ab26-f87561c58486
   - '@path': /modernflows/9fdf81a7-f1f7-f111-a2ce-002248a1b531
@@ -188,6 +195,7 @@ SolutionComponents:
   - '@path': /modernflows/ffa6b0a7-9a83-455f-9153-c85337e8d479
   - '@path': /publishers/ppat
   - '@path': /webresources/094974d7-fc04-f211-b015-70a8a5613865
+  - '@path': /webresources/254b3b2f-5af9-4d4b-ae5c-dc5f7262f49e
   - '@path': /webresources/26b93eeb-aaff-f111-a2ce-70a8a5613865
   - '@path': /webresources/28ee943c-c4f7-f111-a2d0-70a8a52b1d89
   - '@path': /webresources/4f8f715d-b305-f211-b015-70a8a5613865

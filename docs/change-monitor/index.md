@@ -138,3 +138,36 @@ classDiagram
         newValue
     }
 ```
+
+## Ticketing integration
+
+The **Create ticket** button on a saved Change Log record requests a ticket from a configured integration. PPAT doesn't require a specific ticketing system. The Change Log status reason remains independent of the ticket status.
+
+Configure one automated flow for the integration. Then set the environment variable **Enable ticketing integration** (`ppat_EnableTicketingIntegration`) to `yes`. The default is `no`. Make sure users can read the setting and update the Change Log record. Use only one active integration flow to avoid creating duplicate tickets.
+
+| Column | Logical name | Purpose |
+| --- | --- | --- |
+| Ticket status | `ppat_ticketstatus` | Execution state |
+| Ticket reference | `ppat_ticketreference` | External ticket identifier |
+| Ticket URL | `ppat_ticketurl` | Link to the ticket |
+| Ticket error | `ppat_ticketerror` | Safe failure information |
+
+The local choice uses the following values:
+
+| Value | Label |
+| --- | --- |
+| 422590000 | Not requested |
+| 422590001 | Sending ticket |
+| 422590002 | Ticket created |
+| 422590003 | Failed |
+
+1. Use the Dataverse trigger **When a row is added, modified or deleted**. Set Change type to **Modified**, Table name to **Change Logs**, Scope to **Organization**, Select columns to `ppat_ticketstatus`, and Filter rows to `ppat_ticketstatus eq 422590001 and statecode eq 0`.
+2. Read the current row. Process only a pending request without an external reference. Configure trigger concurrency and use the Change Log GUID as an idempotency key when the destination supports it.
+3. Create the external ticket. Write the reference, URL, and status **Ticket created** in the same update. On failure, write a safe error and status **Failed**. Don't include secrets or raw connector responses.
+4. The command displays progress for up to 30 seconds, then refreshes the form. A timeout doesn't cancel the flow. Verify the destination before resetting a failed or stale request to **Not requested**. The command doesn't automatically retry.
+
+### Jira example
+
+The disabled `PPAT - Change Monitor - PARENT - Create Jira issue` flow is a temporary example. Configure the Jira connection reference, instance, project, issue type, and browser URL in the flow designer before enabling it. For OAuth connections, use the Jira cloud ID in the connector and the instance URL for the browser link. The example sends only the change name and Change Log GUID; review data policies and permissions before extending the mapping. It disables retries on issue creation to reduce duplicate creation after ambiguous failures.
+
+Remove the example flow and its Jira connection reference from the solution before distributing PPAT without Jira dependencies. The command and data contract don't depend on the example. Test success, failure, timeout, and duplicate requests in a development environment before enabling the integration.

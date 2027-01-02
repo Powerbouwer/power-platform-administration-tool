@@ -33,8 +33,14 @@ RootComponents:
   - '@type': 29
     '@id': '{ffa6b0a7-9a83-455f-9153-c85337e8d479}'
     '@behavior': 0
+  - '@type': 29
+    '@id': '{31920e22-63bb-4a44-a735-ddbce6428dac}'
+    '@behavior': 0
   - '@type': 61
     '@schemaName': ppat_APIRequestForm
+    '@behavior': 0
+  - '@type': 61
+    '@schemaName': ppat_Commands
     '@behavior': 0
   - '@type': 61
     '@schemaName': ppat_icon-apps
@@ -104,4 +110,7 @@ RootComponents:
     '@behavior': 0
   - '@type': 300
     '@schemaName': ppat_ppatresources_2c91b
+    '@behavior': 0
+  - '@type': 380
+    '@schemaName': ppat_EnableTicketingIntegration
     '@behavior': 0
