@@ -1,6 +1,15 @@
 MissingDependencies:
   MissingDependency:
   - Required:
+      '@type': 300
+      '@schemaName': new_powerplatformadministrationtooldefaultcommandlibrary_0a05c
+      '@displayName': PowerPlatformAdministrationTool_DefaultCommandLibrary
+      '@solution': Active
+    Dependent:
+      '@type': AppElement
+      '@displayName': ppat_ppat_PowerPlatformAdministrationTool_canvasappid_new_powerplatformadministrationtooldefaultcommandlibrary_0a05c
+      '@id.uniquename': ppat_ppat_PowerPlatformAdministrationTool_canvasappid_new_powerplatformadministrationtooldefaultcommandlibrary_0a05c
+  - Required:
       '@type': 66
       '@schemaName': Microsoft.PowerApps.PowerAppsOneGrid
       '@displayName': Microsoft.PowerApps.PowerAppsOneGrid

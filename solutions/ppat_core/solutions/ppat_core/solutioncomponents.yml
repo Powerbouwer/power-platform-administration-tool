@@ -184,6 +184,7 @@ SolutionComponents:
   - '@path': /entityrelationships/user_ppat_changelog
   - '@path': /entityrelationships/user_ppat_inventoryqueries
   - '@path': /entityrelationships/user_ppat_monitor
+  - '@path': /environmentvariabledefinitions/ppat_ChangeLogTicketIntegrationEnabled
   - '@path': /modernflows/31920e22-63bb-4a44-a735-ddbce6428dac
   - '@path': /modernflows/5d8d8d49-c602-f211-b015-70a8a5613865
   - '@path': /modernflows/8e2f9ea8-342e-4c02-ab26-f87561c58486
@@ -204,6 +205,7 @@ SolutionComponents:
   - '@path': /webresources/745600b1-c0f7-f111-a2d0-70a8a52b1d89
   - '@path': /webresources/813074c6-c0f7-f111-a2d0-70a8a52b1d89
   - '@path': /webresources/928ef6c0-aaff-f111-a2ce-70a8a5613865
+  - '@path': /webresources/94b26de7-db06-f211-b017-70a8a5613865
   - '@path': /webresources/995084ef-c5f7-f111-a2d0-70a8a52b1d89
   - '@path': /webresources/9f97255d-c7f7-f111-a2d0-70a8a52b1d89
   - '@path': /webresources/a32f00ea-c3f7-f111-a2d0-70a8a52b1d89

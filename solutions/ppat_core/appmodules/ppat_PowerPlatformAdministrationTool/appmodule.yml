@@ -26,7 +26,12 @@ AppModule:
       '@languagecode': 1033
   appelements:
     appelement:
-      '@uniquename': ppat_ppat_PowerPlatformAdministrationTool_canvasappid_ppat_ppatresources_2c91b
+    - '@uniquename': ppat_ppat_PowerPlatformAdministrationTool_canvasappid_new_powerplatformadministrationtooldefaultcommandlibrary_0a05c
+      canvasappid:
+        name: new_powerplatformadministrationtooldefaultcommandlibrary_0a05c
+      iscustomizable: 1
+      name: ppat_ppat_PowerPlatformAdministrationTool_canvasappid_new_powerplatformadministrationtooldefaultcommandlibrary_0a05c
+    - '@uniquename': ppat_ppat_PowerPlatformAdministrationTool_canvasappid_ppat_ppatresources_2c91b
       canvasappid:
         name: ppat_ppatresources_2c91b
       iscustomizable: 1

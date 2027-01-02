@@ -1,0 +1,18 @@
+environmentvariabledefinition:
+  '@schemaname': ppat_ChangeLogTicketIntegrationEnabled
+  defaultvalue: no
+  description:
+    '@default': Set this variable to yes if you want to enable the feature to send change log items to a ticketing system of your choice.
+    label:
+      '@description': Set this variable to yes if you want to enable the feature to send change log items to a ticketing system of your choice.
+      '@languagecode': 1033
+  displayname:
+    '@default': Change Log Ticket Integration Enabled
+    label:
+      '@description': Change Log Ticket Integration Enabled
+      '@languagecode': 1033
+  introducedversion: 1.0.0.0
+  iscustomizable: 1
+  isrequired: 0
+  secretstore: 0
+  type: 100000002

@@ -13,6 +13,9 @@ RootComponents:
     '@schemaName': ppat_monitor
     '@behavior': 0
   - '@type': 29
+    '@id': '{31920e22-63bb-4a44-a735-ddbce6428dac}'
+    '@behavior': 0
+  - '@type': 29
     '@id': '{5d8d8d49-c602-f211-b015-70a8a5613865}'
     '@behavior': 0
   - '@type': 29
@@ -32,9 +35,6 @@ RootComponents:
     '@behavior': 0
   - '@type': 29
     '@id': '{ffa6b0a7-9a83-455f-9153-c85337e8d479}'
-    '@behavior': 0
-  - '@type': 29
-    '@id': '{31920e22-63bb-4a44-a735-ddbce6428dac}'
     '@behavior': 0
   - '@type': 61
     '@schemaName': ppat_APIRequestForm
@@ -89,6 +89,9 @@ RootComponents:
     '@behavior': 0
   - '@type': 61
     '@schemaName': ppat_ic_fluent_globe_24_regular
+    '@behavior': 0
+  - '@type': 61
+    '@schemaName': ppat_ic_fluent_ticket_diagonal_24_regular
     '@behavior': 0
   - '@type': 61
     '@schemaName': ppat_JSON-diff-viewer
