@@ -243,28 +243,6 @@ systemform:
                         '@classid': '{E0DECE4B-6FC8-4A8F-A065-082708572369}'
                         '@datafieldname': ppat_ticketerror
                         '@disabled': true
-                  - cell:
-                      '@id': '{d2c1535e-a3cd-4ef2-8ef9-6842e8f39366}'
-                      labels:
-                        label:
-                          '@description': Ticket requested on
-                          '@languagecode': 1033
-                      control:
-                        '@id': ppat_ticketrequestedon
-                        '@classid': '{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}'
-                        '@datafieldname': ppat_ticketrequestedon
-                        '@disabled': true
-                  - cell:
-                      '@id': '{d3d7b50c-54e8-4866-9fad-8b20258d31d6}'
-                      labels:
-                        label:
-                          '@description': Ticket completed on
-                          '@languagecode': 1033
-                      control:
-                        '@id': ppat_ticketcompletedon
-                        '@classid': '{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}'
-                        '@datafieldname': ppat_ticketcompletedon
-                        '@disabled': true
     header:
       '@id': '{d9c8ba0a-806b-45ec-b6be-4ff045ed0499}'
       '@celllabelposition': Top

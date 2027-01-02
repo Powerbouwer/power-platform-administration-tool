@@ -37,7 +37,6 @@ RibbonDiffXml:
           - '@Value': '422590002'
           - '@Value': Creating ticket...
           - '@Value': ppat_EnableTicketingIntegration
-          - '@Value': ppat_ticketrequestedon
   RuleDefinitions:
     TabDisplayRules:
     DisplayRules:

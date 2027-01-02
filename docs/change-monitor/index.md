@@ -151,8 +151,6 @@ Configure one automated flow for the integration. Then set the environment varia
 | Ticket reference | `ppat_ticketreference` | External ticket identifier |
 | Ticket URL | `ppat_ticketurl` | Link to the ticket |
 | Ticket error | `ppat_ticketerror` | Safe failure information |
-| Ticket requested on | `ppat_ticketrequestedon` | Request time |
-| Ticket completed on | `ppat_ticketcompletedon` | Completion or failure time |
 
 The local choice uses the following values:
 
@@ -165,7 +163,7 @@ The local choice uses the following values:
 
 1. Use the Dataverse trigger **When a row is added, modified or deleted**. Set Change type to **Modified**, Table name to **Change Logs**, Scope to **Organization**, Select columns to `ppat_ticketstatus`, and Filter rows to `ppat_ticketstatus eq 422590001 and statecode eq 0`.
 2. Read the current row. Process only a pending request without an external reference. Configure trigger concurrency and use the Change Log GUID as an idempotency key when the destination supports it.
-3. Create the external ticket. Write the reference, URL, completion time, and status **Ticket created** in the same update. On failure, write a safe error, completion time, and status **Failed**. Don't include secrets or raw connector responses.
+3. Create the external ticket. Write the reference, URL, and status **Ticket created** in the same update. On failure, write a safe error and status **Failed**. Don't include secrets or raw connector responses.
 4. The command displays progress for up to 30 seconds, then refreshes the form. A timeout doesn't cancel the flow. Verify the destination before resetting a failed or stale request to **Not requested**. The command doesn't automatically retry.
 
 ### Jira example

@@ -52,8 +52,7 @@ window.PPAT.Commands = {
     pending,
     success,
     message,
-    setting,
-    requestedOnColumn
+    setting
   ) {
     const entity = primaryControl.data.entity;
     const recordId = entity.getId().replace(/[{}]/g, "");
@@ -76,9 +75,6 @@ window.PPAT.Commands = {
         resultMessage = "This action has already been requested. Refresh to see its current status.";
       } else {
         const update = { [column]: Number(pending) };
-        if (requestedOnColumn) {
-          update[requestedOnColumn] = new Date().toISOString();
-        }
         await Xrm.WebApi.updateRecord(table, recordId, update);
         requestStarted = true;
         const deadline = Date.now() + 30000;

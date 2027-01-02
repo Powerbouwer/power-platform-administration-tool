@@ -157,7 +157,6 @@
                       "item/ppat_ticketstatus": 422590002,
                       "item/ppat_ticketreference": "@body('Create_Jira_issue')?['key']",
                       "item/ppat_ticketurl": "@concat('https://example.invalid/browse/', body('Create_Jira_issue')?['key'])",
-                      "item/ppat_ticketcompletedon": "@utcNow()",
                       "item/ppat_ticketerror": null
                     },
                     "authentication": "@parameters('$authentication')"
@@ -188,7 +187,6 @@
                   "entityName": "ppat_changelogs",
                   "recordId": "@triggerBody()?['ppat_changelogid']",
                   "item/ppat_ticketstatus": 422590003,
-                  "item/ppat_ticketcompletedon": "@utcNow()",
                   "item/ppat_ticketerror": "Jira ticket creation or result write-back failed. Check the flow run and reconcile any issue before retrying."
                 },
                 "authentication": "@parameters('$authentication')"
