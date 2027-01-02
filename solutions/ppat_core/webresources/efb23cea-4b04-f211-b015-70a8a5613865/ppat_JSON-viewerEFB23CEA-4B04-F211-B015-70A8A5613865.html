@@ -166,7 +166,7 @@
           13px/20px Consolas,
           "Courier New",
           monospace;
-        tab-size: 4;
+        tab-size: 2;
       }
 
       #viewer:focus-within {
@@ -476,7 +476,7 @@
           text.match(/"(?:\\.|[^"\\])*"|[{}\[\],:]|[^\s{}\[\],:]+/gu) || [];
         let depth = 0,
           result = "";
-        const newline = () => `\n${"    ".repeat(depth)}`;
+        const newline = () => `\n${"  ".repeat(depth)}`;
 
         tokens.forEach((token, index) => {
           const previous = tokens[index - 1],
