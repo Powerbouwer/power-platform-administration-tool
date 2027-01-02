@@ -508,6 +508,35 @@ systemform:
               label:
                 '@description': ''
                 '@languagecode': 1033
+    events:
+      event:
+      - '@name': onload
+        '@application': false
+        '@active': true
+        Handlers:
+          Handler:
+            '@functionName': PPAT.ApiRequest.updateDlpNotification
+            '@libraryName': ppat_APIRequestForm
+            '@handlerUniqueId': '{1e024501-6c65-4794-afb3-17b227f6e468}'
+            '@enabled': true
+            '@passExecutionContext': true
+            '@parameters': ''
+      - '@name': onchange
+        '@attribute': ppat_auth
+        '@application': false
+        '@active': true
+        Handlers:
+          Handler:
+            '@functionName': PPAT.ApiRequest.updateDlpNotification
+            '@libraryName': ppat_APIRequestForm
+            '@handlerUniqueId': '{d6e9aee1-c1af-47d3-af52-87942ea68ca7}'
+            '@enabled': true
+            '@passExecutionContext': true
+            '@parameters': ''
+    formLibraries:
+      Library:
+        '@name': ppat_APIRequestForm
+        '@libraryUniqueId': '{d278bc8b-0b2f-4c69-9bcc-578d479e33f5}'
     DisplayConditions:
       '@Order': 0
       '@FallbackForm': true

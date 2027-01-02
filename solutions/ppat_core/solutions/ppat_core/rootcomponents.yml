@@ -34,6 +34,9 @@ RootComponents:
     '@id': '{ffa6b0a7-9a83-455f-9153-c85337e8d479}'
     '@behavior': 0
   - '@type': 61
+    '@schemaName': ppat_APIRequestForm
+    '@behavior': 0
+  - '@type': 61
     '@schemaName': ppat_icon-apps
     '@behavior': 0
   - '@type': 61

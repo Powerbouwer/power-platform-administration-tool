@@ -37,6 +37,8 @@ For example, use **No Auth** with the method `GET` and the endpoint `https://lea
 
 Because the child flow contains an HTTP action, your data policies must allow the HTTP connector, a premium connector, in the same data group as Dataverse and HTTP with Microsoft Entra ID. This also applies when all API requests use **Power Platform API**. Endpoint filtering in a data policy doesn't apply to the **No Auth** action, because the flow reads the endpoint at runtime. Limit who can create and edit API requests, and don't put secrets in the headers of a **No Auth** request.
 
+When **Auth** is **No Auth**, the API Request form shows a warning to review the applicable data policies and endpoint approval with an administrator. The warning appears when the form opens or **Auth** changes, and disappears when you select another authentication option. It doesn't block saving or validate DLP compliance. A successful request doesn't prove endpoint approval.
+
 ## Flows
 
 The names of all flows start with `PPAT - Change Monitor -`.
