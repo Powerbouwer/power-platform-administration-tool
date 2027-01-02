@@ -111,6 +111,3 @@ RootComponents:
   - '@type': 300
     '@schemaName': ppat_ppatresources_2c91b
     '@behavior': 0
-  - '@type': 380
-    '@schemaName': ppat_EnableTicketingIntegration
-    '@behavior': 0

@@ -184,7 +184,6 @@ SolutionComponents:
   - '@path': /entityrelationships/user_ppat_changelog
   - '@path': /entityrelationships/user_ppat_inventoryqueries
   - '@path': /entityrelationships/user_ppat_monitor
-  - '@path': /environmentvariabledefinitions/ppat_EnableTicketingIntegration
   - '@path': /modernflows/31920e22-63bb-4a44-a735-ddbce6428dac
   - '@path': /modernflows/5d8d8d49-c602-f211-b015-70a8a5613865
   - '@path': /modernflows/8e2f9ea8-342e-4c02-ab26-f87561c58486
