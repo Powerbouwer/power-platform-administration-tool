@@ -143,7 +143,7 @@ classDiagram
 
 The **Create ticket** button on a saved Change Log record requests a ticket from a configured integration. PPAT doesn't require a specific ticketing system. The Change Log status reason remains independent of the ticket status.
 
-Configure one automated flow for the integration. Then set the environment variable **Enable ticketing integration** (`ppat_EnableTicketingIntegration`) to `yes`. The default is `no`. Make sure users can read the setting and update the Change Log record. Use only one active integration flow to avoid creating duplicate tickets.
+Configure one automated flow for the integration. Create the **Change Log ticket integration enabled** (`ppat_ChangeLogTicketIntegrationEnabled`) Yes/No environment variable with default value No, if it doesn't already exist. Then set its current value to Yes. Make sure users can read the setting and update the Change Log record. Use only one active integration flow to avoid creating duplicate tickets.
 
 | Column | Logical name | Purpose |
 | --- | --- | --- |

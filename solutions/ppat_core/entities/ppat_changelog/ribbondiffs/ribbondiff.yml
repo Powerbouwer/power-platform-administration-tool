@@ -36,7 +36,7 @@ RibbonDiffXml:
           - '@Value': '422590001'
           - '@Value': '422590002'
           - '@Value': Creating ticket...
-          - '@Value': ppat_EnableTicketingIntegration
+          - '@Value': ppat_ChangeLogTicketIntegrationEnabled
   RuleDefinitions:
     TabDisplayRules:
     DisplayRules:
@@ -52,7 +52,7 @@ RibbonDiffXml:
           StringParameter:
           - '@Value': ppat_ticketstatus
           - '@Value': '422590000'
-          - '@Value': ppat_EnableTicketingIntegration
+          - '@Value': ppat_ChangeLogTicketIntegrationEnabled
   LocLabels:
     LocLabel:
     - '@Id': ppat.ppat_changelog.CreateTicket.Label
