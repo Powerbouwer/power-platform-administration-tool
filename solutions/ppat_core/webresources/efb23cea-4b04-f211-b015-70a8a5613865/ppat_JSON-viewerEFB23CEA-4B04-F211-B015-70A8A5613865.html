@@ -258,6 +258,19 @@
         color: var(--colorPalettePurpleForeground2, var(--fallback-literal));
       }
 
+      /* Avoid automatic input focus zoom on touch devices. Keep the editor,
+         syntax overlay and gutter on identical font metrics. */
+      @media (pointer: coarse) {
+        #viewer {
+          font-size: 16px;
+          line-height: 24px;
+        }
+
+        #path {
+          font-size: 16px;
+        }
+      }
+
       @media (forced-colors: active) {
         #mirror {
           display: none;
