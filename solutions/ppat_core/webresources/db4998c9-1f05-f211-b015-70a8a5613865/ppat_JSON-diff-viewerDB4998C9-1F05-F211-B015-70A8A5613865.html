@@ -6,6 +6,7 @@
     <title>JSON Diff Viewer</title>
     <style>
       :root {
+        --json-indent-size: 2;
         color-scheme: light dark;
         --fallback-background: #f5f5f5;
         --fallback-foreground: #242424;
@@ -136,7 +137,7 @@
           13px/20px Consolas,
           "Courier New",
           monospace;
-        tab-size: 2;
+        tab-size: var(--json-indent-size);
       }
       .lines {
         width: max-content;
@@ -225,6 +226,14 @@
     </div>
     <script>
       /* global URLSearchParams, location, document, window, parent, getComputedStyle, MutationObserver, requestAnimationFrame, cancelAnimationFrame */
+      const indentation = " ".repeat(
+        Number(
+          getComputedStyle(document.documentElement).getPropertyValue(
+            "--json-indent-size"
+          )
+        )
+      );
+
       // Data format: oldColumn;newColumn
       const names = (new URLSearchParams(location.search).get("data") || "")
           .split(";")
@@ -342,7 +351,7 @@
           text.match(/"(?:\\.|[^"\\])*"|[{}\[\],:]|[^\s{}\[\],:]+/gu) || [];
         let depth = 0,
           result = "";
-        const newline = () => `\n${"  ".repeat(depth)}`;
+        const newline = () => `\n${indentation.repeat(depth)}`;
         tokens.forEach((token, index) => {
           const previous = tokens[index - 1],
             next = tokens[index + 1];

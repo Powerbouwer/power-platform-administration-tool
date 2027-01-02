@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <style>
       :root {
+        --json-indent-size: 2;
         color-scheme: light dark;
         -webkit-text-size-adjust: 100%;
         text-size-adjust: 100%;
@@ -166,7 +167,7 @@
           13px/20px Consolas,
           "Courier New",
           monospace;
-        tab-size: 2;
+        tab-size: var(--json-indent-size);
       }
 
       #viewer:focus-within {
@@ -319,6 +320,14 @@
 
     <script>
       /* global URLSearchParams, location, document, window, getComputedStyle, cancelAnimationFrame, requestAnimationFrame, MutationObserver, parent, ResizeObserver */
+      const indentation = " ".repeat(
+        Number(
+          getComputedStyle(document.documentElement).getPropertyValue(
+            "--json-indent-size"
+          )
+        )
+      );
+
       // Data format: column;view|edit[;lookup column or form component]
       const configuration =
           new URLSearchParams(location.search).get("data") || "",
@@ -476,7 +485,7 @@
           text.match(/"(?:\\.|[^"\\])*"|[{}\[\],:]|[^\s{}\[\],:]+/gu) || [];
         let depth = 0,
           result = "";
-        const newline = () => `\n${"  ".repeat(depth)}`;
+        const newline = () => `\n${indentation.repeat(depth)}`;
 
         tokens.forEach((token, index) => {
           const previous = tokens[index - 1],
