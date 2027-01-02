@@ -2,7 +2,7 @@ WebResource:
   WebResourceId: '{d0e07e1d-ac7d-4865-97c4-cadcefa5f4d2}'
   Name: ppat_APIRequestForm
   DisplayName: API Request Form
-  Description: Shows a DLP review warning when an API request uses No Auth.
+  Description: Shows information about data policies when an API request uses No Auth.
   LanguageCode: 0
   WebResourceType: 3
   IntroducedVersion: 1.0.0.0

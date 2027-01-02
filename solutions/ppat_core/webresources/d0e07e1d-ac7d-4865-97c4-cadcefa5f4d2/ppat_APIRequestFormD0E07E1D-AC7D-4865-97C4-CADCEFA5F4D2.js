@@ -13,13 +13,13 @@ window.PPAT.ApiRequest = {
 
     if (requestAuth.getValue() === noAuth) {
       const displayed = formContext.ui.setFormNotification(
-        "DLP review required: No Auth uses the HTTP connector. Ensure applicable data policies permit HTTP together with Dataverse, and have an administrator verify that this endpoint is approved. This form does not validate DLP compliance.",
-        "WARNING",
+        "No Auth uses the HTTP connector. Its use with Dataverse and the selected endpoint is subject to your organization's data policies (DLP). This form does not validate DLP compliance.",
+        "INFO",
         notificationId
       );
 
       if (!displayed) {
-        throw new Error("Unable to display the API Request DLP warning.");
+        throw new Error("Unable to display the API Request DLP information.");
       }
     } else {
       formContext.ui.clearFormNotification(notificationId);
